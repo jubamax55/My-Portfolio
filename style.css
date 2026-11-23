@@ -7624,6 +7624,9 @@ body.expert-page-theme .skills-section {
   text-align: left;
   outline: none;
   user-select: none;
+  text-decoration: none !important;
+  box-sizing: border-box;
+  color: inherit;
 }
 
 .expert-tab-btn:hover {
