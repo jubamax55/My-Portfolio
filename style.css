@@ -2611,13 +2611,15 @@ body.projects-page-theme .logo-text {
 /* Preview Visual Window */
 .tcard-preview-window {
   width: 100%;
-  height: 165px;
+  height: 175px;
   border-radius: 12px;
   overflow: hidden;
-  background: #0f172a;
+  background: #090d16;
+  border: 1px solid rgba(226, 232, 240, 0.8);
   position: relative;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
 }
 
 /* Photo for Portfolio Website & Project Showcases */
@@ -2627,7 +2629,7 @@ body.projects-page-theme .logo-text {
   object-fit: cover;
   object-position: center;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tcard-photo-img.photo-profile {
@@ -2635,7 +2637,7 @@ body.projects-page-theme .logo-text {
 }
 
 .timeline-project-card:hover .tcard-photo-img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 /* Mini Browser Bar inside Preview */
