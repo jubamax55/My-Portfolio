@@ -49,18 +49,18 @@
           <aside class="expert-tabs-sidebar" aria-label="Expert Navigation">
             <div class="expert-tabs-stack" role="tablist">
 
-              <!-- 1. Skills (ACTIVE BY DEFAULT — first in list) -->
-              <button class="expert-tab-btn active" data-tab="skills" role="tab" aria-selected="true"
-                aria-controls="pane-skills" id="tab-skills">
-                <span class="tab-btn-icon"><i class="fa-solid fa-code"></i></span>
-                <span class="tab-btn-text">Skills</span>
-              </button>
-
-              <!-- 2. Experience -->
-              <button class="expert-tab-btn" data-tab="experience" role="tab" aria-selected="false"
+              <!-- 1. Experience (ACTIVE BY DEFAULT — first in list) -->
+              <button class="expert-tab-btn active" data-tab="experience" role="tab" aria-selected="true"
                 aria-controls="pane-experience" id="tab-experience">
                 <span class="tab-btn-icon"><i class="fa-solid fa-briefcase"></i></span>
                 <span class="tab-btn-text">Experience</span>
+              </button>
+
+              <!-- 2. Skills -->
+              <button class="expert-tab-btn" data-tab="skills" role="tab" aria-selected="false"
+                aria-controls="pane-skills" id="tab-skills">
+                <span class="tab-btn-icon"><i class="fa-solid fa-code"></i></span>
+                <span class="tab-btn-text">Skills</span>
               </button>
 
               <!-- 3. Education & Certification -->
@@ -104,8 +104,8 @@
           <!-- Right Column: Tab Content Panels -->
           <div class="expert-content-col">
 
-            <!-- ── Pane 1: Experience ── -->
-            <div class="expert-tab-pane" id="pane-experience" role="tabpanel" aria-labelledby="tab-experience">
+            <!-- ── Pane 1: Experience (ACTIVE BY DEFAULT) ── -->
+            <div class="expert-tab-pane active" id="pane-experience" role="tabpanel" aria-labelledby="tab-experience">
               <div class="expert-pane-header-clean">
                 <h1 class="expert-clean-title">My Experience</h1>
                 <p class="expert-clean-subtitle">
@@ -118,15 +118,15 @@
                 <div class="expert-ph-icon"><i class="fa-solid fa-briefcase"></i></div>
                 <h3 class="expert-ph-title">Experience Details Coming Soon</h3>
                 <p class="expert-ph-text">This section is ready for professional roles, internships, startup leadership
-                  (BotBari), and development achievements.</p>
+                  (Nexify), and development achievements.</p>
                 <span class="expert-ph-badge"><i class="fa-solid fa-clock"></i> Information to be added</span>
               </div>
             </div>
 
             <!-- ══════════════════════════════════════════════
-                 PANE 2: MY SKILLS (ACTIVE BY DEFAULT — EXACT MORSAD REPLICA)
+                 PANE 2: MY SKILLS
             ══════════════════════════════════════════════ -->
-            <div class="expert-tab-pane active" id="pane-skills" role="tabpanel" aria-labelledby="tab-skills">
+            <div class="expert-tab-pane" id="pane-skills" role="tabpanel" aria-labelledby="tab-skills">
 
               <!-- Clean Header directly matching morsad.techmisify.com -->
               <div class="expert-pane-header-clean">
@@ -252,10 +252,13 @@
                   <div class="timeline-card-col">
                     <div class="expert-domain-card">
                       <!-- Visual Banner Box -->
-                      <div class="skill-card-banner">
+                      <div class="skill-card-banner"
+                        style="display:flex; align-items:center; justify-content:space-between; padding: 0 20px; gap:0; overflow:hidden; position:relative;">
                         <!-- Left: Glowing Holographic Globe -->
-                        <div class="skill-banner-globe-wrap">
-                          <svg class="skill-banner-globe-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <div class="skill-banner-globe-wrap"
+                          style="flex:0 0 auto; width:110px; height:100%; position:relative; z-index:1;">
+                          <svg class="skill-banner-globe-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+                            style="width:100%;height:100%;">
                             <defs>
                               <radialGradient id="globeGlow1" cx="50%" cy="50%" r="50%">
                                 <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
@@ -280,17 +283,18 @@
                           </svg>
                         </div>
 
-                        <!-- Center: Noushad's Portrait Photo (neatly framed & blended) -->
-                        <div class="skill-banner-photo-wrap">
-                          <img src="Profile.jpg" alt="Noushad Jubayer Tafif" class="skill-banner-portrait-img">
-                          <div class="skill-banner-fade-l"></div>
-                          <div class="skill-banner-fade-r"></div>
+                        <!-- Center: Front-End Code Icon (Clean, No Photo) -->
+                        <div
+                          style="flex:1 1 auto; display:flex; align-items:center; justify-content:center; z-index:1;">
+                          <i class="fa-solid fa-code"
+                            style="font-size:52px; color:#38bdf8; filter:drop-shadow(0 4px 14px rgba(56,189,248,0.5));"></i>
                         </div>
 
                         <!-- Right: Role Title Overlay -->
-                        <div class="skill-banner-text-box">
-                          <span class="skill-banner-lead">Front-End</span>
-                          <strong class="skill-banner-role">Developer</strong>
+                        <div
+                          style="flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:2px; z-index:1; padding-right:4px;">
+                          <span class="skill-banner-lead" style="display:block;">Front-End</span>
+                          <strong class="skill-banner-role" style="display:block;">Developer</strong>
                         </div>
                       </div>
 
