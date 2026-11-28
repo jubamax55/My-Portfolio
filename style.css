@@ -2261,6 +2261,35 @@ body.projects-page-theme .logo-text {
 .card-game:hover       { border-color: #c084fc; }
 .card-portfolio:hover  { border-color: #818cf8; }
 
+/* Special styling for Nexify Startup Logo Preview */
+.card-nexify .tcard-preview-window {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-nexify .tcard-photo-img {
+  object-fit: contain !important;
+  padding: 8px;
+  background: #ffffff;
+}
+
+.hcard-nexify .hcard-preview-box {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hcard-nexify .hcard-photo-img {
+  object-fit: contain !important;
+  padding: 12px;
+  background: #ffffff;
+}
+
 /* ============================================================
    PROJECTS SECTION - CENTRAL SPINE TIMELINE SHOWCASE
    (Reference: morsad.techmisify.com/projects)
