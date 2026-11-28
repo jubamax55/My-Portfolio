@@ -9041,18 +9041,18 @@ body.contact-page-theme .navbar.scrolled {
   opacity: 1;
 }
 
-/* 1. Center Core Dot (Zero Latency Precision Pointer) */
+/* 1. Center Core Dot (Bolder & Larger, Solid Black) */
 .cursor-dot {
   position: absolute;
   top: 0;
   left: 0;
-  width: 8px;
-  height: 8px;
-  margin-top: -4px;
-  margin-left: -4px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  margin-left: -7px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.85), 0 0 3px rgba(255, 255, 255, 0.7);
+  background: #09090b;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5), 0 0 2px rgba(255, 255, 255, 0.6);
   pointer-events: none;
   will-change: transform;
   transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -9063,19 +9063,19 @@ body.contact-page-theme .navbar.scrolled {
   z-index: 3;
 }
 
-/* 2. Inner Concentric Ring with Soft Translucent Lavender Background */
+/* 2. Inner Concentric Ring with Black/Dark Aura */
 .cursor-ring-inner {
   position: absolute;
   top: 0;
   left: 0;
-  width: 26px;
-  height: 26px;
-  margin-top: -13px;
-  margin-left: -13px;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  margin-left: -16px;
   border-radius: 50%;
-  border: 1.8px solid rgba(99, 102, 241, 0.75);
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(129, 140, 248, 0.14) 50%, rgba(99, 102, 241, 0.05) 85%, transparent 100%);
-  box-shadow: 0 0 16px rgba(99, 102, 241, 0.3);
+  border: 2px solid rgba(9, 9, 11, 0.85);
+  background: radial-gradient(circle, rgba(9, 9, 11, 0.14) 0%, rgba(9, 9, 11, 0.06) 60%, transparent 100%);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.15);
   pointer-events: none;
   will-change: transform;
   transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
@@ -9087,19 +9087,19 @@ body.contact-page-theme .navbar.scrolled {
   z-index: 2;
 }
 
-/* 3. Outer Trailing Halo Ring with Ambient Background Aura */
+/* 3. Outer Trailing Halo Ring with Black Ambient Background Aura */
 .cursor-ring-outer {
   position: absolute;
   top: 0;
   left: 0;
-  width: 48px;
-  height: 48px;
-  margin-top: -24px;
-  margin-left: -24px;
+  width: 54px;
+  height: 54px;
+  margin-top: -27px;
+  margin-left: -27px;
   border-radius: 50%;
-  border: 1.2px solid rgba(99, 102, 241, 0.35);
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(129, 140, 248, 0.08) 45%, rgba(99, 102, 241, 0.02) 75%, transparent 100%);
-  box-shadow: 0 0 28px rgba(99, 102, 241, 0.22);
+  border: 1.5px solid rgba(9, 9, 11, 0.35);
+  background: radial-gradient(circle, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.02) 70%, transparent 100%);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
   pointer-events: none;
   will-change: transform;
   transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
@@ -9113,49 +9113,49 @@ body.contact-page-theme .navbar.scrolled {
 
 /* ── Interactive Hover State (on buttons, links, cards) ── */
 .custom-cursor-container.cursor-hover .cursor-dot {
-  width: 10px;
-  height: 10px;
-  margin-top: -5px;
-  margin-left: -5px;
-  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
-  box-shadow: 0 0 14px rgba(79, 70, 229, 0.95);
-}
-
-.custom-cursor-container.cursor-hover .cursor-ring-inner {
-  width: 36px;
-  height: 36px;
-  margin-top: -18px;
-  margin-left: -18px;
-  border-color: rgba(79, 70, 229, 0.9);
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(129, 140, 248, 0.18) 60%, transparent 100%);
-}
-
-.custom-cursor-container.cursor-hover .cursor-ring-outer {
-  width: 64px;
-  height: 64px;
-  margin-top: -32px;
-  margin-left: -32px;
-  border-color: rgba(99, 102, 241, 0.6);
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(129, 140, 248, 0.10) 50%, rgba(99, 102, 241, 0.03) 80%, transparent 100%);
-  box-shadow: 0 0 32px rgba(99, 102, 241, 0.32);
-}
-
-/* ── Clicking State (Tactile Spring Compression) ── */
-.custom-cursor-container.cursor-clicking .cursor-ring-inner {
   width: 18px;
   height: 18px;
   margin-top: -9px;
   margin-left: -9px;
-  border-color: #4338ca;
-  background: rgba(99, 102, 241, 0.35);
+  background: #000000;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.7);
+}
+
+.custom-cursor-container.cursor-hover .cursor-ring-inner {
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  margin-left: -22px;
+  border-color: #000000;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.08) 60%, transparent 100%);
+}
+
+.custom-cursor-container.cursor-hover .cursor-ring-outer {
+  width: 72px;
+  height: 72px;
+  margin-top: -36px;
+  margin-left: -36px;
+  border-color: rgba(0, 0, 0, 0.6);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.03) 70%, transparent 100%);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Clicking State (Tactile Spring Compression) ── */
+.custom-cursor-container.cursor-clicking .cursor-ring-inner {
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  margin-left: -11px;
+  border-color: #000000;
+  background: rgba(0, 0, 0, 0.25);
 }
 
 .custom-cursor-container.cursor-clicking .cursor-ring-outer {
-  width: 34px;
-  height: 34px;
-  margin-top: -17px;
-  margin-left: -17px;
-  border-color: rgba(67, 56, 202, 0.9);
+  width: 38px;
+  height: 38px;
+  margin-top: -19px;
+  margin-left: -19px;
+  border-color: rgba(0, 0, 0, 0.85);
 }
 
 /* ── Expanding Concentric Click Ripple Burst ── */
@@ -9166,7 +9166,7 @@ body.contact-page-theme .navbar.scrolled {
   margin-top: -10px;
   margin-left: -10px;
   border-radius: 50%;
-  border: 1.5px solid rgba(99, 102, 241, 0.75);
+  border: 1.5px solid rgba(0, 0, 0, 0.75);
   pointer-events: none;
   animation: cursorRippleWave 0.55s cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
   z-index: 0;
@@ -9176,12 +9176,12 @@ body.contact-page-theme .navbar.scrolled {
   0% {
     transform: scale(1);
     opacity: 0.95;
-    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5);
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.4);
   }
   100% {
     transform: scale(4.4);
     opacity: 0;
-    box-shadow: 0 0 0 14px rgba(99, 102, 241, 0);
+    box-shadow: 0 0 0 14px rgba(0, 0, 0, 0);
   }
 }
 
