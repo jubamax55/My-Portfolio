@@ -9012,9 +9012,9 @@ body.contact-page-theme .navbar.scrolled {
 }
 
 /* ══════════════════════════════════════════════
-   MODERN CONCENTRIC ORBIT CURSOR
+   EXACT CONCENTRIC ORBIT CURSOR (MATCHING REFERENCE SCREENSHOT)
 ══════════════════════════════════════════════ */
-/* Completely remove default OS arrow & hand cursor on desktop when custom cursor is active */
+/* Completely remove default OS arrow & hand cursor on desktop */
 @media (pointer: fine) {
   html.custom-cursor-enabled,
   html.custom-cursor-enabled body,
@@ -9034,128 +9034,119 @@ body.contact-page-theme .navbar.scrolled {
   pointer-events: none !important;
   z-index: 9999999;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
 }
 
 .custom-cursor-container.cursor-visible {
   opacity: 1;
 }
 
-/* 1. Center Core Dot (Bolder & Larger, Solid Black) */
+/* 1. Center Core Dot: Exact Charcoal Black (#383633) — 10px diameter */
 .cursor-dot {
   position: absolute;
   top: 0;
   left: 0;
-  width: 14px;
-  height: 14px;
-  margin-top: -7px;
-  margin-left: -7px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  margin-left: -5px;
   border-radius: 50%;
-  background: #09090b;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5), 0 0 2px rgba(255, 255, 255, 0.6);
+  background: #383633;
   pointer-events: none;
   will-change: transform;
   transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
               height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              margin 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.2s ease,
-              background 0.2s ease;
+              margin 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 3;
 }
 
-/* 2. Inner Concentric Ring with Black/Dark Aura */
-.cursor-ring-inner {
+/* 2. Inner Medium-Gray Halo Disc: Exact Gray (#c1c1bd) — 24px diameter */
+.cursor-inner-halo {
   position: absolute;
   top: 0;
   left: 0;
-  width: 32px;
-  height: 32px;
-  margin-top: -16px;
-  margin-left: -16px;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  margin-left: -12px;
   border-radius: 50%;
-  border: 2px solid rgba(9, 9, 11, 0.85);
-  background: radial-gradient(circle, rgba(9, 9, 11, 0.14) 0%, rgba(9, 9, 11, 0.06) 60%, transparent 100%);
-  box-shadow: 0 0 14px rgba(0, 0, 0, 0.15);
+  background: #c1c1bd;
+  pointer-events: none;
+  will-change: transform;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              margin 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+/* 3. Outer Concentric Double-Ring: Exact Gray Outline (#c8cacc & #dbddde) — 46px diameter */
+.cursor-outer-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  margin-left: -23px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid #c8cacc;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.95), 0 0 0 3px #dbddde;
   pointer-events: none;
   will-change: transform;
   transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               margin 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s ease,
-              background 0.25s ease,
               box-shadow 0.25s ease;
-  z-index: 2;
-}
-
-/* 3. Outer Trailing Halo Ring with Black Ambient Background Aura */
-.cursor-ring-outer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 54px;
-  height: 54px;
-  margin-top: -27px;
-  margin-left: -27px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(9, 9, 11, 0.35);
-  background: radial-gradient(circle, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.02) 70%, transparent 100%);
-  box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
-  pointer-events: none;
-  will-change: transform;
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              margin 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.3s ease,
-              box-shadow 0.3s ease,
-              background 0.3s ease;
   z-index: 1;
 }
 
 /* ── Interactive Hover State (on buttons, links, cards) ── */
 .custom-cursor-container.cursor-hover .cursor-dot {
-  width: 18px;
-  height: 18px;
-  margin-top: -9px;
-  margin-left: -9px;
-  background: #000000;
-  box-shadow: 0 0 14px rgba(0, 0, 0, 0.7);
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  margin-left: -6px;
+  background: #201e1c;
 }
 
-.custom-cursor-container.cursor-hover .cursor-ring-inner {
-  width: 44px;
-  height: 44px;
-  margin-top: -22px;
-  margin-left: -22px;
-  border-color: #000000;
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.08) 60%, transparent 100%);
+.custom-cursor-container.cursor-hover .cursor-inner-halo {
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  margin-left: -14px;
+  background: #adada9;
 }
 
-.custom-cursor-container.cursor-hover .cursor-ring-outer {
-  width: 72px;
-  height: 72px;
-  margin-top: -36px;
-  margin-left: -36px;
-  border-color: rgba(0, 0, 0, 0.6);
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.03) 70%, transparent 100%);
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+.custom-cursor-container.cursor-hover .cursor-outer-ring {
+  width: 54px;
+  height: 54px;
+  margin-top: -27px;
+  margin-left: -27px;
+  border-color: #b0b2b5;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.95), 0 0 0 3.5px #c8cacc;
 }
 
 /* ── Clicking State (Tactile Spring Compression) ── */
-.custom-cursor-container.cursor-clicking .cursor-ring-inner {
-  width: 22px;
-  height: 22px;
-  margin-top: -11px;
-  margin-left: -11px;
-  border-color: #000000;
-  background: rgba(0, 0, 0, 0.25);
+.custom-cursor-container.cursor-clicking .cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  margin-left: -4px;
 }
 
-.custom-cursor-container.cursor-clicking .cursor-ring-outer {
-  width: 38px;
-  height: 38px;
-  margin-top: -19px;
-  margin-left: -19px;
-  border-color: rgba(0, 0, 0, 0.85);
+.custom-cursor-container.cursor-clicking .cursor-inner-halo {
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -10px;
+}
+
+.custom-cursor-container.cursor-clicking .cursor-outer-ring {
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  margin-left: -20px;
 }
 
 /* ── Expanding Concentric Click Ripple Burst ── */
@@ -9166,22 +9157,22 @@ body.contact-page-theme .navbar.scrolled {
   margin-top: -10px;
   margin-left: -10px;
   border-radius: 50%;
-  border: 1.5px solid rgba(0, 0, 0, 0.75);
+  border: 1.5px solid #9ca3af;
   pointer-events: none;
-  animation: cursorRippleWave 0.55s cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
+  animation: cursorRippleExact 0.5s cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
   z-index: 0;
 }
 
-@keyframes cursorRippleWave {
+@keyframes cursorRippleExact {
   0% {
     transform: scale(1);
-    opacity: 0.95;
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.4);
+    opacity: 0.9;
+    box-shadow: 0 0 0 0 rgba(156, 163, 175, 0.4);
   }
   100% {
-    transform: scale(4.4);
+    transform: scale(3.5);
     opacity: 0;
-    box-shadow: 0 0 0 14px rgba(0, 0, 0, 0);
+    box-shadow: 0 0 0 10px rgba(156, 163, 175, 0);
   }
 }
 

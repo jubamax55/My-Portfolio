@@ -33,29 +33,28 @@
     container.className = 'custom-cursor-container';
     container.setAttribute('aria-hidden', 'true');
     container.innerHTML = `
+      <div class="cursor-outer-ring" id="cursorOuterRing"></div>
+      <div class="cursor-inner-halo" id="cursorInnerHalo"></div>
       <div class="cursor-dot" id="cursorDot"></div>
-      <div class="cursor-ring-inner" id="cursorRingInner"></div>
-      <div class="cursor-ring-outer" id="cursorRingOuter"></div>
     `;
     document.body.appendChild(container);
 
     const dot = document.getElementById('cursorDot');
-    const ringInner = document.getElementById('cursorRingInner');
-    const ringOuter = document.getElementById('cursorRingOuter');
+    const innerHalo = document.getElementById('cursorInnerHalo');
+    const outerRing = document.getElementById('cursorOuterRing');
 
-    if (!dot || !ringInner || !ringOuter) return;
+    if (!dot || !innerHalo || !outerRing) return;
 
     let mouseX = -200;
     let mouseY = -200;
 
-    let innerX = -200;
-    let innerY = -200;
+    let haloX = -200;
+    let haloY = -200;
 
     let outerX = -200;
     let outerY = -200;
 
     let isVisible = false;
-    let rafId = null;
 
     // Linear interpolation
     function lerp(start, end, factor) {
@@ -69,8 +68,8 @@
 
       if (!isVisible) {
         isVisible = true;
-        innerX = mouseX;
-        innerY = mouseY;
+        haloX = mouseX;
+        haloY = mouseY;
         outerX = mouseX;
         outerY = mouseY;
         container.classList.add('cursor-visible');
@@ -83,18 +82,18 @@
     // Smooth Animation Frame Loop
     function renderLoop() {
       if (isVisible) {
-        // Inner ring follows with responsive lerp
-        innerX = lerp(innerX, mouseX, 0.28);
-        innerY = lerp(innerY, mouseY, 0.28);
-        ringInner.style.transform = `translate3d(${innerX}px, ${innerY}px, 0)`;
+        // Inner halo tracks immediately with the dot
+        haloX = lerp(haloX, mouseX, 0.45);
+        haloY = lerp(haloY, mouseY, 0.45);
+        innerHalo.style.transform = `translate3d(${haloX}px, ${haloY}px, 0)`;
 
-        // Outer halo ring follows with soft trailing physics
-        outerX = lerp(outerX, mouseX, 0.15);
-        outerY = lerp(outerY, mouseY, 0.15);
-        ringOuter.style.transform = `translate3d(${outerX}px, ${outerY}px, 0)`;
+        // Outer double-ring follows with soft trailing physics
+        outerX = lerp(outerX, mouseX, 0.22);
+        outerY = lerp(outerY, mouseY, 0.22);
+        outerRing.style.transform = `translate3d(${outerX}px, ${outerY}px, 0)`;
       }
 
-      rafId = requestAnimationFrame(renderLoop);
+      requestAnimationFrame(renderLoop);
     }
 
     renderLoop();
