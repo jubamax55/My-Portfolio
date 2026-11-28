@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient matching reference screenshot -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#f1f5f9"/>
+      <stop offset="75%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+
+    <!-- Subtle vignette shadow -->
+    <radialGradient id="vignette" cx="50%" cy="45%" r="60%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.25"/>
+    </radialGradient>
+
+    <!-- Metallic shine on emblem -->
+    <linearGradient id="emblemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="70%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="600" height="600" rx="36" fill="url(#bgGrad)"/>
+  <rect width="600" height="600" rx="36" fill="url(#vignette)"/>
+
+  <!-- Centered Logo Group -->
+  <g transform="translate(300, 260)" filter="url(#softShadow)" text-anchor="middle">
+    
+    <!-- Stylized Monogram N & Hexagonal Node Orbit (Tech/Startup emblem) -->
+    <!-- Central N Geometry -->
+    <g fill="url(#emblemGrad)">
+      <!-- Left Vertical Stem with Serifs -->
+      <path d="M -85,-110 L -45,-110 L -45,-95 L -55,-95 L -55,75 L -45,75 L -45,90 L -85,90 L -85,75 L -75,75 L -75,-95 L -85,-95 Z"/>
+      
+      <!-- Right Vertical Stem with Serifs -->
+      <path d="M 45,-110 L 85,-110 L 85,-95 L 75,-95 L 75,75 L 85,75 L 85,90 L 45,90 L 45,75 L 55,75 L 55,-95 L 45,-95 Z"/>
+      
+      <!-- Dynamic Diagonal Stroke -->
+      <path d="M -58,-100 L -42,-100 L 58,82 L 42,82 Z"/>
+    </g>
+
+    <!-- Circular Tech Orbit Node (Inspired by screenshot's circular creature/orb emblem) -->
+    <circle cx="-62" cy="38" r="34" fill="#090d16"/>
+    <circle cx="-72" cy="30" r="7" fill="#ffffff"/>
+    <circle cx="-50" cy="45" r="5" fill="#ffffff"/>
+    <!-- Antenna/Orbit pin -->
+    <line x1="-80" y1="20" x2="-95" y2="8" stroke="#090d16" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-98" cy="5" r="6" fill="#090d16"/>
+
+    <!-- Brand Typography below emblem matching TECHMISIFY serif in screenshot -->
+    <text x="0" y="155" 
+          font-family="'Times New Roman', 'Playfair Display', Georgia, serif" 
+          font-size="36" 
+          font-weight="700" 
+          letter-spacing="10" 
+          fill="#090d16">NEXIFY</text>
+
+    <!-- Subtitle Agency Tag -->
+    <text x="0" y="185" 
+          font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" 
+          font-size="11" 
+          font-weight="600" 
+          letter-spacing="5" 
+          fill="#475569">AI SOLUTIONS &amp; DIGITAL PRODUCTS</text>
+  </g>
+</svg>

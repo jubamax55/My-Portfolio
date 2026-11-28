@@ -2254,6 +2254,7 @@ body.projects-page-theme .logo-text {
 }
 
 /* Hover Accent Borders */
+.card-nexify:hover     { border-color: #6366f1; }
 .card-healthcare:hover { border-color: #7dd3fc; }
 .card-weather:hover    { border-color: #38bdf8; }
 .card-calc:hover       { border-color: #94a3b8; }
