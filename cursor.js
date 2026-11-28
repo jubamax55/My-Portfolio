@@ -26,6 +26,8 @@
     // Prevent duplicate creation
     if (document.getElementById('customCursorContainer')) return;
 
+    document.documentElement.classList.add('custom-cursor-enabled');
+
     const container = document.createElement('div');
     container.id = 'customCursorContainer';
     container.className = 'custom-cursor-container';

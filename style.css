@@ -9014,6 +9014,17 @@ body.contact-page-theme .navbar.scrolled {
 /* ══════════════════════════════════════════════
    MODERN CONCENTRIC ORBIT CURSOR
 ══════════════════════════════════════════════ */
+/* Completely remove default OS arrow & hand cursor on desktop when custom cursor is active */
+@media (pointer: fine) {
+  html.custom-cursor-enabled,
+  html.custom-cursor-enabled body,
+  html.custom-cursor-enabled *,
+  html.custom-cursor-enabled *::before,
+  html.custom-cursor-enabled *::after {
+    cursor: none !important;
+  }
+}
+
 .custom-cursor-container {
   position: fixed;
   top: 0;
@@ -9030,18 +9041,18 @@ body.contact-page-theme .navbar.scrolled {
   opacity: 1;
 }
 
-/* 1. Center Core Dot (Zero Latency) */
+/* 1. Center Core Dot (Zero Latency Precision Pointer) */
 .cursor-dot {
   position: absolute;
   top: 0;
   left: 0;
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  margin-left: -3.5px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  margin-left: -4px;
   border-radius: 50%;
   background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.7);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.85), 0 0 3px rgba(255, 255, 255, 0.7);
   pointer-events: none;
   will-change: transform;
   transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -9052,40 +9063,43 @@ body.contact-page-theme .navbar.scrolled {
   z-index: 3;
 }
 
-/* 2. Inner Concentric Ring (Medium Responsive Lerp) */
+/* 2. Inner Concentric Ring with Soft Translucent Lavender Background */
 .cursor-ring-inner {
   position: absolute;
   top: 0;
   left: 0;
-  width: 22px;
-  height: 22px;
-  margin-top: -11px;
-  margin-left: -11px;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  margin-left: -13px;
   border-radius: 50%;
-  border: 1.5px solid rgba(99, 102, 241, 0.55);
-  background: rgba(99, 102, 241, 0.05);
+  border: 1.8px solid rgba(99, 102, 241, 0.75);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(129, 140, 248, 0.14) 50%, rgba(99, 102, 241, 0.05) 85%, transparent 100%);
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.3);
   pointer-events: none;
   will-change: transform;
   transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               margin 0.25s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease,
-              background 0.25s ease;
+              background 0.25s ease,
+              box-shadow 0.25s ease;
   z-index: 2;
 }
 
-/* 3. Outer Trailing Halo Ring (Soft Floating Lerp) */
+/* 3. Outer Trailing Halo Ring with Ambient Background Aura */
 .cursor-ring-outer {
   position: absolute;
   top: 0;
   left: 0;
-  width: 42px;
-  height: 42px;
-  margin-top: -21px;
-  margin-left: -21px;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  margin-left: -24px;
   border-radius: 50%;
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.01) 70%, transparent 100%);
+  border: 1.2px solid rgba(99, 102, 241, 0.35);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(129, 140, 248, 0.08) 45%, rgba(99, 102, 241, 0.02) 75%, transparent 100%);
+  box-shadow: 0 0 28px rgba(99, 102, 241, 0.22);
   pointer-events: none;
   will-change: transform;
   transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
@@ -9097,50 +9111,51 @@ body.contact-page-theme .navbar.scrolled {
   z-index: 1;
 }
 
-/* ── Interactive Hover State ── */
+/* ── Interactive Hover State (on buttons, links, cards) ── */
 .custom-cursor-container.cursor-hover .cursor-dot {
-  width: 9px;
-  height: 9px;
-  margin-top: -4.5px;
-  margin-left: -4.5px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  margin-left: -5px;
   background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
-  box-shadow: 0 0 12px rgba(79, 70, 229, 0.9);
+  box-shadow: 0 0 14px rgba(79, 70, 229, 0.95);
 }
 
 .custom-cursor-container.cursor-hover .cursor-ring-inner {
-  width: 32px;
-  height: 32px;
-  margin-top: -16px;
-  margin-left: -16px;
-  border-color: rgba(79, 70, 229, 0.85);
-  background: rgba(99, 102, 241, 0.10);
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  margin-left: -18px;
+  border-color: rgba(79, 70, 229, 0.9);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(129, 140, 248, 0.18) 60%, transparent 100%);
 }
 
 .custom-cursor-container.cursor-hover .cursor-ring-outer {
-  width: 58px;
-  height: 58px;
-  margin-top: -29px;
-  margin-left: -29px;
-  border-color: rgba(99, 102, 241, 0.55);
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0.04) 70%, transparent 100%);
-  box-shadow: 0 0 22px rgba(99, 102, 241, 0.28);
+  width: 64px;
+  height: 64px;
+  margin-top: -32px;
+  margin-left: -32px;
+  border-color: rgba(99, 102, 241, 0.6);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(129, 140, 248, 0.10) 50%, rgba(99, 102, 241, 0.03) 80%, transparent 100%);
+  box-shadow: 0 0 32px rgba(99, 102, 241, 0.32);
 }
 
-/* ── Clicking State (Tactile Compression) ── */
+/* ── Clicking State (Tactile Spring Compression) ── */
 .custom-cursor-container.cursor-clicking .cursor-ring-inner {
-  width: 16px;
-  height: 16px;
-  margin-top: -8px;
-  margin-left: -8px;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  margin-left: -9px;
   border-color: #4338ca;
+  background: rgba(99, 102, 241, 0.35);
 }
 
 .custom-cursor-container.cursor-clicking .cursor-ring-outer {
-  width: 30px;
-  height: 30px;
-  margin-top: -15px;
-  margin-left: -15px;
-  border-color: rgba(67, 56, 202, 0.85);
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  margin-left: -17px;
+  border-color: rgba(67, 56, 202, 0.9);
 }
 
 /* ── Expanding Concentric Click Ripple Burst ── */
@@ -9151,7 +9166,7 @@ body.contact-page-theme .navbar.scrolled {
   margin-top: -10px;
   margin-left: -10px;
   border-radius: 50%;
-  border: 1.5px solid rgba(99, 102, 241, 0.7);
+  border: 1.5px solid rgba(99, 102, 241, 0.75);
   pointer-events: none;
   animation: cursorRippleWave 0.55s cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
   z-index: 0;
@@ -9160,13 +9175,13 @@ body.contact-page-theme .navbar.scrolled {
 @keyframes cursorRippleWave {
   0% {
     transform: scale(1);
-    opacity: 0.9;
-    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45);
+    opacity: 0.95;
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5);
   }
   100% {
-    transform: scale(4.2);
+    transform: scale(4.4);
     opacity: 0;
-    box-shadow: 0 0 0 12px rgba(99, 102, 241, 0);
+    box-shadow: 0 0 0 14px rgba(99, 102, 241, 0);
   }
 }
 
