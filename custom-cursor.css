@@ -1,0 +1,194 @@
+/* ==========================================================================
+   GLOBAL CUSTOM 4-LAYER ANIMATED CURSOR
+   Edit the variables below inside :root / .cc-root to tweak sizes, colors,
+   borders, halos, or interaction scale factors in one place.
+   ========================================================================== */
+
+:root {
+  /* ── Master Multiplier & Layer Diameters (Plain CSS px) ───────────────── */
+  --cursor-scale: 0.5;
+  --cursor-core-size: 32px;
+  --cursor-trail-size: 48px;
+  --cursor-ring-inner-size: 78px;
+  --cursor-ring-outer-size: 96px;
+
+  /* ── Interaction Scale Multipliers ────────────────────────────────────── */
+  --cursor-hover-ring-scale: 1.35;
+  --cursor-hover-trail-scale: 1.18;
+  --cursor-down-ring-scale: 0.85;
+  --cursor-down-core-scale: 0.82;
+
+  /* ── Light-Background Colors (Default) ────────────────────────────────── */
+  --cursor-core: #0a0805;
+  --cursor-core-rest: #2b2723;
+  --cursor-core-halo: 0 0 18px rgba(0, 0, 0, 0.14);
+  --cursor-trail: rgba(120, 120, 125, 0.50);
+  --cursor-ring: rgba(120, 125, 140, 0.45);
+  --cursor-outer-ring: rgba(120, 125, 140, 0.34);
+
+  /* ── Layer Elevation ──────────────────────────────────────────────────── */
+  --cursor-z: 2147483647;
+}
+
+/* Only mount and hide system cursor on fine-pointer hover-capable devices */
+@media (hover: hover) and (pointer: fine) {
+  html.cc-active,
+  html.cc-active body,
+  html.cc-active * {
+    cursor: none !important;
+  }
+
+  /* Ensure only one pointer cursor displays if an overlay carries an older cursor element */
+  html.cc-active .nx-cursor {
+    display: none !important;
+  }
+
+  /* Always preserve system cursor inside editable inputs & selects */
+  html.cc-active input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  html.cc-active textarea,
+  html.cc-active [contenteditable]:not([contenteditable="false"]) {
+    cursor: text !important;
+  }
+
+  html.cc-active select {
+    cursor: auto !important;
+  }
+
+  /* ── Dark-Background Theme Override (Auto-detected or data-cursor-theme) */
+  .cc-root[data-cursor-theme="dark"] {
+    --cursor-core: #fafafa;
+    --cursor-core-rest: #e2e8f0;
+    --cursor-core-halo: 0 0 18px rgba(255, 255, 255, 0.24);
+    --cursor-trail: rgba(215, 220, 232, 0.44);
+    --cursor-ring: rgba(226, 232, 240, 0.48);
+    --cursor-outer-ring: rgba(226, 232, 240, 0.32);
+  }
+
+  /* ── Root Container ─────────────────────────────────────────────────── */
+  .cc-root {
+    position: fixed;
+    inset: 0;
+    z-index: var(--cursor-z);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    contain: layout style;
+  }
+
+  .cc-root.is-visible {
+    opacity: 1;
+  }
+
+  .cc-root.is-hidden-input {
+    opacity: 0 !important;
+  }
+
+  /* Outer positional wrappers driven directly in JS via translate3d */
+  .cc-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    will-change: transform;
+    transform: translate3d(-100px, -100px, 0);
+  }
+
+  /* Inner centered circle shapes handle smooth color/scale transitions cleanly */
+  .cc-shape {
+    display: block;
+    box-sizing: border-box;
+    border-radius: 50%;
+    pointer-events: none;
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(1);
+    transition:
+      transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.24s ease,
+      border-color 0.24s ease,
+      box-shadow 0.24s ease,
+      opacity 0.2s ease;
+  }
+
+  /* Layer Order: Outer Ring < Inner Ring < Trail Dot < Core Dot */
+  .cc-layer--outer { z-index: 1; }
+  .cc-layer--inner { z-index: 2; }
+  .cc-layer--trail { z-index: 3; }
+  .cc-layer--core  { z-index: 4; }
+
+  /* 1. Core Dot (32px, instant follow, warm glow halo while moving) */
+  .cc-shape--core {
+    width: calc(var(--cursor-core-size) * var(--cursor-scale));
+    height: calc(var(--cursor-core-size) * var(--cursor-scale));
+    background-color: var(--cursor-core-rest);
+    box-shadow: none;
+  }
+
+  .cc-root.is-moving .cc-shape--core {
+    background-color: var(--cursor-core);
+    box-shadow: var(--cursor-core-halo);
+  }
+
+  /* 2. Trail Dot (48px, small lag) */
+  .cc-shape--trail {
+    width: calc(var(--cursor-trail-size) * var(--cursor-scale));
+    height: calc(var(--cursor-trail-size) * var(--cursor-scale));
+    background-color: var(--cursor-trail);
+  }
+
+  /* 3. Inner Ring (78px, thin 1.5px border) */
+  .cc-shape--inner {
+    width: calc(var(--cursor-ring-inner-size) * var(--cursor-scale));
+    height: calc(var(--cursor-ring-inner-size) * var(--cursor-scale));
+    background: transparent;
+    border: 1.5px solid var(--cursor-ring);
+  }
+
+  /* 4. Outer Ring (96px base * scale, thicker 2px softer border) */
+  .cc-shape--outer {
+    width: calc(var(--cursor-ring-outer-size) * var(--cursor-scale));
+    height: calc(var(--cursor-ring-outer-size) * var(--cursor-scale));
+    background: transparent;
+    border: 2px solid var(--cursor-outer-ring);
+  }
+
+  /* ── Hover State (Links, Buttons, [data-cursor="hover"]) ──────────────── */
+  .cc-root.is-hover .cc-shape--inner,
+  .cc-root.is-hover .cc-shape--outer {
+    transform: translate(-50%, -50%) scale(var(--cursor-hover-ring-scale));
+  }
+
+  .cc-root.is-hover .cc-shape--trail {
+    transform: translate(-50%, -50%) scale(var(--cursor-hover-trail-scale));
+  }
+
+  /* ── Mousedown Contract State (Overrides hover gracefully) ────────────── */
+  .cc-root.is-pressed .cc-shape--inner,
+  .cc-root.is-pressed .cc-shape--outer {
+    transform: translate(-50%, -50%) scale(var(--cursor-down-ring-scale));
+  }
+
+  .cc-root.is-pressed .cc-shape--core {
+    transform: translate(-50%, -50%) scale(var(--cursor-down-core-scale));
+  }
+
+  /* ── Reduced Motion Support: Single Instant Dot, No Trail/Lerp Stretch ── */
+  @media (prefers-reduced-motion: reduce) {
+    .cc-layer--trail,
+    .cc-layer--inner,
+    .cc-layer--outer {
+      display: none !important;
+    }
+
+    .cc-shape--core {
+      box-shadow: none !important;
+      transition: transform 0.1s linear, background-color 0.15s ease;
+    }
+  }
+}
+
+/* Never display custom cursor on touch/coarse pointer devices */
+@media (hover: none), (pointer: coarse) {
+  .cc-root {
+    display: none !important;
+  }
+}

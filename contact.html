@@ -13,11 +13,13 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="custom-cursor.css">
+  <link rel="stylesheet" href="contact-widget.css">
 </head>
 
 <body class="contact-page-theme">
 
-  <header class="navbar scrolled" id="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="index.html" class="nav-logo">
         <span class="logo-text">Noushad</span>
@@ -28,7 +30,7 @@
       <nav class="nav-links" id="navMenu">
         <a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About</a>
-        <a href="expert.html" class="nav-link">Skills</a>
+        <a href="expert.html" class="nav-link">Expert</a>
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="footprints.html" class="nav-link">Footprints</a>
         <a href="contact.html" class="nav-link active">Contact</a>
@@ -38,130 +40,98 @@
 
   <main>
 
-    <!-- Clean Fresh Contact Hero -->
+    <!-- Dark Contact Hero matching Reference Screenshot -->
     <section class="contact-fresh-hero">
       <div class="container text-center">
-        <h1 class="contact-fresh-title">Contact <span class="gradient-text">Me</span></h1>
-        <p class="contact-fresh-subtitle">Let's build something <span class="gradient-text">great together.</span></p>
+        <h1 class="contact-fresh-title">Get In <span class="contact-hero-accent">Touch</span></h1>
       </div>
     </section>
 
-    <!-- Clean Professional Contact Section -->
-    <section class="contact-fresh-section contact-pro-section">
+    <!-- Overlapping Quick Contact Cards + Centered Start a Conversation Form -->
+    <section class="contact-fresh-section">
       <div class="container">
-        <div class="contact-pro-grid">
 
-          <!-- Left Column: Professional Contact Channels -->
-          <div class="contact-pro-sidebar">
-            <h2 class="contact-pro-title">Reach out directly or send a message.</h2>
-            <p class="contact-pro-desc">Have a question or an exciting opportunity? Connect with me through any channel
-              below.</p>
+        <!-- 3 Overlapping Contact Cards -->
+        <div class="contact-top-cards-grid">
 
-            <div class="contact-channels-stack">
-
-              <!-- 1. Gmail -->
-              <a href="mailto:jubamax55@gmail.com" class="contact-channel-card gmail-channel">
-                <div class="channel-icon-box gmail">
-                  <i class="fa-solid fa-envelope"></i>
-                </div>
-                <div class="channel-info">
-                  <span class="channel-label">GMAIL</span>
-                  <span class="channel-value">jubamax55@gmail.com</span>
-                </div>
-                <span class="channel-action-arrow" title="Send Email" aria-label="Send Email">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-              </a>
-
-              <!-- 2. Contact Me -->
-              <a href="tel:01612424050" class="contact-channel-card phone-channel">
-                <div class="channel-icon-box phone">
-                  <i class="fa-solid fa-phone"></i>
-                </div>
-                <div class="channel-info">
-                  <span class="channel-label">CONTACT ME</span>
-                  <span class="channel-value">01612424050</span>
-                </div>
-                <span class="channel-action-arrow" title="Call Now" aria-label="Call Now">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-              </a>
-
-              <!-- 3. WhatsApp -->
-              <a href="https://wa.me/8801612424050" target="_blank" rel="noopener noreferrer"
-                class="contact-channel-card whatsapp-channel">
-                <div class="channel-icon-box whatsapp">
-                  <i class="fa-brands fa-whatsapp"></i>
-                </div>
-                <div class="channel-info">
-                  <span class="channel-label">WHATSAPP</span>
-                  <span class="channel-value">Chat With Me</span>
-                </div>
-                <span class="channel-action-arrow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-              </a>
-
-              <!-- 4. Telegram -->
-              <a href="https://t.me/+8801612424050" target="_blank" rel="noopener noreferrer"
-                class="contact-channel-card telegram-channel">
-                <div class="channel-icon-box telegram">
-                  <i class="fa-brands fa-telegram"></i>
-                </div>
-                <div class="channel-info">
-                  <span class="channel-label">TELEGRAM</span>
-                  <span class="channel-value">Chat With Me</span>
-                </div>
-                <span class="channel-action-arrow" title="Chat on Telegram" aria-label="Chat on Telegram">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-              </a>
-
+          <!-- 1. Email Me -->
+          <a href="mailto:jubamax55@gmail.com" class="contact-quick-card">
+            <div class="cq-icon-box cq-email">
+              <i class="fa-regular fa-envelope"></i>
             </div>
-
-            <div class="contact-location-note">
-              <i class="fa-solid fa-location-dot"></i>
-              <span>Dhaka, Bangladesh &bull; UTC+6</span>
+            <div class="cq-info">
+              <span class="cq-label">EMAIL ME</span>
+              <span class="cq-value">jubamax55@gmail.com</span>
             </div>
-          </div>
+          </a>
 
-          <!-- Right Column: Send a Message Form -->
-          <div class="contact-pro-form-col">
-            <div class="contact-form-card contact-card-fresh">
-              <h3 class="form-title">Send a Message</h3>
-              <p class="form-desc">Fill out the form below and I'll respond as soon as possible.</p>
-
-              <form id="conversationForm" class="clean-form">
-                <div class="clean-form-row">
-                  <div class="clean-form-field">
-                    <input type="text" id="convName" name="name" required autocomplete="name" placeholder="Name"
-                      aria-label="Name">
-                  </div>
-                  <div class="clean-form-field">
-                    <input type="email" id="convEmail" name="email" required autocomplete="email" placeholder="Email"
-                      aria-label="Email">
-                  </div>
-                </div>
-
-                <div class="clean-form-field">
-                  <input type="text" id="convSubject" name="subject" required placeholder="Subject"
-                    aria-label="Subject">
-                </div>
-
-                <div class="clean-form-field">
-                  <textarea id="convMsg" name="message" rows="5" required placeholder="Write Your Message..."
-                    aria-label="Write Your Message"></textarea>
-                </div>
-
-                <button type="submit" id="convSubmitBtn" class="clean-submit-btn">
-                  <span>Send Message</span>
-                  <i class="fa-solid fa-paper-plane"></i>
-                </button>
-              </form>
+          <!-- 2. Call Me -->
+          <a href="tel:01612424050" class="contact-quick-card">
+            <div class="cq-icon-box cq-phone">
+              <i class="fa-solid fa-phone"></i>
             </div>
-          </div>
+            <div class="cq-info">
+              <span class="cq-label">CALL ME</span>
+              <span class="cq-value">01612424050</span>
+            </div>
+          </a>
+
+          <!-- 3. WhatsApp -->
+          <a href="https://wa.me/8801612424050" target="_blank" rel="noopener noreferrer" class="contact-quick-card">
+            <div class="cq-icon-box cq-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="cq-info">
+              <span class="cq-label">WHATSAPP</span>
+              <span class="cq-value">Chat with Me</span>
+            </div>
+          </a>
 
         </div>
+
+        <!-- Centered "Start a Conversation" Card -->
+        <div class="contact-conv-card">
+          <div class="conv-card-header">
+            <div class="conv-header-icon">
+              <i class="fa-regular fa-paper-plane"></i>
+            </div>
+            <div>
+              <h2 class="conv-card-title">Start a Conversation</h2>
+              <p class="conv-card-subtitle">Fill out the form and I'll get back to you</p>
+            </div>
+          </div>
+
+          <form id="conversationForm" class="conv-form">
+            <div class="conv-form-row">
+              <div class="conv-form-field">
+                <label for="convName">FULL NAME</label>
+                <input type="text" id="convName" name="name" required autocomplete="name" placeholder="Your name">
+              </div>
+              <div class="conv-form-field">
+                <label for="convEmail">EMAIL</label>
+                <input type="email" id="convEmail" name="email" required autocomplete="email"
+                  placeholder="your.email@example.com">
+              </div>
+            </div>
+
+            <div class="conv-form-field">
+              <label for="convSubject">SUBJECT</label>
+              <input type="text" id="convSubject" name="subject" required placeholder="What is this regarding?">
+            </div>
+
+            <div class="conv-form-field">
+              <label for="convMsg">MESSAGE</label>
+              <textarea id="convMsg" name="message" rows="5" required
+                placeholder="Write your question or message here..."></textarea>
+            </div>
+
+            <button type="submit" id="convSubmitBtn" class="conv-submit-btn">
+              <span>SEND MESSAGE</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
       </div>
     </section>
 
@@ -319,7 +289,10 @@
       });
     }
   </script>
-  <script src="cursor.js" defer></script>
+  <script src="light-bg-anim.js" defer></script>
+  <script src="smooth-scroll.js" defer></script>
+  <script src="custom-cursor.js" defer></script>
+  <script src="contact-widget.js" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,157 @@
+/* ==========================================================================
+   NEXIFY SCROLL EFFECTS — Scroll-Reveal, Progress Bar, Hover Lift & Parallax
+   Additive-only enhancement for nexify.html; preserves all existing styles,
+   layout, colors, hero, navbar, and background canvas animations.
+   ========================================================================== */
+
+/* ── Top Purple Gradient Scroll-Progress Bar ─────────────────────────────── */
+.nx-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 200;
+  pointer-events: none;
+  background: transparent;
+}
+
+.nx-scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 52%, #c084fc 100%);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.7);
+  will-change: transform;
+}
+
+/* Prevent horizontal scrollbars from left/right reveal transforms */
+main > section:not(#home),
+footer.nx-footer-dark {
+  overflow-x: clip;
+}
+
+/* ── Scroll-Reveal Base & Directional Variants (Gated via html.nx-sr-ready) ── */
+html.nx-sr-ready .nx-reveal {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate3d(0, 40px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--nx-reveal-delay, 0s),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--nx-reveal-delay, 0s),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--nx-reveal-delay, 0s);
+  will-change: opacity, transform, filter;
+}
+
+html.nx-sr-ready .nx-reveal.nx-reveal--left {
+  filter: blur(5px);
+  transform: translate3d(-40px, 0, 0);
+}
+
+html.nx-sr-ready .nx-reveal.nx-reveal--right {
+  filter: blur(5px);
+  transform: translate3d(40px, 0, 0);
+}
+
+html.nx-sr-ready .nx-reveal.nx-reveal--zoom {
+  filter: blur(6px);
+  transform: translate3d(0, 18px, 0) scale(0.94);
+}
+
+/* Revealed Active State */
+html.nx-sr-ready .nx-reveal.nx-revealed {
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Release will-change and restore snappy card hover timing after entrance */
+html.nx-sr-ready .nx-reveal.nx-reveal-done {
+  will-change: auto;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* ── Gentle Card Floating Hover Effect (Purple Glow Only on Hover) ───────── */
+.nx-why-card.nx-revealed:hover,
+.nx-card.nx-revealed:hover,
+.nx-ms-card.nx-revealed:hover,
+.nx-fstat.nx-revealed:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 20px 44px rgba(139, 92, 246, 0.22), 0 0 24px rgba(139, 92, 246, 0.14);
+}
+
+/* Keep non-reveal hover lift if JS/IntersectionObserver is skipped */
+html:not(.nx-sr-ready) .nx-why-card:hover,
+html:not(.nx-sr-ready) .nx-card:hover,
+html:not(.nx-sr-ready) .nx-ms-card:hover,
+html:not(.nx-sr-ready) .nx-fstat:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 20px 44px rgba(139, 92, 246, 0.22), 0 0 24px rgba(139, 92, 246, 0.14);
+}
+
+/* ── Subtle Background Glow Parallax (Below Hero Only) ───────────────────── */
+.nx-gyro-aura {
+  transform: translate3d(0, var(--nx-parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+.nx-roadmap-visual-card::before {
+  transform: translate3d(0, var(--nx-parallax-y, 0px), 0) scale(1.06);
+  will-change: transform;
+}
+
+/* ── Tablet & Mobile Motion Tuning ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  html.nx-sr-ready .nx-reveal {
+    transform: translate3d(0, 28px, 0);
+  }
+
+  html.nx-sr-ready .nx-reveal.nx-reveal--left {
+    transform: translate3d(-20px, 0, 0);
+  }
+
+  html.nx-sr-ready .nx-reveal.nx-reveal--right {
+    transform: translate3d(20px, 0, 0);
+  }
+}
+
+/* ── Reduced Motion Accessibility Support ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .nx-scroll-progress {
+    display: none;
+  }
+
+  html.nx-sr-ready .nx-reveal,
+  html.nx-sr-ready .nx-reveal.nx-reveal--left,
+  html.nx-sr-ready .nx-reveal.nx-reveal--right,
+  html.nx-sr-ready .nx-reveal.nx-reveal--zoom,
+  html.nx-sr-ready .nx-reveal.nx-revealed {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .nx-why-card.nx-revealed:hover,
+  .nx-card.nx-revealed:hover,
+  .nx-ms-card.nx-revealed:hover,
+  .nx-fstat.nx-revealed:hover,
+  html:not(.nx-sr-ready) .nx-why-card:hover,
+  html:not(.nx-sr-ready) .nx-card:hover,
+  html:not(.nx-sr-ready) .nx-ms-card:hover,
+  html:not(.nx-sr-ready) .nx-fstat:hover {
+    transform: none;
+  }
+
+  .nx-gyro-aura,
+  .nx-roadmap-visual-card::before {
+    transform: none !important;
+    will-change: auto;
+  }
+}

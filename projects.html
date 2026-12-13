@@ -14,7 +14,15 @@
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="weather-details.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="guessing-game-details.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="custom-cursor.css">
+  <link rel="stylesheet" href="contact-widget.css">
 </head>
 
 <body class="projects-page-theme">
@@ -43,12 +51,10 @@
     <section class="projects-section-white">
       <div class="container">
 
-        <!-- Projects Header -->
+        <!-- Projects Header (Matching 2nd Screenshot) -->
         <div class="projects-hero-header">
-          <div class="projects-eyebrow-pill">
-            <span class="pill-dot"></span> FEATURED CASE STUDIES &amp; SYSTEMS
-          </div>
-          <h1 class="projects-hero-title">Featured <span class="gradient-text">Projects</span></h1>
+          <h1 class="projects-hero-title">Projects</h1>
+          <div class="projects-title-bar"></div>
           <p class="projects-hero-subtitle">
             A showcase of software systems, web applications, and interactive digital solutions engineered with clean
             architecture, modern APIs, and responsive design.
@@ -107,12 +113,11 @@
                   <!-- Right: Slate Frame with Cover Image & Stacked Buttons -->
                   <div class="tcard-slate-frame">
                     <div class="tcard-preview-window">
-                      <img src="project-healthcare.jpg" alt="Healthcare Management System" class="tcard-photo-img"
-                        loading="lazy">
+                      <img src="images/healthcare-preview.webp" alt="Healthcare Management System home screen"
+                        class="tcard-photo-img" loading="lazy">
                     </div>
                     <div class="tcard-actions-stack">
-                      <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer"
-                        class="tbtn-live">
+                      <a href="healthcare-system.html" class="tbtn-live">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live
                       </a>
                       <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer"
@@ -185,11 +190,12 @@
                         loading="lazy">
                     </div>
                     <div class="tcard-actions-stack">
-                      <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer"
-                        class="tbtn-live">
+                      <a href="#weather-details" data-weather-live-trigger="projects"
+                        aria-label="Open interactive Weather App overview" class="tbtn-live">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live
                       </a>
-                      <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer"
+                      <!-- TODO: Replace placeholder GitHub URL with your live Weather App repository -->
+                      <a href="https://github.com/jubamax55/weather-app" target="_blank" rel="noopener noreferrer"
                         class="tbtn-github">
                         <i class="fa-brands fa-github"></i> GitHub
                       </a>
@@ -233,12 +239,13 @@
                         loading="lazy">
                     </div>
                     <div class="tcard-actions-stack">
-                      <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer"
-                        class="tbtn-live">
+                      <a href="#guessing-game-details" data-guessing-live-trigger="projects"
+                        aria-label="Launch Number Guessing Game arcade overview" class="tbtn-live">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live
                       </a>
-                      <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer"
-                        class="tbtn-github">
+                      <!-- TODO: Replace placeholder GitHub URL with your Number Guessing Game repository -->
+                      <a href="https://github.com/jubamax55/number-guessing-game" target="_blank"
+                        rel="noopener noreferrer" class="tbtn-github">
                         <i class="fa-brands fa-github"></i> GitHub
                       </a>
                     </div>
@@ -356,7 +363,7 @@
                         loading="lazy">
                     </div>
                     <div class="tcard-actions-stack">
-                      <a href="https://nexify.com" target="_blank" rel="noopener noreferrer" class="tbtn-live">
+                      <a href="nexify.html" target="_blank" rel="noopener noreferrer" class="tbtn-live">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live
                       </a>
                       <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer"
@@ -569,7 +576,16 @@
       });
     }
   </script>
-  <script src="cursor.js" defer></script>
+  <script src="light-bg-anim.js" defer></script>
+  <script src="smooth-scroll.js" defer></script>
+  <script src="weather-details.js" defer></script>
+  <script src="weather-details-phase2.js" defer></script>
+  <script src="weather-details-phase3.js" defer></script>
+  <script src="guessing-game-details.js" defer></script>
+  <script src="guessing-game-details-phase2.js" defer></script>
+  <script src="guessing-game-details-phase3.js" defer></script>
+  <script src="custom-cursor.js" defer></script>
+  <script src="contact-widget.js" defer></script>
 </body>
 
 </html>

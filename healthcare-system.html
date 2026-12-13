@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare Management System — Case Study | Noushad</title>
+  <meta name="description"
+    content="Case study of Healthcare Management System: a hospital administration and clinical SQL database platform engineered with HTML5, CSS3, JavaScript, and relational SQL.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="healthcare-system.css">
+  <link rel="stylesheet" href="custom-cursor.css">
+  <link rel="stylesheet" href="contact-widget.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR (Deep Navy Header with NOUSHAD Logo & Back Button)
+       ============================================================ -->
+  <header class="hc-navbar" id="hcNavbar">
+    <div class="hc-container hc-nav-inner">
+      <a href="index.html" class="hc-nav-logo" aria-label="Noushad Portfolio Home">
+        <span class="hc-logo-text">NOUSHAD</span>
+      </a>
+
+      <!-- Center Portfolio Capsule Navigation -->
+      <nav class="hc-nav-links" id="hcNavMenu" aria-label="Primary Navigation">
+        <a href="index.html" class="hc-nav-link">Home</a>
+        <a href="about.html" class="hc-nav-link">About</a>
+        <a href="expert.html" class="hc-nav-link">Expert</a>
+        <a href="projects.html" class="hc-nav-link active">Projects</a>
+        <a href="footprints.html" class="hc-nav-link">Footprints</a>
+        <a href="contact.html" class="hc-nav-link">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Back to Projects, Theme Toggle, Mobile Toggle -->
+      <div class="hc-nav-actions">
+        <a href="projects.html" class="hc-back-btn">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Projects</span>
+        </a>
+        <button type="button" class="hc-theme-toggle" id="hcThemeToggle" aria-label="Toggle dark or light mode"
+          aria-pressed="false" title="Switch Light / Dark Mode">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="hc-menu-toggle" id="hcMenuToggle" aria-label="Open navigation menu"
+          aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         1. HERO SECTION (Deep Navy Canvas + Animated ECG SVG)
+         ============================================================ -->
+    <section class="hc-hero" id="overview">
+      <!-- Animated Clinical Grid & ECG Heartbeat Wave Backdrop -->
+      <div class="hc-hero-bg" aria-hidden="true">
+        <div class="hc-hero-grid-pattern"></div>
+        <div class="hc-hero-glow hc-hero-glow-left"></div>
+        <div class="hc-hero-glow hc-hero-glow-right"></div>
+
+        <!-- Dual Layered Animated ECG Heartbeat SVG Lines -->
+        <svg class="hc-ecg-svg" viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hcEcgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4f46e5" stop-opacity="0" />
+              <stop offset="18%" stop-color="#818cf8" stop-opacity="0.55" />
+              <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.95" />
+              <stop offset="82%" stop-color="#38bdf8" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+            </linearGradient>
+            <filter id="hcEcgGlow" x="-10%" y="-40%" width="120%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Baseline Reference ECG Trace -->
+          <path class="hc-ecg-base"
+            d="M0,170 L180,170 L205,170 L218,150 L232,188 L248,72 L264,232 L278,136 L292,170 L460,170 L485,170 L498,150 L512,188 L528,72 L544,232 L558,136 L572,170 L760,170 L785,170 L798,150 L812,188 L828,72 L844,232 L858,136 L872,170 L1060,170 L1085,170 L1098,150 L1112,188 L1128,72 L1144,232 L1158,136 L1172,170 L1440,170"
+            fill="none" stroke="rgba(129, 140, 248, 0.14)" stroke-width="1.5" />
+
+          <!-- Moving Illuminated Heartbeat Signal Pulse -->
+          <path class="hc-ecg-pulse"
+            d="M0,170 L180,170 L205,170 L218,150 L232,188 L248,72 L264,232 L278,136 L292,170 L460,170 L485,170 L498,150 L512,188 L528,72 L544,232 L558,136 L572,170 L760,170 L785,170 L798,150 L812,188 L828,72 L844,232 L858,136 L872,170 L1060,170 L1085,170 L1098,150 L1112,188 L1128,72 L1144,232 L1158,136 L1172,170 L1440,170"
+            fill="none" stroke="url(#hcEcgGrad)" stroke-width="2.6" stroke-linecap="round"
+            filter="url(#hcEcgGlow)" />
+        </svg>
+      </div>
+
+      <div class="hc-container hc-hero-content">
+        <div class="hc-hero-eyebrow hc-reveal">
+          <span class="hc-pulse-dot" aria-hidden="true"></span>
+          <span>FULL-STACK CASE STUDY &bull; CLINICAL OPERATIONS</span>
+        </div>
+
+        <h1 class="hc-hero-title hc-reveal" data-delay="70">
+          Healthcare Management <span class="hc-hero-accent">System</span>
+        </h1>
+
+        <p class="hc-hero-tagline hc-reveal" data-delay="140">
+          Hospital administration &amp; clinical database platform
+        </p>
+
+        <p class="hc-hero-summary hc-reveal" data-delay="200">
+          Engineered with normalized relational SQL tables, conflict-free physician slot orchestration, and rapid patient
+          EMR lookup for structured clinical workflows.
+        </p>
+
+        <!-- Tech Stack Badges -->
+        <div class="hc-hero-badges hc-reveal" data-delay="260" aria-label="Technologies used">
+          <span class="hc-badge"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5</span>
+          <span class="hc-badge"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> CSS3</span>
+          <span class="hc-badge"><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</span>
+          <span class="hc-badge"><i class="fa-solid fa-database" aria-hidden="true"></i> SQL Database</span>
+        </div>
+
+        <!-- Primary CTA Actions -->
+        <div class="hc-hero-actions hc-reveal" data-delay="320">
+          <a href="#demo" class="hc-btn hc-btn-primary">
+            <i class="fa-solid fa-play" aria-hidden="true"></i>
+            <span>Launch Live Demo</span>
+          </a>
+          <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer"
+            class="hc-btn hc-btn-ghost">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. ANIMATED COUNT-UP STATS (Fictional Clinical Scale Data)
+         ============================================================ -->
+    <section class="hc-section hc-stats-section" id="stats" aria-label="Platform metrics">
+      <div class="hc-container">
+        <div class="hc-stats-grid">
+          <article class="hc-stat-card hc-reveal">
+            <div class="hc-stat-icon"><i class="fa-solid fa-user-injured" aria-hidden="true"></i></div>
+            <div class="hc-stat-num" data-target="14850" data-suffix="+">0</div>
+            <div class="hc-stat-label">Patients Indexed</div>
+            <span class="hc-stat-meta">Fictional demo EMR dataset</span>
+          </article>
+
+          <article class="hc-stat-card hc-reveal" data-delay="80">
+            <div class="hc-stat-icon"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></div>
+            <div class="hc-stat-num" data-target="240" data-suffix="+">0</div>
+            <div class="hc-stat-label">Active Doctors</div>
+            <span class="hc-stat-meta">Rostered across shifts</span>
+          </article>
+
+          <article class="hc-stat-card hc-reveal" data-delay="160">
+            <div class="hc-stat-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></div>
+            <div class="hc-stat-num" data-target="18" data-suffix="">0</div>
+            <div class="hc-stat-label">Departments</div>
+            <span class="hc-stat-meta">Cardiology, Pediatrics &amp; OPD</span>
+          </article>
+
+          <article class="hc-stat-card hc-reveal" data-delay="240">
+            <div class="hc-stat-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+            <div class="hc-stat-num" data-target="92400" data-suffix="+">0</div>
+            <div class="hc-stat-label">Appointments Logged</div>
+            <span class="hc-stat-meta">Zero double-booking conflicts</span>
+          </article>
+
+          <article class="hc-stat-card hc-reveal" data-delay="320">
+            <div class="hc-stat-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div>
+            <div class="hc-stat-num" data-target="99.98" data-decimals="2" data-suffix="%">0</div>
+            <div class="hc-stat-label">Query Uptime</div>
+            <span class="hc-stat-meta">ACID-verified clinical integrity</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. PROBLEM -> SOLUTION TWO-COLUMN SECTION
+         ============================================================ -->
+    <section class="hc-section" id="problem-solution">
+      <div class="hc-container">
+        <div class="hc-section-head hc-reveal">
+          <span class="hc-eyebrow">ENGINEERING CONTEXT</span>
+          <h2 class="hc-section-title">Problem &rarr; <span class="hc-text-indigo">Solution</span></h2>
+          <p class="hc-section-sub">
+            Replacing fragmented hospital spreadsheets and appointment overlaps with a deterministic SQL-backed workflow.
+          </p>
+        </div>
+
+        <div class="hc-ps-grid">
+          <!-- Left: Problem Card -->
+          <article class="hc-ps-card hc-ps-problem hc-reveal">
+            <div class="hc-ps-header">
+              <div class="hc-ps-icon hc-ps-icon-problem">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+              </div>
+              <div>
+                <span class="hc-ps-kicker">THE BOTTLENECK</span>
+                <h3 class="hc-ps-title">Clinical Administration Friction</h3>
+              </div>
+            </div>
+
+            <ul class="hc-ps-list">
+              <li>
+                <span class="hc-ps-li-ico"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></span>
+                <div>
+                  <strong>Duplicate Patient Records</strong>
+                  <p>Unlinked paper intake logs created fragmented visit histories across departments.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hc-ps-li-ico"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></span>
+                <div>
+                  <strong>Double-Booked Physician Slots</strong>
+                  <p>Manual scheduling allowed overlapping OPD consultations during peak triage hours.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hc-ps-li-ico"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></span>
+                <div>
+                  <strong>Slow Cross-Ward Retrieval</strong>
+                  <p>Nurses and receptionists wasted minutes hunting through flat files for allergy alerts.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Center Connector Arrow -->
+          <div class="hc-ps-arrow hc-reveal" data-delay="120" aria-hidden="true">
+            <span class="hc-ps-arrow-pill">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <!-- Right: Solution Card -->
+          <article class="hc-ps-card hc-ps-solution hc-reveal" data-delay="180">
+            <div class="hc-ps-header">
+              <div class="hc-ps-icon hc-ps-icon-solution">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              </div>
+              <div>
+                <span class="hc-ps-kicker">ARCHITECTED FIX</span>
+                <h3 class="hc-ps-title">Relational &amp; Conflict-Safe Platform</h3>
+              </div>
+            </div>
+
+            <ul class="hc-ps-list">
+              <li>
+                <span class="hc-ps-li-ico"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                <div>
+                  <strong>3NF Normalized Patient Schema</strong>
+                  <p>Single-source Patient MRN foreign keys link encounters, labs, and prescriptions cleanly.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hc-ps-li-ico"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                <div>
+                  <strong>Composite Slot Lock Constraints</strong>
+                  <p>Unique <code>(doctor_id, slot_timestamp)</code> SQL guards prevent double bookings at DB level.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hc-ps-li-ico"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                <div>
+                  <strong>Indexed Instant Clinical Search</strong>
+                  <p>B-Tree indexes on MRN, national ID, and triage severity return records in milliseconds.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. INTERACTIVE LIVE DEMO (4-Tab Mini Hospital Dashboard)
+         ============================================================ -->
+    <section class="hc-section hc-demo-placeholder-section" id="demo">
+      <div class="hc-container">
+        <div class="hc-section-head hc-reveal">
+          <span class="hc-eyebrow">SANDBOX WORKSPACE</span>
+          <h2 class="hc-section-title">Interactive <span class="hc-text-indigo">Live Demo</span></h2>
+          <p class="hc-section-sub">
+            Test live patient CRUD, conflict-safe doctor scheduling, real-time ECG telemetry, and dynamic bed occupancy
+            gauges persisted cleanly in <code>localStorage</code>.
+          </p>
+        </div>
+
+        <div class="hc-demo-shell hc-reveal" data-delay="90">
+          <!-- Top Clinical App Bar -->
+          <div class="hc-demo-topbar">
+            <div class="hc-demo-brand-wrap">
+              <span class="hc-demo-live-badge">
+                <span class="hc-pulse-dot" aria-hidden="true"></span>
+                <span>MedCore Clinical OS</span>
+              </span>
+              <div class="hc-demo-mini-metrics" aria-label="Live summary counts">
+                <span><strong id="hcSummaryPatients">0</strong> Patients</span>
+                <span><strong id="hcSummaryAppts">0</strong> Bookings</span>
+                <span><strong id="hcSummaryBeds">0%</strong> Beds Filled</span>
+              </div>
+            </div>
+
+            <button type="button" class="hc-btn-reset" id="hcResetDemoBtn">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Demo</span>
+            </button>
+          </div>
+
+          <!-- 4 Interactive Module Tabs -->
+          <div class="hc-demo-tabs" role="tablist" aria-label="Hospital Dashboard Modules">
+            <button type="button" class="hc-tab-btn active" role="tab" aria-selected="true"
+              aria-controls="hcPanelPatients" id="hcTabPatients" data-tab="patients">
+              <i class="fa-solid fa-hospital-user" aria-hidden="true"></i>
+              <span>Patient Records</span>
+            </button>
+            <button type="button" class="hc-tab-btn" role="tab" aria-selected="false"
+              aria-controls="hcPanelAppointments" id="hcTabAppointments" data-tab="appointments">
+              <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+              <span>Appointment Booking</span>
+            </button>
+            <button type="button" class="hc-tab-btn" role="tab" aria-selected="false" aria-controls="hcPanelVitals"
+              id="hcTabVitals" data-tab="vitals">
+              <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+              <span>Patient Vitals Monitor</span>
+            </button>
+            <button type="button" class="hc-tab-btn" role="tab" aria-selected="false" aria-controls="hcPanelBeds"
+              id="hcTabBeds" data-tab="beds">
+              <i class="fa-solid fa-bed-pulse" aria-hidden="true"></i>
+              <span>Bed Occupancy</span>
+            </button>
+          </div>
+
+          <!-- ── TAB 1: PATIENT RECORDS ── -->
+          <div class="hc-tab-panel active" role="tabpanel" id="hcPanelPatients" aria-labelledby="hcTabPatients">
+            <div class="hc-panel-toolbar">
+              <div class="hc-toolbar-inputs">
+                <div class="hc-search-box">
+                  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                  <input type="search" id="hcPatientSearch" placeholder="Search name, MRN, or doctor..."
+                    aria-label="Search patient records">
+                </div>
+                <select id="hcFilterDept" class="hc-select" aria-label="Filter by department">
+                  <option value="all">All Wards / Depts</option>
+                  <option value="ICU">ICU</option>
+                  <option value="General">General</option>
+                  <option value="Emergency">Emergency</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                </select>
+                <select id="hcFilterStatus" class="hc-select" aria-label="Filter by status">
+                  <option value="all">All Statuses</option>
+                  <option value="Stable">Stable</option>
+                  <option value="Monitoring">Monitoring</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+              <button type="button" class="hc-btn hc-btn-primary hc-btn-sm" id="hcAddPatientBtn">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span>Add Patient</span>
+              </button>
+            </div>
+
+            <div class="hc-table-wrap">
+              <table class="hc-table">
+                <thead>
+                  <tr>
+                    <th><button type="button" class="hc-sort-btn" data-sort="mrn">MRN <i
+                          class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                    <th><button type="button" class="hc-sort-btn" data-sort="name">Patient <i
+                          class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                    <th><button type="button" class="hc-sort-btn" data-sort="age">Age / Sex <i
+                          class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                    <th><button type="button" class="hc-sort-btn" data-sort="department">Ward <i
+                          class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                    <th><button type="button" class="hc-sort-btn" data-sort="doctor">Physician <i
+                          class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                    <th><button type="button" class="hc-sort-btn" data-sort="status">Status <i
+                          class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                    <th>Bed State</th>
+                    <th class="hc-th-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="hcPatientTbody"></tbody>
+              </table>
+              <div class="hc-empty-state" id="hcPatientEmpty" hidden>
+                <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                <p>No patient records match your current search or filter criteria.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB 2: APPOINTMENT BOOKING ── -->
+          <div class="hc-tab-panel" role="tabpanel" id="hcPanelAppointments" aria-labelledby="hcTabAppointments"
+            hidden>
+            <div class="hc-appt-layout">
+              <!-- Left: Calendar + Slot Picker + Form -->
+              <div class="hc-appt-booking-col">
+                <div class="hc-subhead">
+                  <h3>1. Choose Attending Physician</h3>
+                </div>
+                <div class="hc-doc-grid" id="hcDocSelector"></div>
+
+                <div class="hc-subhead" style="margin-top: 22px;">
+                  <h3>2. Select Clinic Date &amp; Time Slot</h3>
+                  <input type="date" id="hcApptDateInput" class="hc-date-picker" aria-label="Custom clinic date">
+                </div>
+                <div class="hc-date-strip" id="hcDateStrip"></div>
+
+                <div class="hc-slot-legend">
+                  <span><i class="hc-dot-open"></i> Open</span>
+                  <span><i class="hc-dot-selected"></i> Selected</span>
+                  <span><i class="hc-dot-booked"></i> Already Booked (Conflict Test)</span>
+                </div>
+                <div class="hc-slot-grid" id="hcSlotGrid"></div>
+
+                <form id="hcApptForm" class="hc-appt-form" novalidate>
+                  <div class="hc-appt-inputs-row">
+                    <div class="hc-form-group">
+                      <label for="hcApptPatient">Patient Full Name</label>
+                      <input type="text" id="hcApptPatient" placeholder="e.g. Tanvir Ahmed" autocomplete="off">
+                    </div>
+                    <div class="hc-form-group">
+                      <label for="hcApptReason">Consultation Reason</label>
+                      <input type="text" id="hcApptReason" placeholder="e.g. Cardiac follow-up" autocomplete="off">
+                    </div>
+                  </div>
+
+                  <div class="hc-conflict-alert" id="hcBookingAlert" role="alert" hidden>
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    <span id="hcBookingAlertText"></span>
+                  </div>
+
+                  <button type="submit" class="hc-btn hc-btn-primary hc-btn-full">
+                    <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+                    <span>Confirm Appointment Slot</span>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Right: Upcoming Schedule List -->
+              <div class="hc-appt-list-col">
+                <div class="hc-subhead">
+                  <h3>Scheduled Queue</h3>
+                  <span class="hc-count-pill" id="hcApptCountBadge">0 bookings</span>
+                </div>
+                <div class="hc-appt-queue" id="hcApptList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB 3: PATIENT VITALS MONITOR ── -->
+          <div class="hc-tab-panel" role="tabpanel" id="hcPanelVitals" aria-labelledby="hcTabVitals" hidden>
+            <div class="hc-vitals-toolbar">
+              <div class="hc-vitals-select-wrap">
+                <label for="hcVitalsPatientSelect">Monitored Patient</label>
+                <select id="hcVitalsPatientSelect" class="hc-select"></select>
+              </div>
+
+              <div class="hc-vitals-controls">
+                <div class="hc-preset-group" role="group" aria-label="Simulate vital condition">
+                  <button type="button" class="hc-preset-btn active" data-preset="normal">Normal Sinus</button>
+                  <button type="button" class="hc-preset-btn" data-preset="tachycardia">Tachycardia</button>
+                  <button type="button" class="hc-preset-btn" data-preset="hypoxia">Hypoxia &amp; Fever</button>
+                </div>
+                <button type="button" class="hc-btn-outline" id="hcEcgToggleBtn">
+                  <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                  <span>Pause</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Clinical Range Alert Banner -->
+            <div class="hc-vitals-banner is-normal" id="hcVitalsAlertBanner" role="status">
+              <i class="fa-solid fa-heart-circle-check" aria-hidden="true"></i>
+              <span id="hcVitalsBannerText">All parameters within healthy physiological range.</span>
+            </div>
+
+            <!-- Real-time ECG Canvas Oscilloscope -->
+            <div class="hc-ecg-monitor-wrap">
+              <div class="hc-ecg-hud">
+                <span class="hc-ecg-lead">LEAD II &bull; 25 mm/s</span>
+                <span class="hc-ecg-live-bpm" id="hcEcgHudBpm">76 BPM</span>
+              </div>
+              <canvas id="hcEcgCanvas" height="190" aria-label="Live patient ECG waveform"></canvas>
+            </div>
+
+            <!-- 4 Live Readout Cards -->
+            <div class="hc-vitals-cards">
+              <article class="hc-vital-tile" id="hcTileHr">
+                <div class="hc-vt-head">
+                  <span>Heart Rate</span>
+                  <span class="hc-vt-badge" id="hcBadgeHr">Normal</span>
+                </div>
+                <div class="hc-vt-value" id="hcValHr">76 <small>BPM</small></div>
+                <div class="hc-vt-range">Normal: 60 &ndash; 100 BPM</div>
+              </article>
+
+              <article class="hc-vital-tile" id="hcTileSpo2">
+                <div class="hc-vt-head">
+                  <span>SpO<sub>2</sub> Oxygen</span>
+                  <span class="hc-vt-badge" id="hcBadgeSpo2">Normal</span>
+                </div>
+                <div class="hc-vt-value" id="hcValSpo2">98 <small>%</small></div>
+                <div class="hc-vt-range">Normal: 95 &ndash; 100%</div>
+              </article>
+
+              <article class="hc-vital-tile" id="hcTileBp">
+                <div class="hc-vt-head">
+                  <span>Blood Pressure</span>
+                  <span class="hc-vt-badge" id="hcBadgeBp">Normal</span>
+                </div>
+                <div class="hc-vt-value" id="hcValBp">118/76 <small>mmHg</small></div>
+                <div class="hc-vt-range">Normal: 95&ndash;135 / 60&ndash;85</div>
+              </article>
+
+              <article class="hc-vital-tile" id="hcTileTemp">
+                <div class="hc-vt-head">
+                  <span>Temperature</span>
+                  <span class="hc-vt-badge" id="hcBadgeTemp">Normal</span>
+                </div>
+                <div class="hc-vt-value" id="hcValTemp">36.7 <small>&deg;C</small></div>
+                <div class="hc-vt-range">Normal: 36.1 &ndash; 37.5 &deg;C</div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ── TAB 4: BED OCCUPANCY ── -->
+          <div class="hc-tab-panel" role="tabpanel" id="hcPanelBeds" aria-labelledby="hcTabBeds" hidden>
+            <div class="hc-gauges-grid" id="hcBedGauges"></div>
+
+            <div class="hc-bed-roster-box">
+              <div class="hc-subhead">
+                <div>
+                  <h3>Ward Admission &amp; Discharge Control</h3>
+                  <p class="hc-bed-subtext">Admit or discharge patients below to update circular ward gauges in real
+                    time.</p>
+                </div>
+                <select id="hcBedWardFilter" class="hc-select" aria-label="Filter roster by ward">
+                  <option value="all">All Wards</option>
+                  <option value="ICU">ICU</option>
+                  <option value="General">General</option>
+                  <option value="Emergency">Emergency</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                </select>
+              </div>
+
+              <div class="hc-bed-roster-list" id="hcBedRoster"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patient Add / Edit Modal -->
+      <div class="hc-modal-backdrop" id="hcPatientModal" aria-hidden="true">
+        <div class="hc-modal" role="dialog" aria-modal="true" aria-labelledby="hcPatientModalTitle">
+          <div class="hc-modal-head">
+            <h3 id="hcPatientModalTitle">Add New Patient</h3>
+            <button type="button" class="hc-modal-close" id="hcClosePatientModal" aria-label="Close modal">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <form id="hcPatientForm" class="hc-modal-form" novalidate>
+            <input type="hidden" id="hcEditPatientId">
+
+            <div class="hc-modal-row">
+              <div class="hc-form-group">
+                <label for="hcFormName">Full Name *</label>
+                <input type="text" id="hcFormName" placeholder="e.g. Nafisa Chowdhury" required>
+                <span class="hc-field-err" id="hcErrName"></span>
+              </div>
+              <div class="hc-form-group">
+                <label for="hcFormAge">Age *</label>
+                <input type="number" id="hcFormAge" min="0" max="120" placeholder="e.g. 34" required>
+                <span class="hc-field-err" id="hcErrAge"></span>
+              </div>
+            </div>
+
+            <div class="hc-modal-row">
+              <div class="hc-form-group">
+                <label for="hcFormGender">Gender</label>
+                <select id="hcFormGender" class="hc-select hc-select-full">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="hc-form-group">
+                <label for="hcFormDept">Ward / Department</label>
+                <select id="hcFormDept" class="hc-select hc-select-full">
+                  <option value="General">General</option>
+                  <option value="ICU">ICU</option>
+                  <option value="Emergency">Emergency</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="hc-modal-row">
+              <div class="hc-form-group">
+                <label for="hcFormDoctor">Attending Physician *</label>
+                <select id="hcFormDoctor" class="hc-select hc-select-full">
+                  <option value="Dr. Ariful Hasan">Dr. Ariful Hasan</option>
+                  <option value="Dr. Farhana Rahman">Dr. Farhana Rahman</option>
+                  <option value="Dr. Tariqul Islam">Dr. Tariqul Islam</option>
+                  <option value="Dr. Nusrat Jahan">Dr. Nusrat Jahan</option>
+                </select>
+              </div>
+              <div class="hc-form-group">
+                <label for="hcFormStatus">Clinical Status</label>
+                <select id="hcFormStatus" class="hc-select hc-select-full">
+                  <option value="Stable">Stable</option>
+                  <option value="Monitoring">Monitoring</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="hc-checkbox-row">
+              <input type="checkbox" id="hcFormAdmitted" checked>
+              <span>Admit patient directly to an assigned ward bed</span>
+            </label>
+            <span class="hc-field-err" id="hcErrAdmit"></span>
+
+            <div class="hc-modal-actions">
+              <button type="button" class="hc-btn-outline" id="hcCancelPatientModal">Cancel</button>
+              <button type="submit" class="hc-btn hc-btn-primary hc-btn-sm">Save Record</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Delete Patient Confirmation Modal -->
+      <div class="hc-modal-backdrop" id="hcDeleteModal" aria-hidden="true">
+        <div class="hc-modal hc-modal-sm" role="dialog" aria-modal="true" aria-labelledby="hcDeleteModalTitle">
+          <div class="hc-modal-head">
+            <h3 id="hcDeleteModalTitle">Delete Patient Record?</h3>
+            <button type="button" class="hc-modal-close" id="hcCloseDeleteModal" aria-label="Close confirmation">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="hc-modal-form">
+            <p class="hc-delete-copy">
+              Are you sure you want to remove <strong id="hcDeleteTargetName">this patient</strong> from the clinical
+              database? If admitted, their assigned ward bed will be freed.
+            </p>
+            <div class="hc-modal-actions">
+              <button type="button" class="hc-btn-outline" id="hcCancelDeleteBtn">Keep Record</button>
+              <button type="button" class="hc-btn hc-btn-danger hc-btn-sm" id="hcConfirmDeleteBtn">Delete
+                Record</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation Toast Stack -->
+      <div class="hc-toast-container" id="hcToastContainer" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <!-- ============================================================
+         5. SYSTEM ARCHITECTURE FLOW DIAGRAM (Hover/Focus Tooltips)
+         ============================================================ -->
+    <section class="hc-section" id="architecture">
+      <div class="hc-container">
+        <div class="hc-section-head hc-reveal">
+          <span class="hc-eyebrow">DATA PIPELINE</span>
+          <h2 class="hc-section-title">System <span class="hc-text-indigo">Architecture</span></h2>
+          <p class="hc-section-sub">
+            Hover or focus any layer below to inspect responsibilities, validation rules, and relational persistence.
+          </p>
+        </div>
+
+        <div class="hc-arch-flow">
+          <!-- Node 1: Frontend -->
+          <article class="hc-arch-node hc-reveal" tabindex="0"
+            aria-describedby="hcTooltipFrontend">
+            <div class="hc-arch-step">LAYER 01</div>
+            <div class="hc-arch-ico"><i class="fa-solid fa-desktop" aria-hidden="true"></i></div>
+            <h3 class="hc-arch-title">Frontend UI</h3>
+            <p class="hc-arch-sub">HTML5 &bull; CSS3 &bull; Vanilla JS</p>
+            <span class="hc-arch-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Hover for specs</span>
+
+            <div class="hc-arch-tooltip" id="hcTooltipFrontend" role="tooltip">
+              <strong>Presentation &amp; Intake Layer</strong>
+              <p>Semantic accessible forms, client-side vitals validation, optimistic UI feedback, and role-scoped views
+                for receptionists and doctors.</p>
+            </div>
+          </article>
+
+          <!-- Animated Connector 1 -->
+          <div class="hc-arch-connector hc-reveal" data-delay="90" aria-hidden="true">
+            <span class="hc-conn-line"><span class="hc-conn-dot"></span></span>
+            <span class="hc-conn-label">Validated Payloads</span>
+          </div>
+
+          <!-- Node 2: Business Logic -->
+          <article class="hc-arch-node hc-arch-node-center hc-reveal" data-delay="150" tabindex="0"
+            aria-describedby="hcTooltipLogic">
+            <div class="hc-arch-step">LAYER 02</div>
+            <div class="hc-arch-ico"><i class="fa-solid fa-gears" aria-hidden="true"></i></div>
+            <h3 class="hc-arch-title">Business Logic</h3>
+            <p class="hc-arch-sub">Scheduling &bull; Triage &amp; Guards</p>
+            <span class="hc-arch-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Hover for specs</span>
+
+            <div class="hc-arch-tooltip" id="hcTooltipLogic" role="tooltip">
+              <strong>Domain Rules &amp; Conflict Guard</strong>
+              <p>Checks physician shift windows, enforces triage priority queues, sanitizes clinical inputs, and wraps
+                bookings in atomic operations.</p>
+            </div>
+          </article>
+
+          <!-- Animated Connector 2 -->
+          <div class="hc-arch-connector hc-reveal" data-delay="210" aria-hidden="true">
+            <span class="hc-conn-line"><span class="hc-conn-dot"></span></span>
+            <span class="hc-conn-label">Parameterized Queries</span>
+          </div>
+
+          <!-- Node 3: SQL Database -->
+          <article class="hc-arch-node hc-reveal" data-delay="270" tabindex="0"
+            aria-describedby="hcTooltipSql">
+            <div class="hc-arch-step">LAYER 03</div>
+            <div class="hc-arch-ico"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+            <h3 class="hc-arch-title">SQL Database</h3>
+            <p class="hc-arch-sub">3NF Schema &bull; Foreign Keys &bull; Indexes</p>
+            <span class="hc-arch-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Hover for specs</span>
+
+            <div class="hc-arch-tooltip" id="hcTooltipSql" role="tooltip">
+              <strong>Relational Clinical Persistence</strong>
+              <p>Normalized <code>patients</code>, <code>doctors</code>, <code>departments</code>, and
+                <code>appointments</code> tables with ACID transactions and unique slot constraints.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. DATABASE DESIGN (Interactive ER Diagram & SQL Schema)
+         ============================================================ -->
+    <section class="hc-section hc-section-alt" id="database-design">
+      <div class="hc-container">
+        <div class="hc-section-head hc-reveal">
+          <span class="hc-eyebrow">RELATIONAL 3NF MODEL</span>
+          <h2 class="hc-section-title">Database <span class="hc-text-indigo">Design</span></h2>
+          <p class="hc-section-sub">
+            Normalized six-table relational schema enforcing referential integrity, ward capacity linkage, and conflict-free
+            appointment scheduling.
+          </p>
+        </div>
+
+        <!-- Interactive ER Diagram Stage -->
+        <div class="hc-er-stage hc-reveal" data-delay="80">
+          <div class="hc-er-toolbar">
+            <div class="hc-er-legend" aria-label="Schema Key Legend">
+              <span class="hc-er-leg-item"><span class="hc-key-pk">PK</span> Primary Key</span>
+              <span class="hc-er-leg-item"><span class="hc-key-fk">FK</span> Foreign Key</span>
+              <span class="hc-er-leg-item"><span class="hc-key-uq">UQ</span> Unique</span>
+            </div>
+            <div class="hc-er-status" id="hcErStatus">
+              Hover or click any table below to trace foreign-key links
+            </div>
+          </div>
+
+          <div class="hc-er-canvas" id="hcErCanvas">
+            <!-- Dynamic SVG Cardinality Connectors Rendered by JS -->
+            <svg class="hc-er-lines" id="hcErLines" aria-hidden="true"></svg>
+
+            <div class="hc-er-grid">
+              <!-- Entity 1: Departments -->
+              <article class="hc-er-card" data-entity="departments" tabindex="0">
+                <div class="hc-er-card-head">
+                  <span class="hc-er-title"><i class="fa-solid fa-hospital" aria-hidden="true"></i> Departments</span>
+                  <span class="hc-er-rel-count">Master</span>
+                </div>
+                <ul class="hc-er-fields">
+                  <li><span class="hc-key-pk">PK</span> <span class="hc-col-name">department_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-uq">UQ</span> <span class="hc-col-name">dept_name</span> <span class="hc-col-type">VARCHAR(80)</span></li>
+                  <li><span class="hc-key-none"></span> <span class="hc-col-name">floor_wing</span> <span class="hc-col-type">VARCHAR(30)</span></li>
+                  <li><span class="hc-key-none"></span> <span class="hc-col-name">bed_capacity</span> <span class="hc-col-type">INT</span></li>
+                </ul>
+              </article>
+
+              <!-- Entity 2: Doctors -->
+              <article class="hc-er-card" data-entity="doctors" tabindex="0">
+                <div class="hc-er-card-head">
+                  <span class="hc-er-title"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Doctors</span>
+                  <span class="hc-er-rel-count">Staff</span>
+                </div>
+                <ul class="hc-er-fields">
+                  <li><span class="hc-key-pk">PK</span> <span class="hc-col-name">doctor_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-fk">FK</span> <span class="hc-col-name">department_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-none"></span> <span class="hc-col-name">full_name</span> <span class="hc-col-type">VARCHAR(120)</span></li>
+                  <li><span class="hc-key-uq">UQ</span> <span class="hc-col-name">license_no</span> <span class="hc-col-type">VARCHAR(40)</span></li>
+                </ul>
+              </article>
+
+              <!-- Entity 3: Patients -->
+              <article class="hc-er-card" data-entity="patients" tabindex="0">
+                <div class="hc-er-card-head">
+                  <span class="hc-er-title"><i class="fa-solid fa-user-injured" aria-hidden="true"></i> Patients</span>
+                  <span class="hc-er-rel-count">Core EMR</span>
+                </div>
+                <ul class="hc-er-fields">
+                  <li><span class="hc-key-pk">PK</span> <span class="hc-col-name">patient_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-uq">UQ</span> <span class="hc-col-name">mrn_code</span> <span class="hc-col-type">VARCHAR(20)</span></li>
+                  <li><span class="hc-key-none"></span> <span class="hc-col-name">full_name</span> <span class="hc-col-type">VARCHAR(120)</span></li>
+                  <li><span class="hc-key-none"></span> <span class="hc-col-name">clinical_status</span> <span class="hc-col-type">ENUM</span></li>
+                </ul>
+              </article>
+
+              <!-- Entity 4: Beds -->
+              <article class="hc-er-card" data-entity="beds" tabindex="0">
+                <div class="hc-er-card-head">
+                  <span class="hc-er-title"><i class="fa-solid fa-bed-pulse" aria-hidden="true"></i> Beds</span>
+                  <span class="hc-er-rel-count">Ward</span>
+                </div>
+                <ul class="hc-er-fields">
+                  <li><span class="hc-key-pk">PK</span> <span class="hc-col-name">bed_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-fk">FK</span> <span class="hc-col-name">department_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-fk">FK</span> <span class="hc-col-name">patient_id</span> <span class="hc-col-type">INT NULL</span></li>
+                  <li><span class="hc-key-uq">UQ</span> <span class="hc-col-name">bed_code</span> <span class="hc-col-type">VARCHAR(16)</span></li>
+                </ul>
+              </article>
+
+              <!-- Entity 5: Appointments -->
+              <article class="hc-er-card" data-entity="appointments" tabindex="0">
+                <div class="hc-er-card-head">
+                  <span class="hc-er-title"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Appointments</span>
+                  <span class="hc-er-rel-count">Booking</span>
+                </div>
+                <ul class="hc-er-fields">
+                  <li><span class="hc-key-pk">PK</span> <span class="hc-col-name">appointment_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-fk">FK</span> <span class="hc-col-name">patient_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-fk">FK</span> <span class="hc-col-name">doctor_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-uq">UQ</span> <span class="hc-col-name">visit_date + slot_time</span> <span class="hc-col-type">SLOT</span></li>
+                </ul>
+              </article>
+
+              <!-- Entity 6: Billing -->
+              <article class="hc-er-card" data-entity="billing" tabindex="0">
+                <div class="hc-er-card-head">
+                  <span class="hc-er-title"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> Billing</span>
+                  <span class="hc-er-rel-count">Finance</span>
+                </div>
+                <ul class="hc-er-fields">
+                  <li><span class="hc-key-pk">PK</span> <span class="hc-col-name">bill_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-fk">FK</span> <span class="hc-col-name">patient_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-fk">FK</span> <span class="hc-col-name">appointment_id</span> <span class="hc-col-type">INT</span></li>
+                  <li><span class="hc-key-none"></span> <span class="hc-col-name">total_amount</span> <span class="hc-col-type">DECIMAL(10,2)</span></li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Syntax-Highlighted SQL Schema Block + Copy Button -->
+        <div class="hc-sql-card hc-reveal" data-delay="140">
+          <div class="hc-sql-bar">
+            <div class="hc-sql-chrome">
+              <span class="hc-sql-dots" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+              <span class="hc-sql-filename">healthcare_schema.sql</span>
+              <span class="hc-sql-dialect">SQL-92 &bull; 3NF DDL</span>
+            </div>
+
+            <button type="button" class="hc-copy-sql-btn" id="hcCopySqlBtn">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span>Copy SQL</span>
+            </button>
+          </div>
+
+          <pre class="hc-sql-pre" id="hcSqlPre"><code class="hc-sql-code"><span class="sql-cmt">-- 1. Hospital Departments (Ward &amp; Capacity Master)</span>
+<span class="sql-kw">CREATE TABLE</span> <span class="sql-tbl">departments</span> (
+  department_id   <span class="sql-type">INT</span> <span class="sql-kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  dept_name       <span class="sql-type">VARCHAR</span>(<span class="sql-num">80</span>) <span class="sql-kw">NOT NULL UNIQUE</span>,
+  floor_wing      <span class="sql-type">VARCHAR</span>(<span class="sql-num">30</span>) <span class="sql-kw">NOT NULL</span>,
+  bed_capacity    <span class="sql-type">INT</span> <span class="sql-kw">NOT NULL CHECK</span> (bed_capacity &gt;= <span class="sql-num">0</span>)
+);
+
+<span class="sql-cmt">-- 2. Attending Physicians Linked to Departments</span>
+<span class="sql-kw">CREATE TABLE</span> <span class="sql-tbl">doctors</span> (
+  doctor_id       <span class="sql-type">INT</span> <span class="sql-kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  department_id   <span class="sql-type">INT</span> <span class="sql-kw">NOT NULL</span>,
+  full_name       <span class="sql-type">VARCHAR</span>(<span class="sql-num">120</span>) <span class="sql-kw">NOT NULL</span>,
+  specialization  <span class="sql-type">VARCHAR</span>(<span class="sql-num">80</span>) <span class="sql-kw">NOT NULL</span>,
+  license_no      <span class="sql-type">VARCHAR</span>(<span class="sql-num">40</span>) <span class="sql-kw">NOT NULL UNIQUE</span>,
+  <span class="sql-kw">FOREIGN KEY</span> (department_id) <span class="sql-kw">REFERENCES</span> <span class="sql-tbl">departments</span>(department_id)
+);
+
+<span class="sql-cmt">-- 3. Centralized Patient EMR Records</span>
+<span class="sql-kw">CREATE TABLE</span> <span class="sql-tbl">patients</span> (
+  patient_id      <span class="sql-type">INT</span> <span class="sql-kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  mrn_code        <span class="sql-type">VARCHAR</span>(<span class="sql-num">20</span>) <span class="sql-kw">NOT NULL UNIQUE</span>,
+  full_name       <span class="sql-type">VARCHAR</span>(<span class="sql-num">120</span>) <span class="sql-kw">NOT NULL</span>,
+  age             <span class="sql-type">INT</span> <span class="sql-kw">CHECK</span> (age <span class="sql-kw">BETWEEN</span> <span class="sql-num">0</span> <span class="sql-kw">AND</span> <span class="sql-num">120</span>),
+  gender          <span class="sql-type">VARCHAR</span>(<span class="sql-num">16</span>) <span class="sql-kw">NOT NULL</span>,
+  clinical_status <span class="sql-type">VARCHAR</span>(<span class="sql-num">20</span>) <span class="sql-kw">DEFAULT</span> <span class="sql-str">'Stable'</span>,
+  created_at      <span class="sql-type">TIMESTAMP</span> <span class="sql-kw">DEFAULT CURRENT_TIMESTAMP</span>
+);
+
+<span class="sql-cmt">-- 4. Conflict-Safe Appointment Scheduling (Double-Booking Guard)</span>
+<span class="sql-kw">CREATE TABLE</span> <span class="sql-tbl">appointments</span> (
+  appointment_id  <span class="sql-type">INT</span> <span class="sql-kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  patient_id      <span class="sql-type">INT</span> <span class="sql-kw">NOT NULL</span>,
+  doctor_id       <span class="sql-type">INT</span> <span class="sql-kw">NOT NULL</span>,
+  visit_date      <span class="sql-type">DATE</span> <span class="sql-kw">NOT NULL</span>,
+  slot_time       <span class="sql-type">VARCHAR</span>(<span class="sql-num">16</span>) <span class="sql-kw">NOT NULL</span>,
+  reason          <span class="sql-type">VARCHAR</span>(<span class="sql-num">200</span>),
+  <span class="sql-kw">FOREIGN KEY</span> (patient_id) <span class="sql-kw">REFERENCES</span> <span class="sql-tbl">patients</span>(patient_id) <span class="sql-kw">ON DELETE CASCADE</span>,
+  <span class="sql-kw">FOREIGN KEY</span> (doctor_id) <span class="sql-kw">REFERENCES</span> <span class="sql-tbl">doctors</span>(doctor_id),
+  <span class="sql-kw">CONSTRAINT</span> uq_doctor_slot <span class="sql-kw">UNIQUE</span> (doctor_id, visit_date, slot_time)
+);
+
+<span class="sql-cmt">-- 5. Real-Time Ward Bed Allocation</span>
+<span class="sql-kw">CREATE TABLE</span> <span class="sql-tbl">beds</span> (
+  bed_id          <span class="sql-type">INT</span> <span class="sql-kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  department_id   <span class="sql-type">INT</span> <span class="sql-kw">NOT NULL</span>,
+  patient_id      <span class="sql-type">INT</span> <span class="sql-kw">UNIQUE</span>,
+  bed_code        <span class="sql-type">VARCHAR</span>(<span class="sql-num">16</span>) <span class="sql-kw">NOT NULL UNIQUE</span>,
+  is_occupied     <span class="sql-type">BOOLEAN</span> <span class="sql-kw">DEFAULT FALSE</span>,
+  <span class="sql-kw">FOREIGN KEY</span> (department_id) <span class="sql-kw">REFERENCES</span> <span class="sql-tbl">departments</span>(department_id),
+  <span class="sql-kw">FOREIGN KEY</span> (patient_id) <span class="sql-kw">REFERENCES</span> <span class="sql-tbl">patients</span>(patient_id) <span class="sql-kw">ON DELETE SET NULL</span>
+);
+
+<span class="sql-cmt">-- 6. Patient Clinical Billing &amp; Settlement Ledger</span>
+<span class="sql-kw">CREATE TABLE</span> <span class="sql-tbl">billing</span> (
+  bill_id         <span class="sql-type">INT</span> <span class="sql-kw">PRIMARY KEY AUTO_INCREMENT</span>,
+  patient_id      <span class="sql-type">INT</span> <span class="sql-kw">NOT NULL</span>,
+  appointment_id  <span class="sql-type">INT</span> <span class="sql-kw">UNIQUE</span>,
+  total_amount    <span class="sql-type">DECIMAL</span>(<span class="sql-num">10</span>, <span class="sql-num">2</span>) <span class="sql-kw">NOT NULL</span>,
+  payment_status  <span class="sql-type">VARCHAR</span>(<span class="sql-num">20</span>) <span class="sql-kw">DEFAULT</span> <span class="sql-str">'Pending'</span>,
+  issued_at       <span class="sql-type">TIMESTAMP</span> <span class="sql-kw">DEFAULT CURRENT_TIMESTAMP</span>,
+  <span class="sql-kw">FOREIGN KEY</span> (patient_id) <span class="sql-kw">REFERENCES</span> <span class="sql-tbl">patients</span>(patient_id),
+  <span class="sql-kw">FOREIGN KEY</span> (appointment_id) <span class="sql-kw">REFERENCES</span> <span class="sql-tbl">appointments</span>(appointment_id)
+);
+
+<span class="sql-kw">CREATE INDEX</span> idx_patient_mrn <span class="sql-kw">ON</span> <span class="sql-tbl">patients</span>(mrn_code);
+<span class="sql-kw">CREATE INDEX</span> idx_appt_schedule <span class="sql-kw">ON</span> <span class="sql-tbl">appointments</span>(doctor_id, visit_date);</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. KEY FEATURES ANIMATED CARD GRID
+         ============================================================ -->
+    <section class="hc-section" id="features">
+      <div class="hc-container">
+        <div class="hc-section-head hc-reveal">
+          <span class="hc-eyebrow">CORE CAPABILITIES</span>
+          <h2 class="hc-section-title">Key <span class="hc-text-indigo">Features</span></h2>
+          <p class="hc-section-sub">
+            Purpose-built modules designed for clarity under clinical time pressure.
+          </p>
+        </div>
+
+        <div class="hc-features-grid">
+          <article class="hc-feature-card hc-reveal">
+            <div class="hc-feature-ico"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i></div>
+            <h3 class="hc-feature-title">Conflict-Safe Scheduling</h3>
+            <p class="hc-feature-desc">
+              Real-time availability verification prevents overlapping consultations across shared specialists and clinic
+              rooms.
+            </p>
+          </article>
+
+          <article class="hc-feature-card hc-reveal" data-delay="70">
+            <div class="hc-feature-ico"><i class="fa-solid fa-file-medical" aria-hidden="true"></i></div>
+            <h3 class="hc-feature-title">Unified Patient EMR</h3>
+            <p class="hc-feature-desc">
+              Centralizes demographics, blood group, chronic conditions, allergies, and visit notes under one unique MRN.
+            </p>
+          </article>
+
+          <article class="hc-feature-card hc-reveal" data-delay="140">
+            <div class="hc-feature-ico"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
+            <h3 class="hc-feature-title">Doctor Roster Management</h3>
+            <p class="hc-feature-desc">
+              Maps specialists to clinical departments with shift schedules, specialization tags, and consultation quotas.
+            </p>
+          </article>
+
+          <article class="hc-feature-card hc-reveal" data-delay="210">
+            <div class="hc-feature-ico"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+            <h3 class="hc-feature-title">Instant Clinical Search</h3>
+            <p class="hc-feature-desc">
+              Multi-column filtering across patient names, doctor codes, and department status with zero page reloads.
+            </p>
+          </article>
+
+          <article class="hc-feature-card hc-reveal" data-delay="280">
+            <div class="hc-feature-ico"><i class="fa-solid fa-notes-medical" aria-hidden="true"></i></div>
+            <h3 class="hc-feature-title">Triage &amp; Priority Flags</h3>
+            <p class="hc-feature-desc">
+              Color-coded acuity markers highlight urgent admissions and pending diagnostics at the top of the queue.
+            </p>
+          </article>
+
+          <article class="hc-feature-card hc-reveal" data-delay="350">
+            <div class="hc-feature-ico"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+            <h3 class="hc-feature-title">Referential Data Integrity</h3>
+            <p class="hc-feature-desc">
+              Strict SQL foreign keys and non-null checks block orphaned medical records or partial deletions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         8. CHALLENGES & LEARNINGS VERTICAL TIMELINE
+         ============================================================ -->
+    <section class="hc-section hc-section-alt" id="challenges">
+      <div class="hc-container">
+        <div class="hc-section-head hc-reveal">
+          <span class="hc-eyebrow">ENGINEERING RETROSPECTIVE</span>
+          <h2 class="hc-section-title">Challenges &amp; <span class="hc-text-indigo">Learnings</span></h2>
+          <p class="hc-section-sub">
+            Key technical tradeoffs tackled while structuring hospital workflows into clean SQL and vanilla JavaScript.
+          </p>
+        </div>
+
+        <div class="hc-timeline">
+          <article class="hc-tl-item hc-reveal">
+            <div class="hc-tl-marker" aria-hidden="true">01</div>
+            <div class="hc-tl-card">
+              <div class="hc-tl-meta">CONCURRENCY &amp; SCHEDULING</div>
+              <h3 class="hc-tl-title">Preventing Appointment Slot Race Conditions</h3>
+              <p class="hc-tl-desc">
+                <strong>Challenge:</strong> Two reception desks booking the same physician at the same timestamp.<br>
+                <strong>Learning:</strong> Front-end checks alone aren&rsquo;t sufficient; enforcing a composite
+                <code>UNIQUE (doctor_id, visit_date, slot_time)</code> index at the SQL layer guarantees absolute
+                uniqueness.
+              </p>
+            </div>
+          </article>
+
+          <article class="hc-tl-item hc-reveal" data-delay="90">
+            <div class="hc-tl-marker" aria-hidden="true">02</div>
+            <div class="hc-tl-card">
+              <div class="hc-tl-meta">DATABASE NORMALIZATION</div>
+              <h3 class="hc-tl-title">Balancing 3NF Clarity with Dashboard Read Speed</h3>
+              <p class="hc-tl-desc">
+                <strong>Challenge:</strong> Repeated hospital department labels caused update anomalies.<br>
+                <strong>Learning:</strong> Splitting into normalized tables paired with indexed foreign-key
+                <code>JOIN</code> views kept data clean while keeping daily schedule queries fast.
+              </p>
+            </div>
+          </article>
+
+          <article class="hc-tl-item hc-reveal" data-delay="180">
+            <div class="hc-tl-marker" aria-hidden="true">03</div>
+            <div class="hc-tl-card">
+              <div class="hc-tl-meta">UI/UX ERGONOMICS</div>
+              <h3 class="hc-tl-title">Reducing Cognitive Load on Clinical Forms</h3>
+              <p class="hc-tl-desc">
+                <strong>Challenge:</strong> Long patient admission forms overwhelmed users on smaller tablet screens.<br>
+                <strong>Learning:</strong> Grouping fields into scannable cards with inline validation hints improved
+                entry speed and prevented invalid MRN submissions.
+              </p>
+            </div>
+          </article>
+
+          <article class="hc-tl-item hc-reveal" data-delay="270">
+            <div class="hc-tl-marker" aria-hidden="true">04</div>
+            <div class="hc-tl-card">
+              <div class="hc-tl-meta">VANILLA ARCHITECTURE</div>
+              <h3 class="hc-tl-title">Framework-Free State &amp; Modular Vanilla JS</h3>
+              <p class="hc-tl-desc">
+                <strong>Challenge:</strong> Keeping table filters, theme state, and form validation synchronized without
+                external libraries.<br>
+                <strong>Learning:</strong> Organizing event handlers around a single state store with delegated DOM
+                updates kept the bundle lightweight and predictable.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         9. TECH STACK ANIMATED BARS
+         ============================================================ -->
+    <section class="hc-section" id="tech-stack">
+      <div class="hc-container">
+        <div class="hc-section-head hc-reveal">
+          <span class="hc-eyebrow">IMPLEMENTATION BREAKDOWN</span>
+          <h2 class="hc-section-title">Tech Stack <span class="hc-text-indigo">Distribution</span></h2>
+          <p class="hc-section-sub">
+            Core technologies powering the interface, client logic, and relational clinical schema.
+          </p>
+        </div>
+
+        <div class="hc-stack-card hc-reveal" data-delay="100">
+          <div class="hc-bar-item">
+            <div class="hc-bar-head">
+              <span class="hc-bar-name"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5 &mdash; Semantic Clinical Views &amp; Forms</span>
+              <span class="hc-bar-pct">95%</span>
+            </div>
+            <div class="hc-bar-track">
+              <div class="hc-bar-fill" data-width="95%"></div>
+            </div>
+          </div>
+
+          <div class="hc-bar-item">
+            <div class="hc-bar-head">
+              <span class="hc-bar-name"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> CSS3 &mdash; Responsive Grid, Glassmorphism &amp; Themes</span>
+              <span class="hc-bar-pct">92%</span>
+            </div>
+            <div class="hc-bar-track">
+              <div class="hc-bar-fill" data-width="92%"></div>
+            </div>
+          </div>
+
+          <div class="hc-bar-item">
+            <div class="hc-bar-head">
+              <span class="hc-bar-name"><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript &mdash; State Sync, Filters &amp; Validation</span>
+              <span class="hc-bar-pct">90%</span>
+            </div>
+            <div class="hc-bar-track">
+              <div class="hc-bar-fill" data-width="90%"></div>
+            </div>
+          </div>
+
+          <div class="hc-bar-item">
+            <div class="hc-bar-head">
+              <span class="hc-bar-name"><i class="fa-solid fa-database" aria-hidden="true"></i> SQL Database &mdash; Normalized Schema, Constraints &amp; Joins</span>
+              <span class="hc-bar-pct">94%</span>
+            </div>
+            <div class="hc-bar-track">
+              <div class="hc-bar-fill" data-width="94%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         9. FINAL CTA SECTION
+         ============================================================ -->
+    <section class="hc-section hc-cta-section" id="cta">
+      <div class="hc-container">
+        <div class="hc-cta-banner hc-reveal">
+          <span class="hc-cta-pill">NEXT STEPS</span>
+          <h2 class="hc-cta-title">Interested in Clinical &amp; Full-Stack Systems?</h2>
+          <p class="hc-cta-desc">
+            Explore the source repositories, browse more engineering projects, or get in touch directly.
+          </p>
+
+          <div class="hc-cta-actions">
+            <a href="contact.html" class="hc-btn hc-btn-primary">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span>Contact</span>
+            </a>
+            <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer"
+              class="hc-btn hc-btn-ghost">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="projects.html" class="hc-btn hc-btn-ghost">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>Back to Projects</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Portfolio Footer -->
+  <footer class="hc-footer">
+    <div class="hc-container hc-footer-inner">
+      <div>
+        <div class="hc-footer-brand">NOUSHAD</div>
+        <p class="hc-footer-note">
+          Healthcare Management System Case Study &bull; Engineered by Noushad Jubayer Tafif.
+        </p>
+      </div>
+      <div class="hc-footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll To Top Floating Button -->
+  <button type="button" class="hc-scroll-top" id="hcScrollTop" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="healthcare-system.js" defer></script>
+  <script src="custom-cursor.js" defer></script>
+  <script src="contact-widget.js" defer></script>
+</body>
+
+</html>

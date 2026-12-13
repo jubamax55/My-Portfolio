@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Nexify | Tech Innovates Tomorrow</title>
+  <meta name="description" content="Get in touch with Nexify — Founded by Noushad Jubayer Tafif.">
+  <meta name="theme-color" content="#070410">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --nx-bg: #070410;
+      --nx-text: #ffffff;
+      --nx-muted: #cbd5e1;
+      --nx-font: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: var(--nx-font);
+      overflow-x: clip;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .nx-container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── Navbar (Matches Nexify) ───────────────────────────── */
+    .nx-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 15px 0;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nx-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nx-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .nx-brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+    }
+
+    .nx-brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .nx-brand-name {
+      font-size: 20px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.35px #ffffff;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 0%, #d8b4fe 55%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nx-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-left: auto;
+      margin-right: 12px;
+    }
+
+    .nx-nav-link,
+    .nx-dropdown-trigger {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: color 0.2s ease;
+      background: transparent;
+      border: none;
+      padding: 6px 2px;
+      font-family: var(--nx-font);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nx-nav-link:hover,
+    .nx-nav-link.active,
+    .nx-dropdown:hover .nx-dropdown-trigger,
+    .nx-dropdown.open .nx-dropdown-trigger {
+      color: #a855f7;
+    }
+
+    .nx-dropdown {
+      position: relative;
+    }
+
+    .nx-dropdown-trigger i {
+      font-size: 10.5px;
+      transition: transform 0.22s ease;
+      opacity: 0.85;
+    }
+
+    .nx-dropdown:hover .nx-dropdown-trigger i,
+    .nx-dropdown.open .nx-dropdown-trigger i {
+      transform: rotate(180deg);
+    }
+
+    .nx-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      min-width: 286px;
+      background: rgba(12, 10, 18, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 14px;
+      padding: 10px 0;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      z-index: 150;
+    }
+
+    .nx-dropdown:hover .nx-dropdown-menu,
+    .nx-dropdown.open .nx-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nx-dropdown-item {
+      display: block;
+      padding: 10px 22px;
+      color: #d4d4dc;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      transition: color 0.18s ease, background-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nx-dropdown-item:hover {
+      color: #ffffff;
+      background: rgba(168, 85, 247, 0.12);
+    }
+
+    .nx-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nx-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 55%, #7c3aed 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.25px currentColor;
+      text-decoration: none;
+      box-shadow: 0 6px 22px rgba(168, 85, 247, 0.44);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nx-nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(168, 85, 247, 0.60);
+    }
+
+    .nx-mobile-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Dark Hero (Matches Screenshot 1) ──────────────────── */
+    .nxc-hero {
+      background: #000000;
+      padding: 136px 0 118px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nxc-avail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .nxc-avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+
+    .nxc-title {
+      font-size: clamp(42px, 5.4vw, 62px);
+      font-weight: 900;
+      -webkit-text-stroke: 0.7px rgba(255, 255, 255, 0.9);
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.08;
+    }
+
+    .nxc-title-accent {
+      background: linear-gradient(135deg, #d8b4fe 0%, #c084fc 55%, #ffffff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nxc-subtitle {
+      font-size: clamp(15.5px, 1.55vw, 18px);
+      font-weight: 500;
+      color: #f1f5f9;
+      max-width: 580px;
+      margin: 16px auto 0;
+      line-height: 1.65;
+    }
+
+    /* ── White Content Area ────────────────────────────────── */
+    .nxc-body-section {
+      padding: 1px 0 96px;
+      background-color: #f8fafc;
+      position: relative;
+    }
+
+    /* 3 Overlapping Quick Cards */
+    .nxc-top-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+      max-width: 1080px;
+      margin: -56px auto 48px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .nxc-quick-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      text-decoration: none;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.2s ease;
+    }
+
+    .nxc-quick-card:hover {
+      transform: translateY(-4px);
+      border-color: #cbd5e1;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.12);
+    }
+
+    .nxc-card-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nxc-ico {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 21px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .nxc-quick-card:hover .nxc-ico {
+      transform: scale(1.06);
+    }
+
+    .nxc-ico.email {
+      background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.32);
+    }
+
+    .nxc-ico.phone {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+    }
+
+    .nxc-ico.whatsapp {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.32);
+      font-size: 24px;
+    }
+
+    .nxc-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .nxc-value {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.45px currentColor;
+      color: #000000;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+
+    .nxc-action-hint {
+      font-size: 13px;
+      font-weight: 800;
+      -webkit-text-stroke: 0.25px currentColor;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(3px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .nxc-action-hint.email { color: #7c3aed; }
+    .nxc-action-hint.phone { color: #2563eb; }
+    .nxc-action-hint.whatsapp { color: #059669; }
+
+    .nxc-quick-card:hover .nxc-action-hint,
+    .nxc-quick-card:focus-visible .nxc-action-hint {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* 2-Column Main Grid */
+    .nxc-main-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.88fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .nxc-conv-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: clamp(28px, 4vw, 42px);
+      box-shadow: 0 14px 42px rgba(15, 23, 42, 0.05), 0 1px 4px rgba(15, 23, 42, 0.02);
+      border: 1px solid #eef2f6;
+    }
+
+    .nxc-conv-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .nxc-conv-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #f5f3ff;
+      color: #7c3aed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .nxc-conv-title {
+      font-size: 24px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.45px currentColor;
+      color: #000000;
+      margin: 0 0 4px;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .nxc-conv-sub {
+      font-size: 14.5px;
+      color: #1e293b;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .nxc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nxc-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .nxc-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nxc-field label {
+      font-size: 11.5px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.25px currentColor;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin-bottom: 7px;
+    }
+
+    .nxc-field input,
+    .nxc-field textarea {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 13px;
+      padding: 13px 16px;
+      font-family: var(--nx-font);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #000000;
+      transition: all 0.22s ease;
+      outline: none;
+    }
+
+    .nxc-field input::placeholder,
+    .nxc-field textarea::placeholder {
+      color: #94a3b8;
+      font-weight: 600;
+      opacity: 0.82;
+    }
+
+    .nxc-field input:focus,
+    .nxc-field textarea:focus {
+      background: #ffffff;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+    }
+
+    .nxc-field textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+
+    .nxc-submit {
+      width: 100%;
+      background: linear-gradient(90deg, #7c3aed 0%, #9333ea 55%, #a855f7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 28px;
+      font-family: var(--nx-font);
+      font-size: 13.5px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.35px currentColor;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(124, 58, 237, 0.34);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-top: 4px;
+    }
+
+    .nxc-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(124, 58, 237, 0.45);
+      filter: brightness(1.06);
+    }
+
+    /* Sidebar Cards */
+    .nxc-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .nxc-side-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px 26px;
+      border: 1px solid #eef2f6;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
+    }
+
+    .nxc-founder-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .nxc-founder-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center top;
+      flex-shrink: 0;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .nxc-founder-eyebrow {
+      display: block;
+      font-size: 11px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.25px currentColor;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6d28d9;
+      margin-bottom: 3px;
+    }
+
+    .nxc-founder-name {
+      font-size: 18px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.45px currentColor;
+      color: #000000;
+      margin: 0 0 3px;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .nxc-founder-role {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+      margin: 0;
+    }
+
+    .nxc-founder-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3e8ff;
+      color: #6d28d9;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.25px currentColor;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nxc-founder-btn:hover {
+      background: #ede9fe;
+      transform: translateY(-1px);
+      color: #6d28d9;
+    }
+
+    .nxc-avail-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .nxc-avail-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #3b82f6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .nxc-side-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.4px currentColor;
+      color: #000000;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .nxc-online-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #ecfdf5;
+      color: #047857;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      -webkit-text-stroke: 0.2px currentColor;
+      margin-bottom: 12px;
+    }
+
+    .nxc-online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+
+    .nxc-resp-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .nxc-resp-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7c3aed;
+    }
+
+    .nxc-side-desc {
+      font-size: 13.8px;
+      font-weight: 500;
+      color: #1e293b;
+      line-height: 1.62;
+      margin: 0;
+    }
+
+    .nxc-side-desc strong {
+      color: #000000;
+      font-weight: 900;
+      -webkit-text-stroke: 0.35px currentColor;
+    }
+
+    /* ── Dark 4-Column Nexify Footer (Matches 4th Screenshot) ─ */
+    .nx-footer-dark {
+      background: #07040e;
+      color: #e2e8f0;
+      padding: 64px 0 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      z-index: 2;
+    }
+
+    .nx-footer-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.75fr 0.85fr 1.15fr;
+      gap: 40px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nx-fbrand {
+      font-size: 21px;
+      font-weight: 900;
+      -webkit-text-stroke: 0.35px #ffffff;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #d8b4fe 0%, #ffffff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .nx-fdesc {
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.7;
+      color: #e2e8f0;
+      max-width: 320px;
+      margin: 0 0 22px;
+    }
+
+    .nx-fsocials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nx-fsocial-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nx-fsocial-btn:hover {
+      background: rgba(168, 85, 247, 0.16);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .nx-fcol-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin: 0 0 18px;
+    }
+
+    .nx-flist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .nx-flist a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nx-flist a:hover {
+      color: #c4b5fd;
+    }
+
+    .nx-fconnect-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nx-fconnect-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nx-fconnect-item:hover {
+      color: #c4b5fd;
+    }
+
+    .nx-fconnect-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .nx-fbottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+
+    .nx-flegal {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nx-flegal a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nx-flegal a:hover {
+      color: #ffffff;
+    }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nxc-top-cards {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: -48px auto 36px;
+        gap: 16px;
+      }
+
+      .nxc-main-grid {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+      }
+
+      .nx-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nx-nav-links {
+        display: none;
+      }
+      .nx-nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: fixed;
+        top: 70px;
+        left: 16px;
+        right: 16px;
+        background: rgba(12, 8, 24, 0.97);
+        border: 1px solid rgba(167, 139, 250, 0.25);
+        border-radius: 18px;
+        padding: 20px;
+        gap: 12px;
+        margin: 0;
+        max-height: 75vh;
+        overflow-y: auto;
+        z-index: 120;
+      }
+      .nx-dropdown {
+        width: 100%;
+      }
+      .nx-dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        min-width: 100%;
+        margin-top: 8px;
+        box-shadow: none;
+      }
+      .nx-dropdown.open .nx-dropdown-menu {
+        display: block;
+      }
+      .nx-mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nxc-hero {
+        padding: 120px 0 92px;
+      }
+      .nxc-form-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .nx-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="custom-cursor.css">
+  <link rel="stylesheet" href="contact-widget.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="nx-header">
+    <div class="nx-container nx-nav-row">
+      <a href="nexify.html" class="nx-brand">
+        <span class="nx-brand-badge">
+          <img src="Nexify-logo.png" alt="Nexify Logo">
+        </span>
+        <span class="nx-brand-name">Nexify</span>
+      </a>
+
+      <nav class="nx-nav-links" id="nxNavLinks">
+        <a href="nexify.html#home" class="nx-nav-link">Home</a>
+
+        <div class="nx-dropdown">
+          <button type="button" class="nx-dropdown-trigger" aria-expanded="false">
+            <span>Services</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="nx-dropdown-menu">
+            <a href="nexify.html#services" class="nx-dropdown-item">AI-Based Projects</a>
+            <a href="nexify.html#services" class="nx-dropdown-item">SaaS Projects</a>
+            <a href="nexify.html#services" class="nx-dropdown-item">Frontend &amp; Backend Development</a>
+            <a href="nexify.html#services" class="nx-dropdown-item">UI/UX &amp; Graphic Design</a>
+            <a href="nexify.html#services" class="nx-dropdown-item">Video Editing</a>
+            <a href="nexify.html#services" class="nx-dropdown-item">Deployment &amp; Maintenance</a>
+            <a href="nexify.html#services" class="nx-dropdown-item">SEO &amp; Digital Marketing</a>
+            <a href="nexify.html#services" class="nx-dropdown-item">Content &amp; Research Writing</a>
+            <a href="nexify.html#services" class="nx-dropdown-item">Prompt Engineering</a>
+            <a href="nexify.html#services" class="nx-dropdown-item">Editing &amp; Proofreading</a>
+            <a href="nexify.html#vision" class="nx-dropdown-item">Fame</a>
+          </div>
+        </div>
+
+        <div class="nx-dropdown">
+          <button type="button" class="nx-dropdown-trigger" aria-expanded="false">
+            <span>Fame</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="nx-dropdown-menu" style="min-width: 195px;">
+            <a href="nexify.html#vision" class="nx-dropdown-item">Knowledge Panel</a>
+            <a href="projects.html" class="nx-dropdown-item">Work Proof</a>
+          </div>
+        </div>
+
+        <a href="nexify.html#solutions" class="nx-nav-link">Idea</a>
+        <a href="nexify.html#vision" class="nx-nav-link">Team</a>
+      </nav>
+
+      <div class="nx-nav-actions">
+        <a href="nexify-contact.html" class="nx-nav-cta">Contact</a>
+        <button class="nx-mobile-toggle" id="nxMenuBtn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Dark Contact Hero -->
+    <section class="nxc-hero">
+      <div class="nx-container">
+        <div class="nxc-avail-pill">
+          <span class="nxc-avail-dot"></span>
+          <span>Available for projects</span>
+        </div>
+        <h1 class="nxc-title"><span class="nxc-title-accent">Get In</span> Touch</h1>
+        <p class="nxc-subtitle">
+          Ready to start your next project? Reach out and let&rsquo;s turn your vision into reality.
+        </p>
+      </div>
+    </section>
+
+    <!-- White Content Area -->
+    <section class="nxc-body-section">
+      <div class="nx-container">
+
+        <!-- 3 Overlapping Cards -->
+        <div class="nxc-top-cards">
+          <a href="mailto:nexify@gmail.com" class="nxc-quick-card">
+            <div class="nxc-card-row">
+              <div class="nxc-ico email"><i class="fa-regular fa-envelope"></i></div>
+              <div>
+                <span class="nxc-label">EMAIL US</span>
+                <span class="nxc-value">nexify@gmail.com</span>
+              </div>
+            </div>
+            <span class="nxc-action-hint email">Send email <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="tel:+8801400826284" class="nxc-quick-card">
+            <div class="nxc-card-row">
+              <div class="nxc-ico phone"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <span class="nxc-label">CALL US</span>
+                <span class="nxc-value">01400826284</span>
+              </div>
+            </div>
+            <span class="nxc-action-hint phone">Make a call <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="https://wa.me/8801400826284" target="_blank" rel="noopener noreferrer" class="nxc-quick-card">
+            <div class="nxc-card-row">
+              <div class="nxc-ico whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <span class="nxc-label">WHATSAPP</span>
+                <span class="nxc-value">Chat with us</span>
+              </div>
+            </div>
+            <span class="nxc-action-hint whatsapp">Open chat <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+
+        <!-- 2-Column Main Grid -->
+        <div class="nxc-main-grid">
+
+          <!-- Left: Start a Conversation -->
+          <div class="nxc-conv-card">
+            <div class="nxc-conv-head">
+              <div class="nxc-conv-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div>
+                <h2 class="nxc-conv-title">Start a Conversation</h2>
+                <p class="nxc-conv-sub">Fill out the form and we&rsquo;ll get back to you</p>
+              </div>
+            </div>
+
+            <form id="nxConvForm" class="nxc-form">
+              <div class="nxc-form-row">
+                <div class="nxc-field">
+                  <label for="nxcName">FULL NAME</label>
+                  <input type="text" id="nxcName" required autocomplete="name" placeholder="Your Name">
+                </div>
+                <div class="nxc-field">
+                  <label for="nxcEmail">EMAIL</label>
+                  <input type="email" id="nxcEmail" required autocomplete="email" placeholder="your.email@example.com">
+                </div>
+              </div>
+
+              <div class="nxc-field">
+                <label for="nxcSubject">SUBJECT</label>
+                <input type="text" id="nxcSubject" required placeholder="What is this about?">
+              </div>
+
+              <div class="nxc-field">
+                <label for="nxcMsg">MESSAGE</label>
+                <textarea id="nxcMsg" required placeholder="Tell us about your project or idea..."></textarea>
+              </div>
+
+              <button type="submit" id="nxcSubmitBtn" class="nxc-submit">
+                <span>SEND MESSAGE</span>
+                <i class="fa-regular fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Sidebar Cards -->
+          <div class="nxc-sidebar">
+
+            <!-- Founder Card (3rd Screenshot) -->
+            <div class="nxc-side-card">
+              <div class="nxc-founder-top">
+                <img src="Profile.jpg" alt="Noushad Jubayer Tafif" class="nxc-founder-avatar">
+                <div>
+                  <span class="nxc-founder-eyebrow">FOUNDER</span>
+                  <h3 class="nxc-founder-name">Noushad Jubayer Tafif</h3>
+                  <p class="nxc-founder-role">Web Developer</p>
+                </div>
+              </div>
+              <a href="index.html" class="nxc-founder-btn">
+                <span>VIEW PORTFOLIO</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <!-- Availability Card -->
+            <div class="nxc-side-card">
+              <div class="nxc-avail-head">
+                <span class="nxc-avail-ico"><i class="fa-regular fa-clock"></i></span>
+                <h3 class="nxc-side-title">Availability</h3>
+              </div>
+              <div class="nxc-online-pill">
+                <span class="nxc-online-dot"></span>
+                <span>Online &mdash; Available 24/7</span>
+              </div>
+              <p class="nxc-side-desc">
+                We&rsquo;re available around the clock for project discussions and support.
+              </p>
+            </div>
+
+            <!-- Quick Response Card -->
+            <div class="nxc-side-card">
+              <div class="nxc-resp-head">
+                <span class="nxc-resp-dot"></span>
+                <h3 class="nxc-side-title">Quick Response</h3>
+              </div>
+              <p class="nxc-side-desc">
+                We typically respond within <strong>2 hours</strong>. For urgent requests, reach out via WhatsApp.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4th Screenshot Dark 4-Column Nexify Footer -->
+  <footer class="nx-footer-dark">
+    <div class="nx-container">
+      <div class="nx-footer-grid">
+
+        <div>
+          <div class="nx-fbrand">Nexify</div>
+          <p class="nx-fdesc">
+            Professional digital solutions tailored to your strategic growth. We build elite AI pipelines, modern web
+            applications, and custom SaaS platforms.
+          </p>
+          <div class="nx-fsocials">
+            <a href="https://www.facebook.com/nowshad.zubayer" target="_blank" rel="noopener noreferrer"
+              class="nx-fsocial-btn" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+              class="nx-fsocial-btn" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="nx-fcol-title">PAGES</h4>
+          <ul class="nx-flist">
+            <li><a href="nexify.html#home">Home</a></li>
+            <li><a href="nexify.html#solutions">Idea</a></li>
+            <li><a href="nexify.html#vision">Team</a></li>
+            <li><a href="nexify-contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="nx-fcol-title">SERVICES</h4>
+          <ul class="nx-flist">
+            <li><a href="nexify.html#services">AI Projects</a></li>
+            <li><a href="nexify.html#services">SaaS Systems</a></li>
+            <li><a href="nexify.html#services">Web Dev</a></li>
+            <li><a href="nexify.html#services">UI/UX Design</a></li>
+            <li><a href="nexify.html#services">SEO Strategy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="nx-fcol-title">CONNECT</h4>
+          <div class="nx-fconnect-list">
+            <a href="mailto:nexify@gmail.com" class="nx-fconnect-item">
+              <span class="nx-fconnect-ico"><i class="fa-regular fa-envelope"></i></span>
+              <span>nexify@gmail.com</span>
+            </a>
+            <a href="tel:+8801400826284" class="nx-fconnect-item">
+              <span class="nx-fconnect-ico"><i class="fa-solid fa-phone"></i></span>
+              <span>+8801400826284</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="nx-fbottom">
+        <span>&copy; 2026 NEXIFY. ALL RIGHTS RESERVED.</span>
+        <div class="nx-flegal">
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">PRIVACY POLICY</a>
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">TERMS OF SERVICE</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('nxMenuBtn');
+      const navLinks = document.getElementById('nxNavLinks');
+      const dropdowns = document.querySelectorAll('.nx-dropdown');
+
+      dropdowns.forEach(dd => {
+        const trigger = dd.querySelector('.nx-dropdown-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = dd.classList.contains('open');
+          dropdowns.forEach(other => {
+            other.classList.remove('open');
+            const ot = other.querySelector('.nx-dropdown-trigger');
+            if (ot) ot.setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            dd.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', () => {
+        dropdowns.forEach(dd => {
+          dd.classList.remove('open');
+          const t = dd.querySelector('.nx-dropdown-trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', () => {
+          navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            dropdowns.forEach(dd => dd.classList.remove('open'));
+          });
+        });
+      }
+
+      const convForm = document.getElementById('nxConvForm');
+      if (convForm) {
+        convForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('nxcName').value.trim();
+          const email = document.getElementById('nxcEmail').value.trim();
+          const subject = document.getElementById('nxcSubject').value.trim();
+          const msg = document.getElementById('nxcMsg').value.trim();
+          const btn = document.getElementById('nxcSubmitBtn');
+          const origHTML = btn.innerHTML;
+
+          const mailtoSub = encodeURIComponent(subject ? '[Nexify Inquiry] ' + subject : 'Project Inquiry from ' + name);
+          const mailtoBody = encodeURIComponent('Hi Nexify Team,\n\nName: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + msg);
+          window.location.href = 'mailto:nexify@gmail.com?subject=' + mailtoSub + '&body=' + mailtoBody;
+
+          btn.innerHTML = '<span>OPENING EMAIL CLIENT...</span> <i class="fa-solid fa-circle-check"></i>';
+          setTimeout(() => {
+            btn.innerHTML = origHTML;
+            convForm.reset();
+          }, 3500);
+        });
+      }
+    })();
+  </script>
+  <script src="custom-cursor.js" defer></script>
+  <script src="contact-widget.js" defer></script>
+</body>
+
+</html>

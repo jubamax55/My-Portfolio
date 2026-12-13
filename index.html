@@ -15,8 +15,30 @@
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600;1,700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="weather-details.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="guessing-game-details.css">
   <link rel="preload" as="image" href="Profile.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>
+    (function () {
+      var played = false;
+      try {
+        played = sessionStorage.getItem('portfolioIntroPlayed') === '1';
+      } catch (e) { }
+      if (!played && window.name && window.name.indexOf('portfolioIntroPlayed=1') !== -1) {
+        played = true;
+      }
+      if (played) {
+        document.documentElement.classList.add('intro-skip');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="custom-cursor.css">
+  <link rel="stylesheet" href="contact-widget.css">
 </head>
 
 <body class="intro-active">
@@ -162,19 +184,26 @@
 
 
     <!-- ══════════════════════════════════════════════
-         CERTIFICATES & ACHIEVEMENTS (2nd Section)
+         EXPERIENCE & ACHIEVEMENTS (2nd Section)
     ══════════════════════════════════════════════ -->
     <section class="section certificates-section" id="certificates">
       <div class="container">
 
-        <div class="section-eyebrow">Learning &amp; Growth</div>
-        <h2 class="section-title-xl">Certificates &amp; <span class="gradient-text">Achievements</span></h2>
+        <div class="exp-ach-header">
+          <h2 class="exp-ach-title">Experience &amp; Achievements</h2>
+          <div class="exp-ach-bar"></div>
+          <p class="exp-ach-subtitle">Notable projects and achievements</p>
+        </div>
 
-        <div class="empty-glass">
-          <div class="empty-icon"><i class="fa-solid fa-award"></i></div>
-          <div class="empty-title">More achievements coming soon</div>
-          <p class="empty-text">This section is ready for certificates, competition results, workshops, academic awards,
-            and professional milestones as my journey continues to grow.</p>
+        <div class="exp-ach-stage">
+          <div class="exp-ach-stage-glow" aria-hidden="true"></div>
+          <div class="exp-ach-coming-soon">
+            <div class="exp-ach-coming-soon-icon">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <h3 class="exp-ach-coming-soon-text">Details Coming Soon</h3>
+            <div class="exp-ach-coming-soon-line" aria-hidden="true"></div>
+          </div>
         </div>
 
       </div>
@@ -200,13 +229,15 @@
           <!-- 1. Healthcare Management System -->
           <article class="homepage-project-card">
             <div class="hcard-preview-box">
-              <img src="project-healthcare.jpg" alt="Healthcare Management System - Clinical Dashboard" class="hcard-photo-img" loading="lazy">
+              <img src="project-healthcare.jpg" alt="Healthcare Management System - Clinical Dashboard"
+                class="hcard-photo-img" loading="lazy">
             </div>
 
             <div class="hcard-body">
               <h3 class="hcard-title">Healthcare Management System</h3>
               <p class="hcard-desc">
-                A complete hospital administration and clinical management system featuring centralized patient records, physician scheduling, and conflict-safe appointment booking with relational SQL integrity.
+                A complete hospital administration and clinical management system featuring centralized patient records,
+                physician scheduling, and conflict-safe appointment booking with relational SQL integrity.
               </p>
               <div class="hcard-tags">
                 <span class="hcard-tag">HTML5</span>
@@ -217,10 +248,11 @@
             </div>
 
             <div class="hcard-actions">
-              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-live">
+              <a href="healthcare-system.html" class="hbtn-live">
                 View Live <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
-              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-github" aria-label="GitHub Repository">
+              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-github"
+                aria-label="GitHub Repository">
                 <i class="fa-brands fa-github"></i>
               </a>
             </div>
@@ -235,7 +267,8 @@
             <div class="hcard-body">
               <h3 class="hcard-title">Weather App</h3>
               <p class="hcard-desc">
-                Real-time atmospheric lookup platform integrating OpenWeatherMap REST API with dynamic JSON parsing, location search, temperature conversions, and responsive visual state updates.
+                Real-time atmospheric lookup platform integrating OpenWeatherMap REST API with dynamic JSON parsing,
+                location search, temperature conversions, and responsive visual state updates.
               </p>
               <div class="hcard-tags">
                 <span class="hcard-tag">HTML5</span>
@@ -246,10 +279,13 @@
             </div>
 
             <div class="hcard-actions">
-              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-live">
+              <a href="#weather-details" data-weather-live-trigger="homepage"
+                aria-label="Open interactive Weather App overview" class="hbtn-live">
                 View Live <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
-              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-github" aria-label="GitHub Repository">
+              <!-- TODO: Replace placeholder GitHub URL with your live Weather App repository -->
+              <a href="https://github.com/jubamax55/weather-app" target="_blank" rel="noopener noreferrer"
+                class="hbtn-github" aria-label="Weather App GitHub Repository">
                 <i class="fa-brands fa-github"></i>
               </a>
             </div>
@@ -264,7 +300,8 @@
             <div class="hcard-body">
               <h3 class="hcard-title">Number Guessing Game</h3>
               <p class="hcard-desc">
-                Browser-based interactive number guessing arcade featuring pseudo-random seed generation, dynamic clue proximity algorithms (Cold/Warm/Super Close), life counter, score tracking, and celebrations.
+                Browser-based interactive number guessing arcade featuring pseudo-random seed generation, dynamic clue
+                proximity algorithms (Cold/Warm/Super Close), life counter, score tracking, and celebrations.
               </p>
               <div class="hcard-tags">
                 <span class="hcard-tag">HTML5</span>
@@ -275,10 +312,13 @@
             </div>
 
             <div class="hcard-actions">
-              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-live">
+              <a href="#guessing-game-details" data-guessing-live-trigger="homepage"
+                aria-label="Launch Number Guessing Game arcade overview" class="hbtn-live">
                 View Live <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
-              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-github" aria-label="GitHub Repository">
+              <!-- TODO: Replace placeholder GitHub URL with your Number Guessing Game repository -->
+              <a href="https://github.com/jubamax55/number-guessing-game" target="_blank" rel="noopener noreferrer"
+                class="hbtn-github" aria-label="Number Guessing Game GitHub Repository">
                 <i class="fa-brands fa-github"></i>
               </a>
             </div>
@@ -287,13 +327,15 @@
           <!-- 4. My Portfolio Website (Features Noushad's Suit Photo - matching Screenshot 2) -->
           <article class="homepage-project-card">
             <div class="hcard-preview-box">
-              <img src="Profile.jpg" alt="Noushad Jubayer Tafif - Portfolio Showcase" class="hcard-photo-img photo-profile">
+              <img src="Profile.jpg" alt="Noushad Jubayer Tafif - Portfolio Showcase"
+                class="hcard-photo-img photo-profile">
             </div>
 
             <div class="hcard-body">
               <h3 class="hcard-title">My Portfolio Website</h3>
               <p class="hcard-desc">
-                A modern, interactive personal portfolio website designed to showcase my skills, software systems, and engineering projects with clean architecture, fluid animations, and high performance.
+                A modern, interactive personal portfolio website designed to showcase my skills, software systems, and
+                engineering projects with clean architecture, fluid animations, and high performance.
               </p>
               <div class="hcard-tags">
                 <span class="hcard-tag">HTML5</span>
@@ -307,7 +349,8 @@
               <a href="#home" class="hbtn-live">
                 View Live <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
-              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-github" aria-label="GitHub Repository">
+              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-github"
+                aria-label="GitHub Repository">
                 <i class="fa-brands fa-github"></i>
               </a>
             </div>
@@ -322,7 +365,8 @@
             <div class="hcard-body">
               <h3 class="hcard-title">Nexify – My Startup</h3>
               <p class="hcard-desc">
-                Nexify is my startup company focused on AI solutions and digital products. I built the official website to showcase our digital agency services, client solutions, and modern software execution.
+                Nexify is my startup company focused on AI solutions and digital products. I built the official website
+                to showcase our digital agency services, client solutions, and modern software execution.
               </p>
               <div class="hcard-tags">
                 <span class="hcard-tag">NO-CODE PLATFORMS</span>
@@ -333,10 +377,11 @@
             </div>
 
             <div class="hcard-actions">
-              <a href="https://nexify.com" target="_blank" rel="noopener noreferrer" class="hbtn-live">
+              <a href="nexify.html" target="_blank" rel="noopener noreferrer" class="hbtn-live">
                 View Live <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
-              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-github" aria-label="GitHub Repository">
+              <a href="https://github.com/jubamax55" target="_blank" rel="noopener noreferrer" class="hbtn-github"
+                aria-label="GitHub Repository">
                 <i class="fa-brands fa-github"></i>
               </a>
             </div>
@@ -344,17 +389,23 @@
 
           <!-- 6. Java OOP Project -->
           <article class="homepage-project-card hcard-java-oop">
-            <div class="hcard-preview-box" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 100%);min-height:160px;">
+            <div class="hcard-preview-box"
+              style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 100%);">
               <div style="text-align:center;color:rgba(255,255,255,0.7);">
-                <i class="fa-brands fa-java" style="font-size:48px;color:#f59e0b;filter:drop-shadow(0 2px 8px rgba(245,158,11,0.4));display:block;margin-bottom:8px;"></i>
-                <span style="font-size:11px;letter-spacing:0.08em;font-family:var(--font-mono,monospace);">COMING SOON</span>
+                <i class="fa-brands fa-java"
+                  style="font-size:56px;color:#f59e0b;filter:drop-shadow(0 2px 8px rgba(245,158,11,0.4));display:block;margin-bottom:10px;"></i>
+                <span style="font-size:12px;letter-spacing:0.08em;font-family:var(--font-mono,monospace);">COMING
+                  SOON</span>
               </div>
             </div>
 
             <div class="hcard-body">
-              <h3 class="hcard-title">Java OOP Project <span style="font-size:11px;font-weight:600;background:#fef9c3;color:#854d0e;border:1px solid #fde047;border-radius:20px;padding:2px 8px;vertical-align:middle;margin-left:6px;">In Progress</span></h3>
+              <h3 class="hcard-title">Java OOP Project <span
+                  style="font-size:11px;font-weight:600;background:#fef9c3;color:#854d0e;border:1px solid #fde047;border-radius:20px;padding:2px 8px;vertical-align:middle;margin-left:6px;">In
+                  Progress</span></h3>
               <p class="hcard-desc">
-                A core Java object-oriented programming application built with clean architecture, inheritance, encapsulation, polymorphism, and modular design.
+                A core Java object-oriented programming application built with clean architecture, inheritance,
+                encapsulation, polymorphism, and modular design.
               </p>
               <div class="hcard-tags">
                 <span class="hcard-tag">JAVA</span>
@@ -364,7 +415,8 @@
             </div>
 
             <div class="hcard-actions" style="justify-content:center;">
-              <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted,#6b7280);padding:8px 16px;background:var(--slate-bg,#f3f4f6);border-radius:10px;">
+              <span
+                style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text-muted,#6b7280);padding:8px 16px;background:var(--slate-bg,#f3f4f6);border-radius:10px;">
                 <i class="fa-solid fa-clock"></i> In Development
               </span>
             </div>
@@ -463,68 +515,91 @@
 
   <script src="script.js"></script>
   <script>
-    // ── 2-Second ECG Heartbeat Intro Animation ───
+    // ── 2-Second ECG Heartbeat Intro Animation (First Visit Only) ───
     (function initPortfolioIntro() {
       const introScreen = document.getElementById('portfolioIntro');
       if (!introScreen) return;
+
+      if (document.documentElement.classList.contains('intro-skip')) {
+        document.body.classList.remove('intro-active');
+        introScreen.style.display = 'none';
+        return;
+      }
+
+      try {
+        sessionStorage.setItem('portfolioIntroPlayed', '1');
+      } catch (e) { }
+      if (!window.name || window.name.indexOf('portfolioIntroPlayed=1') === -1) {
+        window.name = (window.name ? window.name + '|' : '') + 'portfolioIntroPlayed=1';
+      }
 
       const totalDuration = 2000; // Exact 2.0 seconds
       setTimeout(() => {
         introScreen.classList.add('hide');
         document.body.classList.remove('intro-active');
+        if (typeof window.triggerHeroEntrance === 'function') {
+          window.triggerHeroEntrance();
+        }
 
         setTimeout(() => {
           introScreen.style.display = 'none';
         }, 600);
       }, totalDuration);
     })();
-
-    // ── Navbar scroll effect ─────────────────────
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
-
-    // ── Mobile menu toggle ───────────────────────
-    const menuToggle = document.getElementById('menuToggle');
-    const navMenu = document.getElementById('navMenu');
-    if (menuToggle && navMenu) {
-      menuToggle.addEventListener('click', () => {
-        const isOpen = navMenu.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', isOpen);
-        menuToggle.innerHTML = isOpen
-          ? '<i class="fa-solid fa-xmark"></i>'
-          : '<i class="fa-solid fa-bars"></i>';
-      });
-      navMenu.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          navMenu.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-          menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-        });
-      });
-    }
-
-    // ── Scroll to top button ─────────────────────
-    const scrollBtn = document.getElementById('scrollTopBtn');
-    if (scrollBtn) {
-      window.addEventListener('scroll', () => {
-        scrollBtn.classList.toggle('visible', window.scrollY > 500);
-      }, { passive: true });
-      scrollBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-
-    // ── Cursor glow spotlight effect ─────────────
-    document.addEventListener('mousemove', e => {
-      const x = (e.clientX / window.innerWidth) * 100;
-      const y = (e.clientY / window.innerHeight) * 100;
-      document.documentElement.style.setProperty('--cursor-x', `${x}%`);
-      document.documentElement.style.setProperty('--cursor-y', `${y}%`);
-    });
   </script>
-  <script src="cursor.js" defer></script>
+  <script src="hero-anim.js" defer></script>
+  <script>
+    (function () {
+      // ── Navbar scroll effect ─────────────────────
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        window.addEventListener('scroll', () => {
+          navbar.classList.toggle('scrolled', window.scrollY > 40);
+        }, { passive: true });
+      }
+
+      // ── Mobile menu toggle ───────────────────────
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = navMenu.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', isOpen);
+          menuToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+        });
+        navMenu.querySelectorAll('.nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            navMenu.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          });
+        });
+      }
+
+      // ── Scroll to top button ─────────────────────
+      const scrollBtn = document.getElementById('scrollTopBtn');
+      if (scrollBtn) {
+        window.addEventListener('scroll', () => {
+          scrollBtn.classList.toggle('visible', window.scrollY > 500);
+        }, { passive: true });
+        scrollBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+  <script src="light-bg-anim.js" defer></script>
+  <script src="smooth-scroll.js" defer></script>
+  <script src="weather-details.js" defer></script>
+  <script src="weather-details-phase2.js" defer></script>
+  <script src="weather-details-phase3.js" defer></script>
+  <script src="guessing-game-details.js" defer></script>
+  <script src="guessing-game-details-phase2.js" defer></script>
+  <script src="guessing-game-details-phase3.js" defer></script>
+  <script src="custom-cursor.js" defer></script>
+  <script src="contact-widget.js" defer></script>
 </body>
 
 </html>

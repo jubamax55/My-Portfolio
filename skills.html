@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,10 +9,15 @@
   <meta name="theme-color" content="#030712">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="custom-cursor.css">
+  <link rel="stylesheet" href="contact-widget.css">
 </head>
+
 <body>
 
   <header class="navbar scrolled" id="navbar">
@@ -23,12 +29,12 @@
         <i class="fa-solid fa-bars"></i>
       </button>
       <nav class="nav-links" id="navMenu">
-        <a href="index.html"       class="nav-link">Home</a>
-        <a href="about.html"       class="nav-link">About</a>
-        <a href="expert.html"      class="nav-link active">Expert</a>
-        <a href="projects.html"    class="nav-link">Projects</a>
-        <a href="footprints.html"  class="nav-link">Footprints</a>
-        <a href="contact.html"     class="nav-link">Contact</a>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="expert.html" class="nav-link active">Expert</a>
+        <a href="projects.html" class="nav-link">Projects</a>
+        <a href="footprints.html" class="nav-link">Footprints</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </nav>
     </div>
   </header>
@@ -132,7 +138,8 @@
         <div class="footer-brand-col">
           <div class="footer-brand-name">Noushad Jubayer Tafif</div>
           <p class="footer-tagline-modern">
-            Software Engineering student passionate about building practical software solutions, frontend interfaces, and AI-integrated products.
+            Software Engineering student passionate about building practical software solutions, frontend interfaces,
+            and AI-integrated products.
           </p>
         </div>
 
@@ -164,12 +171,19 @@
           </div>
 
           <div class="footer-socials-box">
-            <a href="https://www.linkedin.com/in/noushad-jubayer-tafif-a48422415/" target="_blank" rel="noopener noreferrer" class="footer-icon-pill" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://github.com/jubamax55" target="_blank" rel="noopener" class="footer-icon-pill" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="https://wa.me/8801612424050" target="_blank" rel="noopener noreferrer" class="footer-icon-pill" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-            <a href="https://t.me/+8801612424050" target="_blank" rel="noopener noreferrer" class="footer-icon-pill" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-            <a href="https://www.facebook.com/nowshad.zubayer" target="_blank" rel="noopener" class="footer-icon-pill" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="mailto:jubamax55@gmail.com" class="footer-icon-pill" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/noushad-jubayer-tafif-a48422415/" target="_blank"
+              rel="noopener noreferrer" class="footer-icon-pill" aria-label="LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/jubamax55" target="_blank" rel="noopener" class="footer-icon-pill"
+              aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://wa.me/8801612424050" target="_blank" rel="noopener noreferrer" class="footer-icon-pill"
+              aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://t.me/+8801612424050" target="_blank" rel="noopener noreferrer" class="footer-icon-pill"
+              aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="https://www.facebook.com/nowshad.zubayer" target="_blank" rel="noopener" class="footer-icon-pill"
+              aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="mailto:jubamax55@gmail.com" class="footer-icon-pill" aria-label="Email"><i
+                class="fa-solid fa-envelope"></i></a>
           </div>
         </div>
 
@@ -187,7 +201,7 @@
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
     const menuToggle = document.getElementById('menuToggle');
-    const navMenu    = document.getElementById('navMenu');
+    const navMenu = document.getElementById('navMenu');
     if (menuToggle && navMenu) {
       menuToggle.addEventListener('click', () => {
         const isOpen = navMenu.classList.toggle('open');
@@ -201,5 +215,9 @@
       scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     }
   </script>
+  <script src="smooth-scroll.js" defer></script>
+  <script src="custom-cursor.js" defer></script>
+  <script src="contact-widget.js" defer></script>
 </body>
+
 </html>

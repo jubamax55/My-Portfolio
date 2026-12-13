@@ -1,0 +1,1208 @@
+/* ==========================================================================
+   FLOATING CONTACT CHAT WIDGET — NOUSHAD PORTFOLIO
+   Matches visual reference (rounded speech bubble + tail, green-outlined
+   quick-reply pills, circular profile button, red "1" badge, green online
+   indicator) + typing indicator, sound toggle, interactive Contact Form,
+   Bio / Quick-Links, Success screen, WhatsApp CTA, focus-trap & mobile safety.
+   ========================================================================== */
+
+:root {
+  /* ── Layout & Positioning ───────────────────────────────────────────────── */
+  --cw-z: 9500;
+  --cw-gap-right: 24px;
+  --cw-gap-bottom: 24px;
+  --cw-launcher-size: 64px;
+  --cw-badge-size: 22px;
+  --cw-bubble-max-width: 245px;
+  --cw-card-width: 356px;
+
+  /* ── Portfolio Accents ──────────────────────────────────────────────────── */
+  --cw-indigo: #4f46e5;
+  --cw-indigo-hover: #4338ca;
+  --cw-indigo-soft: rgba(79, 70, 229, 0.12);
+  --cw-indigo-ring: rgba(79, 70, 229, 0.56);
+  --cw-header-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  --cw-header-text: #ffffff;
+  --cw-header-sub: #cbd5e1;
+
+  /* ── Status, Validation & WhatsApp Colors ───────────────────────────────── */
+  --cw-badge-bg: #c0392b;
+  --cw-badge-text: #ffffff;
+  --cw-badge-pulse-rgba: rgba(192, 57, 43, 0.45);
+  --cw-online-bg: #22c55e;
+  --cw-online-glow: rgba(34, 197, 94, 0.55);
+  --cw-typing-dot: #64748b;
+  --cw-error: #ef4444;
+  --cw-error-bg: rgba(239, 68, 68, 0.08);
+  --cw-error-border: rgba(239, 68, 68, 0.35);
+  --cw-wa-bg: #16a34a;
+  --cw-wa-hover-bg: #15803d;
+
+  /* ── Light Mode Surface Tokens (Default — Matches Reference Screenshot) ─── */
+  --cw-bubble-bg: #ffffff;
+  --cw-bubble-text: #0f172a;
+  --cw-bubble-border: rgba(79, 70, 229, 0.14);
+  --cw-bubble-shadow: 0 12px 32px rgba(15, 23, 42, 0.16), 0 3px 10px rgba(79, 70, 229, 0.08);
+
+  --cw-card-bg: #ffffff;
+  --cw-card-text: #0f172a;
+  --cw-card-muted: #475569;
+  --cw-card-border: rgba(79, 70, 229, 0.16);
+  --cw-card-shadow: 0 18px 46px rgba(15, 23, 42, 0.2), 0 4px 14px rgba(79, 70, 229, 0.1);
+
+  --cw-input-bg: #f8fafc;
+  --cw-input-focus-bg: #ffffff;
+  --cw-input-text: #0f172a;
+  --cw-input-placeholder: #94a3b8;
+  --cw-input-border: #cbd5e1;
+
+  --cw-link-bg: #f8fafc;
+  --cw-link-hover-bg: #eef2ff;
+  --cw-link-border: #e2e8f0;
+  --cw-link-hover-border: rgba(79, 70, 229, 0.4);
+
+  --cw-chip-bg: #ffffff;
+  --cw-chip-text: #15803d;
+  --cw-chip-border: #16a34a;
+  --cw-chip-shadow: 0 4px 16px rgba(22, 163, 74, 0.22), 0 2px 6px rgba(15, 23, 42, 0.08);
+  --cw-chip-hover-bg: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  --cw-chip-hover-text: #ffffff;
+  --cw-chip-hover-shadow: 0 8px 22px rgba(22, 163, 74, 0.34), 0 3px 8px rgba(15, 23, 42, 0.12);
+
+  --cw-avatar-border: #ffffff;
+  --cw-avatar-bg: #0f172a;
+  --cw-avatar-shadow: 0 0 0 2px var(--cw-indigo-ring), 0 12px 28px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(79, 70, 229, 0.22);
+  --cw-avatar-hover-shadow: 0 0 0 2.5px #4f46e5, 0 16px 34px rgba(15, 23, 42, 0.3), 0 6px 18px rgba(79, 70, 229, 0.34);
+  --cw-cutout-border: #ffffff;
+
+  --cw-font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ── Dark Mode Tokens (Syncs with site dark toggles / dark theme classes) ─ */
+html[data-theme="dark"] .cw-root,
+body[data-theme="dark"] .cw-root,
+html.dark .cw-root,
+body.dark-mode .cw-root,
+body.dark-theme .cw-root,
+.cw-root[data-cw-theme="dark"] {
+  --cw-bubble-bg: #0f172a;
+  --cw-bubble-text: #f8fafc;
+  --cw-bubble-border: rgba(99, 102, 241, 0.36);
+  --cw-bubble-shadow: 0 16px 40px rgba(2, 6, 23, 0.62), 0 4px 14px rgba(79, 70, 229, 0.22);
+  --cw-typing-dot: #94a3b8;
+
+  --cw-card-bg: #0f172a;
+  --cw-card-text: #f8fafc;
+  --cw-card-muted: #94a3b8;
+  --cw-card-border: rgba(99, 102, 241, 0.38);
+  --cw-card-shadow: 0 20px 50px rgba(2, 6, 23, 0.68), 0 4px 18px rgba(79, 70, 229, 0.24);
+
+  --cw-input-bg: #0b1326;
+  --cw-input-focus-bg: #111c36;
+  --cw-input-text: #f8fafc;
+  --cw-input-placeholder: #64748b;
+  --cw-input-border: rgba(148, 163, 184, 0.26);
+
+  --cw-link-bg: #0b1326;
+  --cw-link-hover-bg: rgba(79, 70, 229, 0.18);
+  --cw-link-border: rgba(148, 163, 184, 0.2);
+  --cw-link-hover-border: rgba(129, 140, 248, 0.55);
+
+  --cw-chip-bg: #0b1326;
+  --cw-chip-text: #4ade80;
+  --cw-chip-border: #22c55e;
+  --cw-chip-shadow: 0 6px 18px rgba(2, 6, 23, 0.55), 0 0 14px rgba(34, 197, 94, 0.22);
+  --cw-chip-hover-bg: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  --cw-chip-hover-text: #ffffff;
+  --cw-chip-hover-shadow: 0 10px 26px rgba(22, 163, 74, 0.38), 0 4px 12px rgba(2, 6, 23, 0.5);
+
+  --cw-avatar-border: #e2e8f0;
+  --cw-indigo-ring: rgba(129, 140, 248, 0.65);
+  --cw-cutout-border: #0f172a;
+}
+
+/* ── Root Container ───────────────────────────────────────────────────────── */
+.cw-root {
+  position: fixed;
+  right: calc(var(--cw-gap-right) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--cw-gap-bottom) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--cw-z);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  font-family: var(--cw-font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+/* Hide cleanly while a fullscreen portfolio overlay/modal/intro is active */
+.cw-root.is-obscured {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.cw-root.is-obscured * {
+  pointer-events: none !important;
+}
+
+.cw-root *,
+.cw-root *::before,
+.cw-root *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* ── Prevent Overlap With Existing Floating Controls & Toasts ─────────────── */
+body #scrollTopBtn,
+body .hc-scroll-top {
+  right: 104px !important;
+}
+
+body .hc-toast-container {
+  bottom: 104px !important;
+}
+
+/* ── Widget Panel Wrapper ─────────────────────────────────────────────────── */
+.cw-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 14px;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transform-origin: bottom right;
+  transition:
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.32s ease;
+}
+
+.cw-panel.is-open {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ── Screen Switching ─────────────────────────────────────────────────────── */
+.cw-screen {
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.cw-screen.is-active {
+  display: flex;
+  animation: cwScreenIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Screen 1: Greeting Bubble + Typing Dots + Tail ───────────────────────── */
+.cw-bubble {
+  position: relative;
+  width: max-content;
+  min-width: 68px;
+  max-width: min(var(--cw-bubble-max-width), calc(100vw - 28px));
+  padding: 12px 18px;
+  background: var(--cw-bubble-bg);
+  color: var(--cw-bubble-text);
+  border: 1px solid var(--cw-bubble-border);
+  border-radius: 18px;
+  box-shadow: var(--cw-bubble-shadow);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cw-header-btn.cw-sound-btn.is-enabled {
+  background: rgba(99, 102, 241, 0.35);
+  color: #ffffff;
+}
+
+/* Three animated typing dots */
+.cw-typing {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 2px;
+}
+
+.cw-bubble.is-typing .cw-typing {
+  display: inline-flex;
+}
+
+.cw-bubble.is-typing .cw-greeting {
+  display: none;
+}
+
+.cw-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cw-typing-dot);
+  opacity: 0.45;
+  animation: cwTypingBounce 1.1s infinite ease-in-out;
+}
+
+.cw-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.cw-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.cw-greeting {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.cw-greeting.is-revealed {
+  animation: cwFadeSlideText 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Tail pointing to the circular photo button (scaled down for greeting bubble) */
+.cw-bubble-tail,
+.cw-card-tail {
+  position: absolute;
+  bottom: -5.5px;
+  right: 26px;
+  width: 12px;
+  height: 12px;
+  background: var(--cw-bubble-bg);
+  border-right: 1px solid var(--cw-bubble-border);
+  border-bottom: 1px solid var(--cw-bubble-border);
+  border-bottom-right-radius: 2px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 2;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.cw-bubble-tail {
+  width: 10px;
+  height: 10px;
+  bottom: -4.5px;
+  right: 27px;
+}
+
+.cw-card-tail {
+  background: var(--cw-card-bg);
+  border-right-color: var(--cw-card-border);
+  border-bottom-color: var(--cw-card-border);
+}
+
+/* Quick-Reply Pills */
+.cw-quick-replies {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cw-screen--greeting.is-typing .cw-quick-replies {
+  display: none;
+}
+
+.cw-quick-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 10px 20px;
+  background: var(--cw-chip-bg);
+  color: var(--cw-chip-text);
+  border: 1.5px solid var(--cw-chip-border);
+  border-radius: 14px;
+  box-shadow: var(--cw-chip-shadow);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.cw-panel.is-open .cw-screen--greeting:not(.is-typing) .cw-quick-btn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.cw-panel.is-open .cw-screen--greeting:not(.is-typing) .cw-quick-btn:nth-child(1) {
+  transition-delay: 0.06s, 0.06s, 0s, 0s, 0s, 0s;
+}
+
+.cw-panel.is-open .cw-screen--greeting:not(.is-typing) .cw-quick-btn:nth-child(2) {
+  transition-delay: 0.12s, 0.12s, 0s, 0s, 0s, 0s;
+}
+
+.cw-quick-btn:hover {
+  background: var(--cw-chip-hover-bg);
+  color: var(--cw-chip-hover-text);
+  border-color: #16a34a;
+  box-shadow: var(--cw-chip-hover-shadow);
+  transform: translateY(-2px) scale(1);
+}
+
+.cw-quick-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cw-quick-btn:focus-visible {
+  outline: 2px solid var(--cw-indigo);
+  outline-offset: 2px;
+}
+
+/* ── Screens 2–4: Expanded Interactive Card (Form / Success / Bio) ────────── */
+.cw-card {
+  position: relative;
+  width: min(var(--cw-card-width), calc(100vw - 28px));
+  background: var(--cw-card-bg);
+  color: var(--cw-card-text);
+  border: 1px solid var(--cw-card-border);
+  border-radius: 22px;
+  box-shadow: var(--cw-card-shadow);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cw-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 14px;
+  background: var(--cw-header-bg);
+  color: var(--cw-header-text);
+  border-radius: 21px 21px 0 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cw-header-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.cw-header-btn:hover {
+  background: rgba(99, 102, 241, 0.36);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.cw-header-btn:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+.cw-header-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.cw-card-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.cw-header-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  background: var(--cw-indigo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cw-header-avatar .cw-avatar-fallback {
+  font-size: 12px;
+}
+
+.cw-card-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--cw-header-text);
+  letter-spacing: -0.01em;
+}
+
+.cw-card-subtitle {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--cw-header-sub);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cw-card-online-pill {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cw-online-bg);
+  box-shadow: 0 0 6px var(--cw-online-glow);
+  flex-shrink: 0;
+}
+
+.cw-card-body {
+  padding: 16px;
+  max-height: min(470px, calc(100vh - 165px));
+  overflow-y: auto;
+}
+
+/* ── Contact Form ─────────────────────────────────────────────────────────── */
+.cw-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cw-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cw-card-text);
+  letter-spacing: 0.01em;
+}
+
+.cw-input,
+.cw-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--cw-input-border);
+  border-radius: 12px;
+  background: var(--cw-input-bg);
+  color: var(--cw-input-text);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cw-textarea {
+  resize: vertical;
+  min-height: 76px;
+  max-height: 150px;
+}
+
+.cw-input::placeholder,
+.cw-textarea::placeholder {
+  color: var(--cw-input-placeholder);
+}
+
+.cw-input:focus,
+.cw-textarea:focus {
+  background: var(--cw-input-focus-bg);
+  border-color: var(--cw-indigo);
+  box-shadow: 0 0 0 3px var(--cw-indigo-soft);
+}
+
+.cw-field.is-invalid .cw-input,
+.cw-field.is-invalid .cw-textarea {
+  border-color: var(--cw-error);
+  box-shadow: 0 0 0 3px var(--cw-error-bg);
+}
+
+.cw-field-error {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--cw-error);
+  min-height: 0;
+  display: none;
+}
+
+.cw-field.is-invalid .cw-field-error {
+  display: block;
+}
+
+.cw-form-alert {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--cw-error-bg);
+  border: 1px solid var(--cw-error-border);
+  color: var(--cw-error);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Primary Indigo Submit Button */
+.cw-submit-btn {
+  width: 100%;
+  margin-top: 2px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--cw-indigo) 0%, #6366f1 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.cw-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--cw-indigo-hover) 0%, var(--cw-indigo) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.38);
+}
+
+.cw-submit-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+}
+
+.cw-submit-btn:disabled {
+  opacity: 0.8;
+  cursor: wait;
+}
+
+.cw-submit-btn:focus-visible {
+  outline: 2px solid var(--cw-indigo);
+  outline-offset: 2px;
+}
+
+.cw-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: cwSpin 0.7s linear infinite;
+  display: none;
+}
+
+.cw-submit-btn.is-loading .cw-spinner {
+  display: inline-block;
+}
+
+/* WhatsApp Button */
+.cw-wa-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cw-card-muted);
+}
+
+.cw-wa-divider::before,
+.cw-wa-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--cw-link-border);
+}
+
+.cw-wa-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--cw-chip-bg);
+  color: var(--cw-chip-text);
+  border: 1.5px solid var(--cw-chip-border);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.14);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cw-wa-btn:hover {
+  background: var(--cw-wa-bg);
+  color: #ffffff;
+  border-color: var(--cw-wa-bg);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+}
+
+.cw-wa-btn:focus-visible {
+  outline: 2px solid var(--cw-wa-bg);
+  outline-offset: 2px;
+}
+
+.cw-wa-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ── Success View ─────────────────────────────────────────────────────────── */
+.cw-success-box {
+  padding: 12px 4px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cw-success-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.14);
+  color: #16a34a;
+  border: 1.5px solid rgba(34, 197, 94, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: cwPopIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.cw-success-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cw-success-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--cw-card-text);
+}
+
+.cw-success-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--cw-card-muted);
+}
+
+.cw-success-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cw-secondary-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--cw-link-bg);
+  color: var(--cw-card-text);
+  border: 1px solid var(--cw-link-border);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.cw-secondary-btn:hover {
+  background: var(--cw-link-hover-bg);
+  border-color: var(--cw-link-hover-border);
+  color: var(--cw-indigo);
+}
+
+.cw-secondary-btn:focus-visible {
+  outline: 2px solid var(--cw-indigo);
+  outline-offset: 2px;
+}
+
+/* ── Tell Me More View (2-Line Bio + 3 Quick-Link Buttons + WhatsApp) ────── */
+.cw-bio-text {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--cw-card-muted);
+}
+
+.cw-quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cw-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--cw-link-bg);
+  color: var(--cw-card-text);
+  border: 1px solid var(--cw-link-border);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.cw-link-btn:hover {
+  background: var(--cw-link-hover-bg);
+  border-color: var(--cw-link-hover-border);
+  color: var(--cw-indigo);
+  transform: translateX(2px);
+}
+
+.cw-link-btn:focus-visible {
+  outline: 2px solid var(--cw-indigo);
+  outline-offset: 2px;
+}
+
+.cw-link-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cw-link-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--cw-indigo-soft);
+  color: var(--cw-indigo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cw-link-icon svg,
+.cw-link-arrow {
+  width: 14px;
+  height: 14px;
+}
+
+.cw-link-arrow {
+  color: var(--cw-card-muted);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.cw-link-btn:hover .cw-link-arrow {
+  color: var(--cw-indigo);
+  transform: translateX(2px);
+}
+
+.cw-info-wa {
+  margin-top: 12px;
+}
+
+/* ── Circular Profile Photo Launcher + 15s Gentle Bounce ──────────────────── */
+.cw-launcher {
+  position: relative;
+  width: var(--cw-launcher-size);
+  height: var(--cw-launcher-size);
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  overflow: visible;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cw-launcher.is-bouncing {
+  animation: cwSoftBounce 0.9s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+.cw-launcher:hover {
+  animation: none;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.cw-launcher:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.cw-launcher:focus-visible {
+  outline: 2.5px solid var(--cw-indigo);
+  outline-offset: 4px;
+}
+
+.cw-avatar-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--cw-avatar-bg);
+  border: 2px solid var(--cw-avatar-border);
+  box-shadow: var(--cw-avatar-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cw-avatar-frame.has-fallback {
+  background: #4f46e5;
+}
+
+.cw-launcher:hover .cw-avatar-frame {
+  box-shadow: var(--cw-avatar-hover-shadow);
+}
+
+.cw-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cw-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #4f46e5;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Red "1" Notification Badge (Top-Right) ───────────────────────────────── */
+.cw-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: var(--cw-badge-size);
+  height: var(--cw-badge-size);
+  border-radius: 50%;
+  background: var(--cw-badge-bg);
+  color: var(--cw-badge-text);
+  border: 2px solid #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(192, 57, 43, 0.45);
+  pointer-events: none;
+  z-index: 4;
+  animation: cwBadgePulse 2.6s ease-in-out infinite;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.cw-badge::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--cw-badge-pulse-rgba);
+  animation: cwBadgeRing 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.cw-badge.is-hidden {
+  opacity: 0;
+  transform: scale(0.85);
+  animation: none;
+}
+
+.cw-badge.is-hidden::after {
+  animation: none;
+  opacity: 0;
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────────────── */
+@keyframes cwScreenIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cwFadeSlideText {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cwTypingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes cwSoftBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-8px) scale(1.03);
+  }
+  55% {
+    transform: translateY(0) scale(1);
+  }
+  75% {
+    transform: translateY(-3px) scale(1.01);
+  }
+}
+
+@keyframes cwSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cwPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cwBadgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes cwBadgeRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+/* ── Responsive Layout (Mobile & Small Tablets) ───────────────────────────── */
+@media (max-width: 640px) {
+  :root {
+    --cw-gap-right: 14px;
+    --cw-gap-bottom: 14px;
+    --cw-launcher-size: 52px;
+    --cw-badge-size: 19px;
+  }
+
+  /* Prevent overlapping bottom-right scroll-to-top buttons, toasts, and footer icons */
+  body #scrollTopBtn,
+  body .hc-scroll-top {
+    right: 78px !important;
+    bottom: 18px !important;
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  body .hc-toast-container {
+    right: 14px !important;
+    left: 14px !important;
+    bottom: 78px !important;
+  }
+
+  body .footer,
+  body .hc-footer,
+  body .nx-footer {
+    padding-bottom: 84px !important;
+  }
+
+  .cw-panel {
+    margin-bottom: 10px;
+  }
+
+  .cw-bubble {
+    max-width: calc(100vw - 28px);
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+
+  .cw-greeting {
+    font-size: 13.5px;
+  }
+
+  .cw-card-tail {
+    right: 20px;
+    bottom: -5px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .cw-bubble-tail {
+    right: 22px;
+    bottom: -4px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .cw-quick-replies {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .cw-quick-btn {
+    padding: 9px 16px;
+    font-size: 13.5px;
+    border-radius: 12px;
+  }
+
+  .cw-card {
+    width: calc(100vw - 28px);
+    border-radius: 20px;
+  }
+
+  .cw-card-header {
+    padding: 12px 13px;
+    border-radius: 19px 19px 0 0;
+  }
+
+  .cw-card-body {
+    padding: 14px;
+    max-height: calc(100vh - 140px);
+  }
+
+  .cw-badge {
+    top: -2px;
+    right: -2px;
+    font-size: 10.5px;
+  }
+}
+
+/* Allow wrap only on ultra-narrow viewports */
+@media (max-width: 340px) {
+  .cw-greeting {
+    white-space: normal;
+  }
+}
+
+/* Landscape mobile viewport height guard */
+@media (max-height: 540px) {
+  .cw-panel {
+    margin-bottom: 8px;
+  }
+
+  .cw-card-body {
+    max-height: calc(100vh - 128px);
+  }
+}
+
+/* ── Reduced Motion Support ───────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .cw-panel,
+  .cw-bubble,
+  .cw-quick-btn,
+  .cw-launcher,
+  .cw-badge,
+  .cw-header-btn,
+  .cw-submit-btn,
+  .cw-wa-btn,
+  .cw-link-btn,
+  .cw-secondary-btn {
+    transition: opacity 0.15s linear;
+  }
+
+  .cw-screen.is-active,
+  .cw-greeting.is-revealed,
+  .cw-typing-dot,
+  .cw-launcher.is-bouncing,
+  .cw-success-icon,
+  .cw-badge,
+  .cw-badge::after {
+    animation: none;
+  }
+
+  .cw-panel.is-open .cw-screen--greeting:not(.is-typing) .cw-quick-btn:nth-child(1),
+  .cw-panel.is-open .cw-screen--greeting:not(.is-typing) .cw-quick-btn:nth-child(2) {
+    transition-delay: 0s;
+  }
+
+  .cw-launcher:hover,
+  .cw-quick-btn:hover,
+  .cw-header-btn:hover,
+  .cw-submit-btn:hover,
+  .cw-wa-btn:hover,
+  .cw-link-btn:hover {
+    transform: none;
+  }
+}
