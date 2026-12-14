@@ -247,6 +247,8 @@
     let bounceResetTimer = null;
     let tawkLoaded = Boolean(window.Tawk_API && typeof window.Tawk_API.maximize === 'function');
     let isTawkOpen = false;
+    let isTawkHidden = false;
+    let isSyncingTawk = false;
     let pendingTawkOpen = false;
     let pendingTawkTimer = null;
     let infoSubtitleEl = null;
@@ -770,12 +772,30 @@
     }
 
     /* ── Tawk.to Live Chat Integration & Overlay Sync ─────────────────────── */
+    var OVERLAY_SELECTOR =
+      '#wdOverlay.is-open, #ngOverlay.is-open, .footprints-lightbox.open, .hc-modal-backdrop.open, .nx-modal-backdrop.open';
+
     function isTawkReady() {
       return Boolean(
         window.Tawk_API &&
           typeof window.Tawk_API.maximize === 'function' &&
           typeof window.Tawk_API.hideWidget === 'function'
       );
+    }
+
+    function safeHideTawk() {
+      var api = window.Tawk_API;
+      if (!api || typeof api.hideWidget !== 'function' || isTawkHidden || isSyncingTawk) {
+        return;
+      }
+      isSyncingTawk = true;
+      isTawkHidden = true;
+      try {
+        api.hideWidget();
+      } catch (_) {
+      } finally {
+        isSyncingTawk = false;
+      }
     }
 
     function updateStatusDisplay(status) {
@@ -798,21 +818,30 @@
       }
     }
 
+    function applyRootVisibility(hasBlockingOverlay) {
+      root.classList.toggle('is-obscured', hasBlockingOverlay);
+      root.classList.toggle('is-tawk-open', isTawkOpen);
+    }
+
     function launchMaximizedTawk() {
       var api = window.Tawk_API;
-      if (!api || typeof api.maximize !== 'function') return false;
+      if (!api || typeof api.maximize !== 'function' || isSyncingTawk) return false;
+      isSyncingTawk = true;
       try {
         if (soundEnabled) playSoftChime();
         isTawkOpen = true;
+        isTawkHidden = false;
         closePanel({ persistSession: false });
-        checkObscuredState();
+        applyRootVisibility(checkObscuredStateOnly());
         if (typeof api.showWidget === 'function') api.showWidget();
         api.maximize();
         return true;
       } catch (_) {
         isTawkOpen = false;
-        checkObscuredState();
+        applyRootVisibility(checkObscuredStateOnly());
         return false;
+      } finally {
+        isSyncingTawk = false;
       }
     }
 
@@ -855,36 +884,26 @@
       }, TAWK_LOAD_TIMEOUT_MS);
     }
 
-    function syncTawkOverlayState(hasBlockingOverlay) {
-      var api = window.Tawk_API;
-      if (!api) return;
-      try {
-        if (hasBlockingOverlay && typeof api.hideWidget === 'function') {
-          api.hideWidget();
-        } else if (!hasBlockingOverlay && !isTawkOpen && typeof api.hideWidget === 'function') {
-          // Keep Tawk's own launcher hidden while minimized so only Noushad's widget shows
-          api.hideWidget();
-        }
-      } catch (_) { }
+    function checkObscuredStateOnly() {
+      return Boolean(
+        document.body.classList.contains('intro-active') ||
+          document.querySelector(OVERLAY_SELECTOR)
+      );
     }
 
     function checkObscuredState() {
-      const hasBlockingOverlay = Boolean(
-        document.body.classList.contains('intro-active') ||
-          document.querySelector(
-            '#wdOverlay.is-open, #ngOverlay.is-open, .footprints-lightbox.open, .hc-modal-backdrop.open, .nx-modal-backdrop.open'
-          )
-      );
-      root.classList.toggle('is-obscured', hasBlockingOverlay);
-      root.classList.toggle('is-tawk-open', isTawkOpen);
-      syncTawkOverlayState(hasBlockingOverlay);
+      const hasBlockingOverlay = checkObscuredStateOnly();
+      if (hasBlockingOverlay && isTawkOpen) {
+        isTawkOpen = false;
+        safeHideTawk();
+      }
+      applyRootVisibility(hasBlockingOverlay);
       return hasBlockingOverlay;
     }
 
     (function bindTawkHooks() {
       window.Tawk_API = window.Tawk_API || {};
       var api = window.Tawk_API;
-      var prevOnLoad = api.onLoad;
       var prevOnMax = api.onChatMaximized;
       var prevOnMin = api.onChatMinimized;
       var prevOnHide = api.onChatHidden;
@@ -898,7 +917,7 @@
             updateStatusDisplay(api.getStatus());
           } catch (_) { }
         }
-        if (pendingTawkOpen && !checkObscuredState()) {
+        if (pendingTawkOpen && !checkObscuredStateOnly()) {
           pendingTawkOpen = false;
           if (pendingTawkTimer !== null) {
             window.clearTimeout(pendingTawkTimer);
@@ -908,15 +927,11 @@
           launchMaximizedTawk();
           return;
         }
-        try {
-          if (typeof api.hideWidget === 'function') api.hideWidget();
-        } catch (_) { }
+        safeHideTawk();
       }
 
+      // Override onLoad directly so initial hide runs at most once cleanly via safeHideTawk
       api.onLoad = function () {
-        if (typeof prevOnLoad === 'function') {
-          try { prevOnLoad.apply(this, arguments); } catch (_) { }
-        }
         handleTawkReady();
       };
 
@@ -925,31 +940,29 @@
           try { prevOnMax.apply(this, arguments); } catch (_) { }
         }
         isTawkOpen = true;
+        isTawkHidden = false;
         clearBadge();
         closePanel({ persistSession: false });
-        checkObscuredState();
+        applyRootVisibility(checkObscuredStateOnly());
       };
-
-      function handleTawkClosed() {
-        isTawkOpen = false;
-        try {
-          if (typeof api.hideWidget === 'function') api.hideWidget();
-        } catch (_) { }
-        checkObscuredState();
-      }
 
       api.onChatMinimized = function () {
         if (typeof prevOnMin === 'function') {
           try { prevOnMin.apply(this, arguments); } catch (_) { }
         }
-        handleTawkClosed();
+        isTawkOpen = false;
+        safeHideTawk();
+        applyRootVisibility(checkObscuredStateOnly());
       };
 
+      // Tawk already hid its widget when onChatHidden fires — NEVER call hideWidget() back here
       api.onChatHidden = function () {
         if (typeof prevOnHide === 'function') {
           try { prevOnHide.apply(this, arguments); } catch (_) { }
         }
-        handleTawkClosed();
+        isTawkOpen = false;
+        isTawkHidden = true;
+        applyRootVisibility(checkObscuredStateOnly());
       };
 
       api.onStatusChange = function (status) {
@@ -979,8 +992,27 @@
 
     checkObscuredState();
 
+    function isRelevantOverlayMutation(target) {
+      if (!target || target.nodeType !== 1) return false;
+      if (target === document.body) return true;
+      if (target.id === 'wdOverlay' || target.id === 'ngOverlay') return true;
+      if (!target.classList) return false;
+      return (
+        target.classList.contains('footprints-lightbox') ||
+        target.classList.contains('hc-modal-backdrop') ||
+        target.classList.contains('nx-modal-backdrop')
+      );
+    }
+
     if (typeof window.MutationObserver === 'function') {
-      const overlayObserver = new window.MutationObserver(checkObscuredState);
+      const overlayObserver = new window.MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          if (isRelevantOverlayMutation(mutations[i].target)) {
+            checkObscuredState();
+            return;
+          }
+        }
+      });
       overlayObserver.observe(document.body, {
         attributes: true,
         attributeFilter: ['class'],
