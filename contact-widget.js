@@ -27,7 +27,7 @@
 
   // Fallback contact email used only if Tawk.to is blocked by an adblocker
   const FALLBACK_EMAIL = 'jubamax55@gmail.com';
-  const TAWK_LOAD_TIMEOUT_MS = 4500;
+  const TAWK_LOAD_TIMEOUT_MS = 8000;
 
   const WIDGET_CONFIG = {
     avatarSrc: 'images/noushad.jpg',
@@ -245,7 +245,10 @@
     let typingTimer = null;
     let bounceInterval = null;
     let bounceResetTimer = null;
-    let tawkLoaded = Boolean(window.Tawk_API && typeof window.Tawk_API.maximize === 'function');
+    let tawkLoaded = Boolean(
+      window.Tawk_API &&
+        (window.Tawk_API.onLoaded === true || (window.$_Tawk && window.$_Tawk.loaded))
+    );
     let isTawkOpen = false;
     let isTawkHidden = false;
     let isSyncingTawk = false;
@@ -776,10 +779,12 @@
       '#wdOverlay.is-open, #ngOverlay.is-open, .footprints-lightbox.open, .hc-modal-backdrop.open, .nx-modal-backdrop.open';
 
     function isTawkReady() {
+      var api = window.Tawk_API;
       return Boolean(
-        window.Tawk_API &&
-          typeof window.Tawk_API.maximize === 'function' &&
-          typeof window.Tawk_API.hideWidget === 'function'
+        api &&
+          typeof api.maximize === 'function' &&
+          typeof api.hideWidget === 'function' &&
+          (tawkLoaded || api.onLoaded === true || (window.$_Tawk && window.$_Tawk.loaded))
       );
     }
 
