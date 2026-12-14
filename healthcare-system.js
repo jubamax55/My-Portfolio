@@ -65,12 +65,10 @@
   const navbar = document.getElementById('hcNavbar');
   const menuToggle = document.getElementById('hcMenuToggle');
   const navMenu = document.getElementById('hcNavMenu');
-  const scrollTopBtn = document.getElementById('hcScrollTop');
 
   function handleScrollUI() {
     const y = window.scrollY || 0;
     if (navbar) navbar.classList.toggle('scrolled', y > 24);
-    if (scrollTopBtn) scrollTopBtn.classList.toggle('visible', y > 320);
   }
 
   window.addEventListener('scroll', handleScrollUI, { passive: true });
@@ -122,15 +120,6 @@
       });
     });
   });
-
-  if (scrollTopBtn) {
-    scrollTopBtn.addEventListener('click', function () {
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth'
-      });
-    });
-  }
 
   /* ============================================================
      4. SCROLL-REVEAL ANIMATIONS (IntersectionObserver)

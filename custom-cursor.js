@@ -24,7 +24,7 @@
     hoverSelector:
       'a, button, [role="button"], [data-cursor="hover"], summary, label[for], input[type="range"], input[type="button"], input[type="submit"]',
     textInputSelector:
-      'textarea, select, [contenteditable]:not([contenteditable="false"]), input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"])'
+      'iframe, textarea, select, [contenteditable]:not([contenteditable="false"]), input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"])'
   };
 
   const fineHoverQuery = window.matchMedia

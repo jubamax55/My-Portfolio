@@ -137,14 +137,16 @@ body.dark-theme .cw-root,
   transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
-/* Hide cleanly while a fullscreen portfolio overlay/modal/intro is active */
-.cw-root.is-obscured {
+/* Hide cleanly while a fullscreen portfolio overlay/modal/intro or Tawk.to window is active */
+.cw-root.is-obscured,
+.cw-root.is-tawk-open {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
 
-.cw-root.is-obscured * {
+.cw-root.is-obscured *,
+.cw-root.is-tawk-open * {
   pointer-events: none !important;
 }
 
@@ -155,12 +157,7 @@ body.dark-theme .cw-root,
   font-family: inherit;
 }
 
-/* ── Prevent Overlap With Existing Floating Controls & Toasts ─────────────── */
-body #scrollTopBtn,
-body .hc-scroll-top {
-  right: 104px !important;
-}
-
+/* ── Keep Healthcare Toasts Clear of Widget ──────────────────────────────── */
 body .hc-toast-container {
   bottom: 104px !important;
 }
@@ -1067,15 +1064,7 @@ body .hc-toast-container {
     --cw-badge-size: 19px;
   }
 
-  /* Prevent overlapping bottom-right scroll-to-top buttons, toasts, and footer icons */
-  body #scrollTopBtn,
-  body .hc-scroll-top {
-    right: 78px !important;
-    bottom: 18px !important;
-    width: 42px !important;
-    height: 42px !important;
-  }
-
+  /* Keep toasts and footer icons clear of the widget on mobile */
   body .hc-toast-container {
     right: 14px !important;
     left: 14px !important;

@@ -196,7 +196,6 @@
     </div>
   </footer>
 
-  <button id="scrollTopBtn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
   <script>
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
@@ -209,11 +208,6 @@
         menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
       });
     }
-    const scrollBtn = document.getElementById('scrollTopBtn');
-    if (scrollBtn) {
-      window.addEventListener('scroll', () => { scrollBtn.classList.toggle('visible', window.scrollY > 300); }, { passive: true });
-      scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    }
   </script>
   <script src="smooth-scroll.js" defer></script>
   <script src="custom-cursor.js" defer></script>
@@ -221,13 +215,12 @@
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">
     var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-    Tawk_API.customStyle = {
-      visibility: {
-        desktop: { position: 'bl', xOffset: 24, yOffset: 24 },
-        mobile: { position: 'bl', xOffset: 14, yOffset: 14 }
-      }
-    };
     (function () {
+      var prevOnLoad = Tawk_API.onLoad;
+      Tawk_API.onLoad = function () {
+        if (typeof Tawk_API.hideWidget === 'function') Tawk_API.hideWidget();
+        if (typeof prevOnLoad === 'function') prevOnLoad.apply(this, arguments);
+      };
       var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
       s1.async = true;
       s1.src = 'https://embed.tawk.to/6b1ff7ab52c90443ef8c315d/default';

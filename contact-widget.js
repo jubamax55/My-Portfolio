@@ -25,21 +25,18 @@
    */
   const FORMSPREE_ID = 'YOUR_FORM_ID';
 
-  /**
-   * WhatsApp number in international format WITHOUT "+", spaces, or dashes.
-   * Example for Bangladesh: '8801400826284'
-   */
-  const WHATSAPP_NUMBER = 'YOUR_NUMBER';
+  // Fallback contact email used only if Tawk.to is blocked by an adblocker
+  const FALLBACK_EMAIL = 'jubamax55@gmail.com';
+  const TAWK_LOAD_TIMEOUT_MS = 4500;
 
   const WIDGET_CONFIG = {
     avatarSrc: 'images/noushad.jpg',
     avatarAlt: 'Noushad',
     avatarFallbackText: 'NJ',
     greetingText: "\uD83D\uDC4B Hi! How can we help you?",
-    // TODO: Customize your 2-line bio shown when visitors click "Tell me more"
     bioText:
       'Software Engineering student at DIU & founder of Nexify. Building clean web apps, interactive UI systems, and AI-powered digital products.',
-    successText: "Thanks! I'll get back to you soon \uD83D\uDE80",
+    successText: "Thanks! Your message is ready \uD83D\uDE80",
     autoOpenDelayMs: 3000,
     typingDurationMs: 1000,
     bounceIntervalMs: 15000,
@@ -85,9 +82,9 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<polyline points="20 6 9 17 4 12"></polyline>' +
       '</svg>',
-    whatsapp:
-      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
-      '<path d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.76.46 3.48 1.33 5l-1.41 5.15 5.27-1.38a10 10 0 0 0 4.83 1.24h.01c5.53 0 10.02-4.49 10.02-10.02S17.57 2 12.04 2zm5.82 14.23c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.28 1.67 2.08 1.15 1.02 2.11 1.34 2.41 1.49.3.15.48.12.66-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.13.08.73-.17 1.43z"/>' +
+    chat:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>' +
       '</svg>',
     arrowRight:
       '<svg class="cw-link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -187,19 +184,18 @@
     }
   }
 
-  function createWhatsAppButton() {
-    const cleanNumber =
-      WHATSAPP_NUMBER === 'YOUR_NUMBER'
-        ? 'YOUR_NUMBER'
-        : WHATSAPP_NUMBER.replace(/[^\d]/g, '') || 'YOUR_NUMBER';
-    const waLink = document.createElement('a');
-    waLink.className = 'cw-wa-btn';
-    waLink.href = 'https://wa.me/' + encodeURIComponent(cleanNumber);
-    waLink.target = '_blank';
-    waLink.rel = 'noopener noreferrer';
-    waLink.setAttribute('aria-label', 'Chat on WhatsApp (opens in new tab)');
-    waLink.innerHTML = ICONS.whatsapp + '<span>Chat on WhatsApp</span>';
-    return waLink;
+  function createLiveChatButton(onOpenLiveChat) {
+    const chatBtn = document.createElement('button');
+    chatBtn.type = 'button';
+    chatBtn.className = 'cw-wa-btn';
+    chatBtn.setAttribute('aria-label', 'Start live chat with Noushad');
+    chatBtn.innerHTML = ICONS.chat + '<span>Start Live Chat</span>';
+    chatBtn.addEventListener('click', function () {
+      if (typeof onOpenLiveChat === 'function') {
+        onOpenLiveChat(chatBtn);
+      }
+    });
+    return chatBtn;
   }
 
   /** Build an avatar circle with eager portrait image and "NJ" indigo fallback. */
@@ -249,6 +245,12 @@
     let typingTimer = null;
     let bounceInterval = null;
     let bounceResetTimer = null;
+    let tawkLoaded = Boolean(window.Tawk_API && typeof window.Tawk_API.maximize === 'function');
+    let isTawkOpen = false;
+    let pendingTawkOpen = false;
+    let pendingTawkTimer = null;
+    let infoSubtitleEl = null;
+    let liveChatStatusLabel = 'Live Chat • Online';
 
     const soundToggleButtons = [];
 
@@ -326,6 +328,7 @@
       subtitle.className = 'cw-card-subtitle';
       subtitle.innerHTML = '<span class="cw-card-online-pill" aria-hidden="true"></span>';
       const subSpan = document.createElement('span');
+      subSpan.className = 'cw-card-subtitle-text';
       subSpan.textContent = subtitleText;
       subtitle.appendChild(subSpan);
 
@@ -401,7 +404,7 @@
         panel.setAttribute('aria-modal', 'true');
         console.log('[ContactWidget] Quick reply clicked:', item.label);
         if (item.id === 'question') {
-          setScreen('form', { focusTarget: nameInput });
+          openLiveChat(btn);
         } else if (item.id === 'more') {
           setScreen('info', { focusTarget: infoScreen.querySelector('.cw-link-btn') });
         }
@@ -525,7 +528,7 @@
 
     formBody.appendChild(formEl);
     formBody.appendChild(formDivider);
-    formBody.appendChild(createWhatsAppButton());
+    formBody.appendChild(createLiveChatButton(openLiveChat));
 
     const formTail = document.createElement('span');
     formTail.className = 'cw-card-tail';
@@ -572,7 +575,7 @@
 
     const successNote = document.createElement('p');
     successNote.className = 'cw-success-note';
-    successNote.textContent = 'Need an instant reply? Reach out directly on WhatsApp below.';
+    successNote.textContent = 'Your email draft opened—or start an instant live chat below.';
 
     const successActions = document.createElement('div');
     successActions.className = 'cw-success-actions';
@@ -587,7 +590,7 @@
       setScreen('greeting', { focusTarget: repliesWrap.querySelector('.cw-quick-btn') });
     });
 
-    successActions.appendChild(createWhatsAppButton());
+    successActions.appendChild(createLiveChatButton(openLiveChat));
     successActions.appendChild(backHomeBtn);
 
     successBox.appendChild(successIcon);
@@ -613,16 +616,16 @@
 
     const infoCard = document.createElement('div');
     infoCard.className = 'cw-card';
-    infoCard.appendChild(
-      buildCardHeader(
-        'About Noushad',
-        'Software Engineering • DIU',
-        function () {
-          setScreen('greeting', { focusTarget: repliesWrap.querySelector('.cw-quick-btn') });
-        },
-        handleExplicitClose
-      )
+    const infoHeader = buildCardHeader(
+      'About Noushad',
+      liveChatStatusLabel,
+      function () {
+        setScreen('greeting', { focusTarget: repliesWrap.querySelector('.cw-quick-btn') });
+      },
+      handleExplicitClose
     );
+    infoSubtitleEl = infoHeader.querySelector('.cw-card-subtitle-text');
+    infoCard.appendChild(infoHeader);
 
     const infoBody = document.createElement('div');
     infoBody.className = 'cw-card-body';
@@ -660,7 +663,7 @@
 
     const infoWaWrap = document.createElement('div');
     infoWaWrap.className = 'cw-info-wa';
-    infoWaWrap.appendChild(createWhatsAppButton());
+    infoWaWrap.appendChild(createLiveChatButton(openLiveChat));
 
     infoBody.appendChild(bioP);
     infoBody.appendChild(linksWrap);
@@ -766,17 +769,103 @@
       bounceInterval = window.setInterval(triggerSoftBounce, WIDGET_CONFIG.bounceIntervalMs);
     }
 
-    /* ── Obscurity / Fullscreen Overlay & Intro Sync ──────────────────────── */
+    /* ── Tawk.to Live Chat Integration & Overlay Sync ─────────────────────── */
+    function isTawkReady() {
+      return Boolean(
+        window.Tawk_API &&
+          typeof window.Tawk_API.maximize === 'function' &&
+          typeof window.Tawk_API.hideWidget === 'function'
+      );
+    }
+
+    function updateStatusDisplay(status) {
+      var text = 'Live Chat • Fast Reply';
+      if (status === 'online') text = 'Live Chat • Online now';
+      else if (status === 'away') text = 'Live Chat • Away';
+      else if (status === 'offline') text = 'Live Chat • Leave a message';
+      liveChatStatusLabel = text;
+      root.setAttribute('data-tawk-status', status || 'ready');
+      if (infoSubtitleEl) {
+        infoSubtitleEl.textContent = text;
+      }
+    }
+
+    function resetPendingTriggerButtons() {
+      var qBtn = repliesWrap.querySelector('[data-reply-id="question"]');
+      if (qBtn) {
+        qBtn.disabled = false;
+        qBtn.textContent = 'I have a question';
+      }
+    }
+
+    function launchMaximizedTawk() {
+      var api = window.Tawk_API;
+      if (!api || typeof api.maximize !== 'function') return false;
+      try {
+        if (soundEnabled) playSoftChime();
+        isTawkOpen = true;
+        closePanel({ persistSession: false });
+        checkObscuredState();
+        if (typeof api.showWidget === 'function') api.showWidget();
+        api.maximize();
+        return true;
+      } catch (_) {
+        isTawkOpen = false;
+        checkObscuredState();
+        return false;
+      }
+    }
+
+    function openLiveChat(triggerBtn) {
+      markInteracted();
+      clearBadge();
+
+      if (isTawkReady()) {
+        tawkLoaded = true;
+        pendingTawkOpen = false;
+        if (pendingTawkTimer !== null) {
+          window.clearTimeout(pendingTawkTimer);
+          pendingTawkTimer = null;
+        }
+        resetPendingTriggerButtons();
+        if (launchMaximizedTawk()) return;
+      }
+
+      // Wait briefly if embed.tawk.to is still finishing download
+      pendingTawkOpen = true;
+      if (triggerBtn && triggerBtn.dataset && triggerBtn.dataset.replyId === 'question') {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Connecting live chat...';
+      }
+      if (pendingTawkTimer !== null) {
+        window.clearTimeout(pendingTawkTimer);
+      }
+      pendingTawkTimer = window.setTimeout(function () {
+        pendingTawkTimer = null;
+        if (!pendingTawkOpen) return;
+        pendingTawkOpen = false;
+        resetPendingTriggerButtons();
+        if (isTawkReady()) {
+          tawkLoaded = true;
+          launchMaximizedTawk();
+          return;
+        }
+        // Fallback to built-in form only if Tawk.to was blocked (e.g., strict adblocker)
+        setScreen('form', { focusTarget: nameInput });
+      }, TAWK_LOAD_TIMEOUT_MS);
+    }
+
     function syncTawkOverlayState(hasBlockingOverlay) {
       var api = window.Tawk_API;
       if (!api) return;
       try {
         if (hasBlockingOverlay && typeof api.hideWidget === 'function') {
           api.hideWidget();
-        } else if (!hasBlockingOverlay && typeof api.showWidget === 'function') {
-          api.showWidget();
+        } else if (!hasBlockingOverlay && !isTawkOpen && typeof api.hideWidget === 'function') {
+          // Keep Tawk's own launcher hidden while minimized so only Noushad's widget shows
+          api.hideWidget();
         }
-      } catch (e) { }
+      } catch (_) { }
     }
 
     function checkObscuredState() {
@@ -787,20 +876,106 @@
           )
       );
       root.classList.toggle('is-obscured', hasBlockingOverlay);
+      root.classList.toggle('is-tawk-open', isTawkOpen);
       syncTawkOverlayState(hasBlockingOverlay);
       return hasBlockingOverlay;
     }
 
-    window.Tawk_API = window.Tawk_API || {};
-    var prevTawkOnLoad = window.Tawk_API.onLoad;
-    window.Tawk_API.onLoad = function () {
-      if (typeof prevTawkOnLoad === 'function') {
+    (function bindTawkHooks() {
+      window.Tawk_API = window.Tawk_API || {};
+      var api = window.Tawk_API;
+      var prevOnLoad = api.onLoad;
+      var prevOnMax = api.onChatMaximized;
+      var prevOnMin = api.onChatMinimized;
+      var prevOnHide = api.onChatHidden;
+      var prevOnStatus = api.onStatusChange;
+      var prevOnUnread = api.onUnreadCountChanged;
+
+      function handleTawkReady() {
+        tawkLoaded = true;
+        if (typeof api.getStatus === 'function') {
+          try {
+            updateStatusDisplay(api.getStatus());
+          } catch (_) { }
+        }
+        if (pendingTawkOpen && !checkObscuredState()) {
+          pendingTawkOpen = false;
+          if (pendingTawkTimer !== null) {
+            window.clearTimeout(pendingTawkTimer);
+            pendingTawkTimer = null;
+          }
+          resetPendingTriggerButtons();
+          launchMaximizedTawk();
+          return;
+        }
         try {
-          prevTawkOnLoad.apply(this, arguments);
-        } catch (e) { }
+          if (typeof api.hideWidget === 'function') api.hideWidget();
+        } catch (_) { }
       }
-      syncTawkOverlayState(checkObscuredState());
-    };
+
+      api.onLoad = function () {
+        if (typeof prevOnLoad === 'function') {
+          try { prevOnLoad.apply(this, arguments); } catch (_) { }
+        }
+        handleTawkReady();
+      };
+
+      api.onChatMaximized = function () {
+        if (typeof prevOnMax === 'function') {
+          try { prevOnMax.apply(this, arguments); } catch (_) { }
+        }
+        isTawkOpen = true;
+        clearBadge();
+        closePanel({ persistSession: false });
+        checkObscuredState();
+      };
+
+      function handleTawkClosed() {
+        isTawkOpen = false;
+        try {
+          if (typeof api.hideWidget === 'function') api.hideWidget();
+        } catch (_) { }
+        checkObscuredState();
+      }
+
+      api.onChatMinimized = function () {
+        if (typeof prevOnMin === 'function') {
+          try { prevOnMin.apply(this, arguments); } catch (_) { }
+        }
+        handleTawkClosed();
+      };
+
+      api.onChatHidden = function () {
+        if (typeof prevOnHide === 'function') {
+          try { prevOnHide.apply(this, arguments); } catch (_) { }
+        }
+        handleTawkClosed();
+      };
+
+      api.onStatusChange = function (status) {
+        if (typeof prevOnStatus === 'function') {
+          try { prevOnStatus.apply(this, arguments); } catch (_) { }
+        }
+        updateStatusDisplay(status);
+      };
+
+      api.onUnreadCountChanged = function (count) {
+        if (typeof prevOnUnread === 'function') {
+          try { prevOnUnread.apply(this, arguments); } catch (_) { }
+        }
+        var num = Number(count) || 0;
+        if (num > 0 && !isTawkOpen) {
+          badgeRead = false;
+          badge.textContent = String(num > 9 ? '9+' : num);
+          badge.classList.remove('is-hidden');
+        }
+      };
+
+      // In case Tawk.to finished loading before DOMContentLoaded fired
+      if (isTawkReady()) {
+        handleTawkReady();
+      }
+    })();
 
     checkObscuredState();
 
@@ -938,16 +1113,20 @@
 
       setLoadingState(true);
 
-      // Placeholder mode: simulate sending cleanly until FORMSPREE_ID is configured
+      // Fallback: use mailto if Formspree ID is not set (only reached if Tawk.to was blocked)
       if (!FORMSPREE_ID || FORMSPREE_ID === 'YOUR_FORM_ID') {
-        console.log('[ContactWidget] Formspree ID not set yet — preview submit:', payload);
+        var subject = encodeURIComponent('Portfolio Question from ' + payload.name);
+        var body = encodeURIComponent(
+          'Name: ' + payload.name + '\nEmail: ' + payload.email + '\nPage: ' + payload.page + '\n\n' + payload.message
+        );
+        window.location.href = 'mailto:' + FALLBACK_EMAIL + '?subject=' + subject + '&body=' + body;
         window.setTimeout(function () {
           setLoadingState(false);
           formEl.reset();
           clearFormErrors();
           if (soundEnabled) playSoftChime();
           setScreen('success', { focusTarget: backHomeBtn });
-        }, 700);
+        }, 450);
         return;
       }
 
@@ -1196,6 +1375,9 @@
       close: function () {
         markInteracted();
         closePanel({ persistSession: true });
+      },
+      openLiveChat: function () {
+        openLiveChat();
       },
       toggle: togglePanel,
       setScreen: setScreen,
