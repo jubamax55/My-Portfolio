@@ -767,16 +767,40 @@
     }
 
     /* ── Obscurity / Fullscreen Overlay & Intro Sync ──────────────────────── */
+    function syncTawkOverlayState(hasBlockingOverlay) {
+      var api = window.Tawk_API;
+      if (!api) return;
+      try {
+        if (hasBlockingOverlay && typeof api.hideWidget === 'function') {
+          api.hideWidget();
+        } else if (!hasBlockingOverlay && typeof api.showWidget === 'function') {
+          api.showWidget();
+        }
+      } catch (e) { }
+    }
+
     function checkObscuredState() {
       const hasBlockingOverlay = Boolean(
         document.body.classList.contains('intro-active') ||
           document.querySelector(
-            '#wdOverlay.is-open, #ggOverlay.is-open, .footprints-lightbox.open, .hc-modal-backdrop.open, .nx-modal-backdrop.open'
+            '#wdOverlay.is-open, #ngOverlay.is-open, .footprints-lightbox.open, .hc-modal-backdrop.open, .nx-modal-backdrop.open'
           )
       );
       root.classList.toggle('is-obscured', hasBlockingOverlay);
+      syncTawkOverlayState(hasBlockingOverlay);
       return hasBlockingOverlay;
     }
+
+    window.Tawk_API = window.Tawk_API || {};
+    var prevTawkOnLoad = window.Tawk_API.onLoad;
+    window.Tawk_API.onLoad = function () {
+      if (typeof prevTawkOnLoad === 'function') {
+        try {
+          prevTawkOnLoad.apply(this, arguments);
+        } catch (e) { }
+      }
+      syncTawkOverlayState(checkObscuredState());
+    };
 
     checkObscuredState();
 
