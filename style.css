@@ -10410,24 +10410,24 @@ body.contact-page-theme .logo-text {
    ============================================================ */
 .homepage-projects-section,
 .contact-fresh-section,
-body.about-page-theme main,
-body.expert-page-theme main,
-body.projects-page-theme main,
-body.footprints-page-theme main {
+body.about-page-theme > main,
+body.expert-page-theme > main,
+body.projects-page-theme > main,
+body.footprints-page-theme > main {
   position: relative;
 }
 
-body.about-page-theme main,
-body.expert-page-theme main,
-body.projects-page-theme main,
-body.footprints-page-theme main {
+body.about-page-theme > main,
+body.expert-page-theme > main,
+body.projects-page-theme > main,
+body.footprints-page-theme > main {
   background-color: #f8fafc;
 }
 
-body.about-page-theme main>section,
-body.expert-page-theme main>section,
-body.projects-page-theme main>section,
-body.footprints-page-theme main>section {
+body.about-page-theme > main > section,
+body.expert-page-theme > main > section,
+body.projects-page-theme > main > section,
+body.footprints-page-theme > main > section {
   background: transparent !important;
   background-color: transparent !important;
   position: relative;

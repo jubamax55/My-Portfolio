@@ -8,10 +8,10 @@
   const TARGET_SELECTORS = [
     '.homepage-projects-section',
     '.contact-fresh-section',
-    'body.about-page-theme main',
-    'body.expert-page-theme main',
-    'body.projects-page-theme main',
-    'body.footprints-page-theme main'
+    'body.about-page-theme > main',
+    'body.expert-page-theme > main',
+    'body.projects-page-theme > main',
+    'body.footprints-page-theme > main'
   ];
 
   const SHAPE_TYPES = ['hexagon', 'diamond', 'triangle', 'circle'];

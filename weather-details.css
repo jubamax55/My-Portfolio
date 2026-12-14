@@ -487,7 +487,8 @@
 }
 
 /* ── Hero Section ─────────────────────────────────────────────────────── */
-.wd-hero {
+.wd-overlay .wd-hero {
+  background: transparent;
   padding: clamp(32px, 5vh, 64px) 0 64px;
 }
 

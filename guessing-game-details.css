@@ -488,7 +488,8 @@
 }
 
 /* ── Hero Section ─────────────────────────────────────────────────────── */
-.ng-hero {
+.ng-overlay .ng-hero {
+  background: transparent;
   padding: clamp(34px, 5vh, 66px) 0 68px;
 }
 
