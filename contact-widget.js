@@ -254,6 +254,7 @@
     let isSyncingTawk = false;
     let pendingTawkOpen = false;
     let pendingTawkTimer = null;
+    let pendingSocketPoll = null;
     let infoSubtitleEl = null;
     let liveChatStatusLabel = 'Live Chat • Online';
 
@@ -778,7 +779,11 @@
     var OVERLAY_SELECTOR =
       '#wdOverlay.is-open, #ngOverlay.is-open, .footprints-lightbox.open, .hc-modal-backdrop.open, .nx-modal-backdrop.open';
 
-    function isTawkReady() {
+    function isLocalFileProtocol() {
+      return Boolean(window.location && window.location.protocol === 'file:');
+    }
+
+    function isTawkLoaded() {
       var api = window.Tawk_API;
       return Boolean(
         api &&
@@ -786,6 +791,16 @@
           typeof api.hideWidget === 'function' &&
           (tawkLoaded || api.onLoaded === true || (window.$_Tawk && window.$_Tawk.loaded))
       );
+    }
+
+    function isTawkSocketConnected() {
+      if (isLocalFileProtocol()) return false;
+      // In Tawk v4 (twk-main.js), $_Tawk.connected becomes true only when wss:// is ready
+      return !window.$_Tawk || window.$_Tawk.connected === true;
+    }
+
+    function isTawkReady() {
+      return isTawkLoaded() && isTawkSocketConnected();
     }
 
     function safeHideTawk() {
@@ -812,6 +827,17 @@
       root.setAttribute('data-tawk-status', status || 'ready');
       if (infoSubtitleEl) {
         infoSubtitleEl.textContent = text;
+      }
+    }
+
+    function clearPendingLiveChatTimers() {
+      if (pendingTawkTimer !== null) {
+        window.clearTimeout(pendingTawkTimer);
+        pendingTawkTimer = null;
+      }
+      if (pendingSocketPoll !== null) {
+        window.clearInterval(pendingSocketPoll);
+        pendingSocketPoll = null;
       }
     }
 
@@ -854,37 +880,56 @@
       markInteracted();
       clearBadge();
 
+      // Cloudflare WAF blocks va.tawk.to /v1/session/start on file:// URLs (HTTP 403 -> Reconnecting)
+      if (isLocalFileProtocol()) {
+        pendingTawkOpen = false;
+        clearPendingLiveChatTimers();
+        resetPendingTriggerButtons();
+        setScreen('form', { focusTarget: nameInput });
+        return;
+      }
+
       if (isTawkReady()) {
         tawkLoaded = true;
         pendingTawkOpen = false;
-        if (pendingTawkTimer !== null) {
-          window.clearTimeout(pendingTawkTimer);
-          pendingTawkTimer = null;
-        }
+        clearPendingLiveChatTimers();
         resetPendingTriggerButtons();
         if (launchMaximizedTawk()) return;
       }
 
-      // Wait briefly if embed.tawk.to is still finishing download
+      // Wait until embed.tawk.to finishes loading AND its WebSocket connects cleanly
       pendingTawkOpen = true;
       if (triggerBtn && triggerBtn.dataset && triggerBtn.dataset.replyId === 'question') {
         triggerBtn.disabled = true;
         triggerBtn.textContent = 'Connecting live chat...';
       }
-      if (pendingTawkTimer !== null) {
-        window.clearTimeout(pendingTawkTimer);
-      }
+      clearPendingLiveChatTimers();
+
+      pendingSocketPoll = window.setInterval(function () {
+        if (!pendingTawkOpen) {
+          clearPendingLiveChatTimers();
+          return;
+        }
+        if (isTawkReady() && !checkObscuredStateOnly()) {
+          tawkLoaded = true;
+          pendingTawkOpen = false;
+          clearPendingLiveChatTimers();
+          resetPendingTriggerButtons();
+          launchMaximizedTawk();
+        }
+      }, 150);
+
       pendingTawkTimer = window.setTimeout(function () {
-        pendingTawkTimer = null;
         if (!pendingTawkOpen) return;
         pendingTawkOpen = false;
+        clearPendingLiveChatTimers();
         resetPendingTriggerButtons();
         if (isTawkReady()) {
           tawkLoaded = true;
           launchMaximizedTawk();
           return;
         }
-        // Fallback to built-in form only if Tawk.to was blocked (e.g., strict adblocker)
+        // Fallback to email form if Tawk.to WebSocket is blocked or still disconnected
         setScreen('form', { focusTarget: nameInput });
       }, TAWK_LOAD_TIMEOUT_MS);
     }
@@ -922,12 +967,9 @@
             updateStatusDisplay(api.getStatus());
           } catch (_) { }
         }
-        if (pendingTawkOpen && !checkObscuredStateOnly()) {
+        if (pendingTawkOpen && isTawkSocketConnected() && !checkObscuredStateOnly()) {
           pendingTawkOpen = false;
-          if (pendingTawkTimer !== null) {
-            window.clearTimeout(pendingTawkTimer);
-            pendingTawkTimer = null;
-          }
+          clearPendingLiveChatTimers();
           resetPendingTriggerButtons();
           launchMaximizedTawk();
           return;
@@ -990,7 +1032,7 @@
       };
 
       // In case Tawk.to finished loading before DOMContentLoaded fired
-      if (isTawkReady()) {
+      if (isTawkLoaded()) {
         handleTawkReady();
       }
     })();
