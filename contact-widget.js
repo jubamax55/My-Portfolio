@@ -12,6 +12,15 @@
 (function () {
   'use strict';
 
+  // Suppress floating chat bubble when page is rendered inside a card preview iframe
+  try {
+    if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === 'preview') {
+      return;
+    }
+  } catch (_) {
+    return;
+  }
+
   /* ==========================================================================
      PLACEHOLDER CONFIGURATION — REPLACE BEFORE DEPLOYING LIVE
      ========================================================================== */

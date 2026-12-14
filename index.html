@@ -39,6 +39,7 @@
   </script>
   <link rel="stylesheet" href="custom-cursor.css">
   <link rel="stylesheet" href="contact-widget.css">
+  <link rel="stylesheet" href="live-project-preview.css">
 </head>
 
 <body class="intro-active">
@@ -227,10 +228,12 @@
         <div class="homepage-projects-grid">
 
           <!-- 1. Healthcare Management System -->
-          <article class="homepage-project-card">
+          <article class="homepage-project-card hcard-healthcare-live">
             <div class="hcard-preview-box">
-              <img src="project-healthcare.jpg" alt="Healthcare Management System - Clinical Dashboard"
-                class="hcard-photo-img" loading="lazy">
+              <div class="live-project-preview" data-live-project-preview
+                data-src="healthcare-system.html?embed=preview"
+                data-title="Healthcare Management System live preview"
+                data-label="Loading live preview..."></div>
             </div>
 
             <div class="hcard-body">
@@ -583,6 +586,7 @@
   <script src="guessing-game-details.js" defer></script>
   <script src="guessing-game-details-phase2.js" defer></script>
   <script src="guessing-game-details-phase3.js" defer></script>
+  <script src="live-project-preview.js" defer></script>
   <script src="custom-cursor.js" defer></script>
   <script src="contact-widget.js" defer></script>
   <!--Start of Tawk.to Script-->

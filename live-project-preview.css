@@ -1,0 +1,133 @@
+/* ==========================================================================
+   LiveProjectPreview — Reusable Scaled Desktop Iframe Preview Component
+   Renders a 1280x800 live project homepage inside a 16:10 responsive stage
+   with ResizeObserver-driven CSS transform scaling and a loading placeholder.
+   ========================================================================== */
+
+.live-project-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  position: relative;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.lpp-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(155deg, #050914 0%, #0f172a 58%, #151c3b 100%);
+  --lpp-scale: 0.32;
+}
+
+/* Scaled 1280x800 Desktop Viewport (non-interactive) */
+.lpp-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 800px;
+  border: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  transform-origin: top left;
+  transform: scale(var(--lpp-scale));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.36s ease;
+  background: #050914;
+}
+
+.lpp-stage.is-loaded .lpp-iframe {
+  opacity: 1;
+}
+
+/* Loading Skeleton Placeholder */
+.lpp-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(79, 70, 229, 0.24), transparent 55%),
+    linear-gradient(155deg, #050914 0%, #0f172a 58%, #151c3b 100%);
+  color: #cbd5e1;
+  text-align: center;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.36s ease, visibility 0.36s ease;
+}
+
+.lpp-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(129, 140, 248, 0.08) 48%,
+    rgba(56, 189, 248, 0.08) 52%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: lppShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes lppShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.lpp-stage.is-loaded .lpp-placeholder {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.lpp-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(129, 140, 248, 0.28);
+  border-top-color: #818cf8;
+  animation: lppSpin 0.85s linear infinite;
+}
+
+@keyframes lppSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lpp-placeholder-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lpp-placeholder::after,
+  .lpp-spinner {
+    animation: none;
+  }
+
+  .lpp-iframe,
+  .lpp-placeholder {
+    transition: none;
+  }
+}

@@ -3125,6 +3125,17 @@ body.projects-page-theme .logo-text {
 .card-healthcare .tcard-preview-window {
   background: #0f172a;
   overflow: hidden;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  display: block;
+  padding: 0;
+}
+
+.homepage-project-card.hcard-healthcare-live .hcard-preview-box {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  display: block;
+  padding: 0;
 }
 
 .card-healthcare .tcard-photo-img {

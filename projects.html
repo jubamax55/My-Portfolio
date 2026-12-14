@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="custom-cursor.css">
   <link rel="stylesheet" href="contact-widget.css">
+  <link rel="stylesheet" href="live-project-preview.css">
 </head>
 
 <body class="projects-page-theme">
@@ -113,8 +114,10 @@
                   <!-- Right: Slate Frame with Cover Image & Stacked Buttons -->
                   <div class="tcard-slate-frame">
                     <div class="tcard-preview-window">
-                      <img src="images/healthcare-preview.webp" alt="Healthcare Management System home screen"
-                        class="tcard-photo-img" loading="lazy">
+                      <div class="live-project-preview" data-live-project-preview
+                        data-src="healthcare-system.html?embed=preview"
+                        data-title="Healthcare Management System live preview"
+                        data-label="Loading live preview..."></div>
                     </div>
                     <div class="tcard-actions-stack">
                       <a href="healthcare-system.html" class="tbtn-live">
@@ -577,6 +580,7 @@
   <script src="guessing-game-details.js" defer></script>
   <script src="guessing-game-details-phase2.js" defer></script>
   <script src="guessing-game-details-phase3.js" defer></script>
+  <script src="live-project-preview.js" defer></script>
   <script src="custom-cursor.js" defer></script>
   <script src="contact-widget.js" defer></script>
   <!--Start of Tawk.to Script-->

@@ -3116,3 +3116,26 @@ html[data-theme="dark"] .hc-bar-pct {
     transition: none;
   }
 }
+
+/* ── Embedded Live Card Preview Mode (1280x800 desktop frame) ── */
+html.hc-embed-preview,
+html.hc-embed-preview body {
+  overflow: hidden !important;
+  scrollbar-width: none;
+  height: 800px;
+}
+
+html.hc-embed-preview::-webkit-scrollbar,
+html.hc-embed-preview body::-webkit-scrollbar {
+  display: none;
+}
+
+html.hc-embed-preview .hc-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.hc-embed-preview #cw-root,
+html.hc-embed-preview #customCursorRoot {
+  display: none !important;
+}

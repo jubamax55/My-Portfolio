@@ -8,6 +8,13 @@
 
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isEmbedPreview = (function () {
+    try {
+      return window.self !== window.top || window.location.search.indexOf('embed=preview') !== -1;
+    } catch (_) {
+      return true;
+    }
+  })();
 
   /* ============================================================
      1. DARK / LIGHT THEME TOGGLE (Persisted via localStorage)
@@ -197,7 +204,8 @@
 
   const statsSection = document.getElementById('stats');
   if (statsSection && statNums.length > 0) {
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    if (isEmbedPreview || prefersReducedMotion || !('IntersectionObserver' in window)) {
+      statNums.forEach(animateStat);
       statNums.forEach(animateStat);
     } else {
       let statsAnimated = false;

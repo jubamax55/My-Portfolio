@@ -13,6 +13,15 @@
 (function () {
   'use strict';
 
+  // Suppress custom cursor layer when page is rendered inside a card preview iframe
+  try {
+    if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === 'preview') {
+      return;
+    }
+  } catch (_) {
+    return;
+  }
+
   const CURSOR_CONFIG = {
     trailLerp: 0.28,
     innerLerp: 0.16,
