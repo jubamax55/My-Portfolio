@@ -3125,6 +3125,14 @@ html.hc-embed-preview body {
   height: 800px;
 }
 
+html.hc-embed-preview .hc-navbar {
+  display: none !important;
+}
+
+html.hc-embed-preview .hc-hero {
+  padding: 112px 0 120px;
+}
+
 html.hc-embed-preview::-webkit-scrollbar,
 html.hc-embed-preview body::-webkit-scrollbar {
   display: none;
