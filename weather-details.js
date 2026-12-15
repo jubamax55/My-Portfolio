@@ -796,6 +796,14 @@
         openOverlay(trigger, card);
       });
     });
+
+    if (window.location.hash === '#weather-details' && liveTriggers.length > 0) {
+      const first = liveTriggers[0];
+      const card = first.closest('.homepage-project-card, .timeline-project-card, article');
+      window.requestAnimationFrame(function () {
+        openOverlay(first, card);
+      });
+    }
   }
 
   window.WeatherDetailsOverlay = {
