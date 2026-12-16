@@ -42,6 +42,7 @@
     avatarSrc: 'images/noushad.jpg',
     avatarAlt: 'Noushad',
     avatarFallbackText: 'NJ',
+    hereBadgeText: "I'm Here!",
     greetingText: "\uD83D\uDC4B Hi! How can we help you?",
     bioText:
       'Software Engineering student at DIU & founder of Nexify. Building clean web apps, interactive UI systems, and AI-powered digital products.',
@@ -698,8 +699,33 @@
     panel.appendChild(infoScreen);
 
     /* ======================================================================
-       CIRCULAR LAUNCHER BUTTON + NOTIFICATION BADGE
+       CIRCULAR LAUNCHER BUTTON + "I'M HERE!" STATUS PILL + BADGE
        ====================================================================== */
+    const launcherWrap = document.createElement('div');
+    launcherWrap.className = 'cw-launcher-wrap';
+
+    const herePill = document.createElement('button');
+    herePill.id = 'cwHerePill';
+    herePill.type = 'button';
+    herePill.className = 'cw-here-pill';
+    herePill.setAttribute('aria-label', "Open chat with Noushad - I'm Here!");
+
+    const hereDot = document.createElement('span');
+    hereDot.className = 'cw-here-dot';
+    hereDot.setAttribute('aria-hidden', 'true');
+
+    const hereText = document.createElement('span');
+    hereText.className = 'cw-here-text';
+    hereText.textContent = WIDGET_CONFIG.hereBadgeText;
+
+    const hereTail = document.createElement('span');
+    hereTail.className = 'cw-here-tail';
+    hereTail.setAttribute('aria-hidden', 'true');
+
+    herePill.appendChild(hereDot);
+    herePill.appendChild(hereText);
+    herePill.appendChild(hereTail);
+
     const launcher = document.createElement('button');
     launcher.id = 'cwLauncher';
     launcher.type = 'button';
@@ -718,8 +744,11 @@
     launcher.appendChild(avatarFrame);
     launcher.appendChild(badge);
 
+    launcherWrap.appendChild(herePill);
+    launcherWrap.appendChild(launcher);
+
     root.appendChild(panel);
-    root.appendChild(launcher);
+    root.appendChild(launcherWrap);
     document.body.appendChild(root);
 
     syncSoundButtons();
@@ -814,7 +843,7 @@
 
     function safeHideTawk() {
       var api = window.Tawk_API;
-      if (!api || typeof api.hideWidget !== 'function' || isTawkHidden || isSyncingTawk) {
+      if (!api || typeof api.hideWidget !== 'function' || isSyncingTawk) {
         return;
       }
       isSyncingTawk = true;
@@ -861,6 +890,7 @@
     function applyRootVisibility(hasBlockingOverlay) {
       root.classList.toggle('is-obscured', hasBlockingOverlay);
       root.classList.toggle('is-tawk-open', isTawkOpen);
+      document.documentElement.classList.toggle('cw-tawk-open', isTawkOpen);
     }
 
     function launchMaximizedTawk() {
@@ -963,11 +993,19 @@
     (function bindTawkHooks() {
       window.Tawk_API = window.Tawk_API || {};
       var api = window.Tawk_API;
+      var prevOnBeforeLoad = api.onBeforeLoad;
       var prevOnMax = api.onChatMaximized;
       var prevOnMin = api.onChatMinimized;
       var prevOnHide = api.onChatHidden;
       var prevOnStatus = api.onStatusChange;
       var prevOnUnread = api.onUnreadCountChanged;
+
+      api.onBeforeLoad = function () {
+        if (typeof prevOnBeforeLoad === 'function') {
+          try { prevOnBeforeLoad.apply(this, arguments); } catch (_) { }
+        }
+        if (!isTawkOpen) safeHideTawk();
+      };
 
       function handleTawkReady() {
         tawkLoaded = true;
@@ -1026,12 +1064,14 @@
           try { prevOnStatus.apply(this, arguments); } catch (_) { }
         }
         updateStatusDisplay(status);
+        if (!isTawkOpen) safeHideTawk();
       };
 
       api.onUnreadCountChanged = function (count) {
         if (typeof prevOnUnread === 'function') {
           try { prevOnUnread.apply(this, arguments); } catch (_) { }
         }
+        if (!isTawkOpen) safeHideTawk();
         var num = Number(count) || 0;
         if (num > 0 && !isTawkOpen) {
           badgeRead = false;
@@ -1300,6 +1340,7 @@
 
       isOpen = true;
       trapFocusActive = Boolean(opts.trapFocus);
+      root.classList.add('is-panel-open');
       panel.classList.add('is-open');
       panel.setAttribute('aria-hidden', 'false');
       panel.setAttribute('aria-modal', trapFocusActive ? 'true' : 'false');
@@ -1321,6 +1362,7 @@
       setTypingState(false);
       isOpen = false;
       trapFocusActive = false;
+      root.classList.remove('is-panel-open');
       panel.classList.remove('is-open');
       panel.setAttribute('aria-hidden', 'true');
       panel.setAttribute('aria-modal', 'false');
@@ -1398,6 +1440,7 @@
 
     /* ── Event Bindings ───────────────────────────────────────────────────── */
     launcher.addEventListener('click', togglePanel);
+    herePill.addEventListener('click', togglePanel);
 
     document.addEventListener('keydown', function (e) {
       if (!isOpen) return;

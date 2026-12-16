@@ -69,6 +69,14 @@
   --cw-chip-hover-text: #ffffff;
   --cw-chip-hover-shadow: 0 8px 22px rgba(22, 163, 74, 0.34), 0 3px 8px rgba(15, 23, 42, 0.12);
 
+  /* ── "I'm Here!" Idle Status Pill (Matches Reference Screenshot) ────────── */
+  --cw-here-bg: #ffffff;
+  --cw-here-text: #222939;
+  --cw-here-border: #a7ebd0;
+  --cw-here-shadow: 0 10px 26px rgba(15, 23, 42, 0.08), 0 0 20px rgba(16, 185, 129, 0.14);
+  --cw-here-dot: #00b875;
+  --cw-here-dot-glow: 0 0 8px 2px rgba(0, 184, 117, 0.48), 0 0 16px 5px rgba(16, 185, 129, 0.24);
+
   --cw-avatar-border: #ffffff;
   --cw-avatar-bg: #0f172a;
   --cw-avatar-shadow: 0 0 0 2px var(--cw-indigo-ring), 0 12px 28px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(79, 70, 229, 0.22);
@@ -115,6 +123,11 @@ body.dark-theme .cw-root,
   --cw-chip-hover-bg: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   --cw-chip-hover-text: #ffffff;
   --cw-chip-hover-shadow: 0 10px 26px rgba(22, 163, 74, 0.38), 0 4px 12px rgba(2, 6, 23, 0.5);
+
+  --cw-here-bg: #0f172a;
+  --cw-here-text: #f8fafc;
+  --cw-here-border: rgba(52, 211, 153, 0.45);
+  --cw-here-shadow: 0 12px 30px rgba(2, 6, 23, 0.55), 0 0 18px rgba(16, 185, 129, 0.18);
 
   --cw-avatar-border: #e2e8f0;
   --cw-indigo-ring: rgba(129, 140, 248, 0.65);
@@ -840,6 +853,100 @@ body .hc-toast-container {
   margin-top: 12px;
 }
 
+/* Keep Tawk.to's built-in launcher, waving bubble ("We Are Here!"), and branding hidden until user opens live chat */
+#min-widget,
+#chat-bubble,
+#message-preview {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html:not(.cw-tawk-open) #max-widget,
+html:not(.cw-tawk-open) #branding-widget {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ── Launcher Wrap & "I'm Here!" Status Pill ──────────────────────────────── */
+.cw-launcher-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.cw-here-pill {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  bottom: calc(var(--cw-launcher-size) + 12px);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--cw-here-bg);
+  color: var(--cw-here-text);
+  border: 2px solid var(--cw-here-border);
+  box-shadow: var(--cw-here-shadow);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 2;
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s ease,
+    box-shadow 0.22s ease;
+}
+
+.cw-here-pill:hover {
+  transform: translateY(-2px);
+}
+
+.cw-here-pill:focus-visible {
+  outline: 2px solid #00b875;
+  outline-offset: 3px;
+}
+
+.cw-root.is-panel-open .cw-here-pill {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px) scale(0.95);
+}
+
+.cw-here-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cw-here-dot);
+  box-shadow: var(--cw-here-dot-glow);
+  flex-shrink: 0;
+}
+
+.cw-here-tail {
+  position: absolute;
+  bottom: -6px;
+  right: 26px;
+  width: 10px;
+  height: 10px;
+  background: var(--cw-here-bg);
+  border-right: 2px solid var(--cw-here-border);
+  border-bottom: 2px solid var(--cw-here-border);
+  border-bottom-right-radius: 2px;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
 /* ── Circular Profile Photo Launcher + 15s Gentle Bounce ──────────────────── */
 .cw-launcher {
   position: relative;
@@ -1136,6 +1243,26 @@ body .hc-toast-container {
     right: -2px;
     font-size: 10.5px;
   }
+
+  .cw-here-pill {
+    bottom: calc(var(--cw-launcher-size) + 10px);
+    padding: 8px 16px;
+    gap: 9px;
+    font-size: 14px;
+    max-width: calc(100vw - 28px);
+  }
+
+  .cw-here-dot {
+    width: 8.5px;
+    height: 8.5px;
+  }
+
+  .cw-here-tail {
+    right: 21px;
+    bottom: -5.5px;
+    width: 9px;
+    height: 9px;
+  }
 }
 
 /* Allow wrap only on ultra-narrow viewports */
@@ -1160,6 +1287,7 @@ body .hc-toast-container {
 @media (prefers-reduced-motion: reduce) {
   .cw-panel,
   .cw-bubble,
+  .cw-here-pill,
   .cw-quick-btn,
   .cw-launcher,
   .cw-badge,
