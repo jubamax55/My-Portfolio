@@ -14,7 +14,8 @@
 
   // Suppress floating chat bubble when page is rendered inside a card preview iframe
   try {
-    if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === 'preview') {
+    var searchParams = new URLSearchParams(window.location.search);
+    if (window.self !== window.top || searchParams.get('embed') === 'preview' || searchParams.get('preview') === '1') {
       return;
     }
   } catch (_) {

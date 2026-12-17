@@ -2607,3 +2607,55 @@
     transition: none !important;
   }
 }
+
+/* ── Embedded Live Card Preview Mode (?preview=1 / inside iframe) ───────── */
+html.ng-embed-preview,
+html.ng-embed-preview body,
+html.ng-embed-preview .ng-crt-monitor {
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+  width: 1440px;
+  height: 900px;
+  background: #0b0b1a;
+}
+
+html.ng-embed-preview .ng-crt-monitor {
+  box-shadow: none;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+html.ng-embed-preview::-webkit-scrollbar,
+html.ng-embed-preview body::-webkit-scrollbar,
+html.ng-embed-preview .ng-crt-monitor::-webkit-scrollbar {
+  display: none;
+}
+
+html.ng-embed-preview .ng-hud-bar,
+html.ng-embed-preview .ng-boot-screen,
+html.ng-embed-preview .ng-cursor-glow,
+html.ng-embed-preview #ng-modules-mount,
+html.ng-embed-preview #cwRoot,
+html.ng-embed-preview #customCursorRoot {
+  display: none !important;
+}
+
+html.ng-embed-preview .ng-overlay .ng-stage {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  min-height: 900px;
+}
+
+html.ng-embed-preview .ng-overlay .ng-hero {
+  min-height: 900px;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+html.ng-preview-paused *,
+html.ng-preview-paused *::before,
+html.ng-preview-paused *::after {
+  animation-play-state: paused !important;
+}

@@ -25,6 +25,19 @@
     ? window.matchMedia('(pointer: fine)')
     : { matches: true };
 
+  const isPreviewMode = (function () {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      return window.self !== window.top || sp.get('preview') === '1' || sp.get('embed') === 'preview';
+    } catch (_) {
+      return true;
+    }
+  })();
+
+  if (isPreviewMode) {
+    document.documentElement.classList.add('ng-embed-preview');
+  }
+
   let overlayEl = null;
   let monitorEl = null;
   let bootScreenEl = null;
@@ -392,8 +405,11 @@
   }
 
   /* ── Open & CRT Power-Off Close ────────────────────────────────────── */
-  function openOverlay(triggerEl) {
+  function openOverlay(triggerEl, options) {
     createOverlayDOM();
+
+    const opts = options || {};
+    const instant = Boolean(opts.instant || isPreviewMode);
 
     if (closeTimer) {
       clearTimeout(closeTimer);
@@ -408,7 +424,7 @@
 
     overlayEl.classList.remove('is-poweroff', 'is-ready');
     overlayEl.classList.add('is-mounted', 'is-open', 'is-active');
-    if (!reducedMotionQuery.matches) {
+    if (!instant && !reducedMotionQuery.matches) {
       overlayEl.classList.add('is-booting');
     }
     overlayEl.setAttribute('aria-hidden', 'false');
@@ -417,6 +433,16 @@
     isOpen = true;
     resizeCanvas();
     startCanvasLoop();
+
+    if (instant) {
+      clearBootTimers();
+      if (bootScreenEl) bootScreenEl.classList.remove('is-visible');
+      overlayEl.classList.remove('is-booting');
+      overlayEl.classList.add('is-ready');
+      monitorEl.dispatchEvent(new CustomEvent('ng:opened'));
+      return;
+    }
+
     document.addEventListener('keydown', handleDocumentKeydown, true);
 
     runBootSequence();
@@ -424,6 +450,10 @@
 
   function closeOverlay() {
     if (!overlayEl || !isOpen) return;
+    if (!isPreviewMode && document.body && document.body.dataset.ngStandalone === '1') {
+      window.location.href = 'projects.html';
+      return;
+    }
     isOpen = false;
     clearBootTimers();
     document.removeEventListener('keydown', handleDocumentKeydown, true);
@@ -673,7 +703,7 @@
     });
   }
 
-  /* ── Attach Portfolio Card Triggers ────────────────────────────────── */
+  /* ── Attach Portfolio Card Triggers & Preview Lifecycle ─────────────── */
   function initGuessingTriggers() {
     const triggers = document.querySelectorAll('[data-guessing-live-trigger]');
     triggers.forEach(function (trigger) {
@@ -681,6 +711,23 @@
         e.preventDefault();
         openOverlay(trigger);
       });
+    });
+
+    if (isPreviewMode && document.body && document.body.dataset.ngStandalone === '1') {
+      openOverlay(null, { instant: true });
+    }
+  }
+
+  if (isPreviewMode) {
+    window.addEventListener('message', function (evt) {
+      if (!evt || !evt.data || evt.data.type !== 'ng-preview-visibility') return;
+      const shouldPlay = Boolean(evt.data.visible);
+      document.documentElement.classList.toggle('ng-preview-paused', !shouldPlay);
+      if (shouldPlay) {
+        startCanvasLoop();
+      } else {
+        stopCanvasLoop();
+      }
     });
   }
 

@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="custom-cursor.css">
   <link rel="stylesheet" href="contact-widget.css">
   <link rel="stylesheet" href="live-project-preview.css">
+  <link rel="stylesheet" href="number-guessing-preview.css">
 </head>
 
 <body class="projects-page-theme">
@@ -240,9 +241,10 @@
 
                   <!-- Right: Slate Frame with Cover Image & Stacked Buttons -->
                   <div class="tcard-slate-frame">
-                    <div class="tcard-preview-window">
-                      <img src="project-arcade.jpg" alt="Number Guessing Arcade Game" class="tcard-photo-img"
-                        loading="lazy">
+                    <div class="tcard-preview-window" data-ng-live-preview
+                      data-ng-src="number-guessing-game.html?preview=1"
+                      data-ng-fallback="images/number-guessing-preview.png"
+                      data-ng-title="Number Guessing Game live hero preview">
                     </div>
                     <div class="tcard-actions-stack">
                       <a href="#guessing-game-details" data-guessing-live-trigger="projects"
@@ -584,6 +586,7 @@
   <script src="guessing-game-details-phase2.js" defer></script>
   <script src="guessing-game-details-phase3.js" defer></script>
   <script src="live-project-preview.js" defer></script>
+  <script src="number-guessing-preview.js" defer></script>
   <script src="custom-cursor.js" defer></script>
   <script src="contact-widget.js" defer></script>
   <!--Start of Tawk.to Script-->

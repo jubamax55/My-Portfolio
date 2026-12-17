@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Guessing Game — Cyberpunk Arcade Engine | Noushad</title>
+  <meta name="description"
+    content="Browser-based interactive number guessing arcade featuring pseudo-random seed generation, dynamic clue proximity algorithms, life counter, score tracking, and celebrations.">
+  <meta name="theme-color" content="#0b0b1a">
+  <script>
+    (function () {
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        if (window.self !== window.top || sp.get('preview') === '1' || sp.get('embed') === 'preview') {
+          document.documentElement.classList.add('ng-embed-preview');
+        }
+      } catch (_) {
+        document.documentElement.classList.add('ng-embed-preview');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="guessing-game-details.css">
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0b0b1a;
+      color: #f8fafc;
+      min-height: 100%;
+    }
+  </style>
+</head>
+
+<body data-ng-standalone="1">
+  <script src="guessing-game-details.js" defer></script>
+  <script src="guessing-game-details-phase2.js" defer></script>
+  <script src="guessing-game-details-phase3.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var isEmbed = document.documentElement.classList.contains('ng-embed-preview');
+      if (!isEmbed && window.GuessingGameDetailsOverlay) {
+        window.GuessingGameDetailsOverlay.open(null, { instant: true });
+      }
+    });
+  </script>
+</body>
+
+</html>
