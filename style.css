@@ -3195,6 +3195,78 @@ body.projects-page-theme .logo-text {
   transform: scale(1.045);
 }
 
+/* Number Guessing Game Homepage Preview Card (Matches 16:10 Weather Showcase Ratio) */
+.card-game .tcard-preview-window {
+  position: relative;
+  background: #0b0b1a;
+  overflow: hidden;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  display: block;
+  padding: 0;
+  contain: layout paint style;
+}
+
+.card-game .tcard-photo-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.5s ease;
+}
+
+.card-game .ngc-live-iframe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 800px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+  background: #0b0b1a;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(var(--ngc-scale, 0.25));
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: hidden;
+  will-change: opacity;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  z-index: 2;
+}
+
+.card-game .ngc-live-iframe.is-loaded {
+  opacity: 1;
+}
+
+.card-game .ngc-live-iframe.is-failed {
+  display: none;
+}
+
+.card-game:hover .tcard-photo-img {
+  transform: none;
+}
+
+.card-game .tcard-preview-window:hover .tcard-photo-img {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-game .ngc-live-iframe {
+    display: none !important;
+  }
+
+  .card-game .tcard-preview-window:hover .tcard-photo-img {
+    transform: none;
+  }
+}
+
 /* Mini Browser Bar inside Preview */
 .mini-browser-bar {
   display: flex;

@@ -14,6 +14,9 @@
         var sp = new URLSearchParams(window.location.search);
         if (window.self !== window.top || sp.get('preview') === '1' || sp.get('embed') === 'preview') {
           document.documentElement.classList.add('ng-embed-preview');
+          if (sp.get('hud') === '1') {
+            document.documentElement.classList.add('ng-embed-hud');
+          }
         }
       } catch (_) {
         document.documentElement.classList.add('ng-embed-preview');

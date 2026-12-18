@@ -34,8 +34,20 @@
     }
   })();
 
+  const isPreviewHudMode = (function () {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      return isPreviewMode && sp.get('hud') === '1';
+    } catch (_) {
+      return false;
+    }
+  })();
+
   if (isPreviewMode) {
     document.documentElement.classList.add('ng-embed-preview');
+    if (isPreviewHudMode) {
+      document.documentElement.classList.add('ng-embed-hud');
+    }
   }
 
   let overlayEl = null;
@@ -440,6 +452,9 @@
       overlayEl.classList.remove('is-booting');
       overlayEl.classList.add('is-ready');
       monitorEl.dispatchEvent(new CustomEvent('ng:opened'));
+      if (isPreviewHudMode) {
+        animateHudScore();
+      }
       return;
     }
 

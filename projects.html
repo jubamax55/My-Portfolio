@@ -24,7 +24,6 @@
   <link rel="stylesheet" href="custom-cursor.css">
   <link rel="stylesheet" href="contact-widget.css">
   <link rel="stylesheet" href="live-project-preview.css">
-  <link rel="stylesheet" href="number-guessing-preview.css">
 </head>
 
 <body class="projects-page-theme">
@@ -117,8 +116,8 @@
                     <div class="tcard-preview-window">
                       <div class="live-project-preview" data-live-project-preview
                         data-src="healthcare-system.html?embed=preview"
-                        data-title="Healthcare Management System live preview"
-                        data-label="Loading live preview..."></div>
+                        data-title="Healthcare Management System live preview" data-label="Loading live preview...">
+                      </div>
                     </div>
                     <div class="tcard-actions-stack">
                       <a href="healthcare-system.html" class="tbtn-live">
@@ -192,8 +191,8 @@
                     <div class="tcard-preview-window">
                       <a href="#weather-details" data-weather-live-trigger="projects" class="tcard-preview-trigger"
                         aria-label="Open interactive Weather App overview">
-                        <img src="images/weather-preview.webp" alt="Weather App homepage preview" class="tcard-photo-img"
-                          loading="lazy">
+                        <img src="images/weather-preview.webp" alt="Weather App homepage preview"
+                          class="tcard-photo-img" loading="lazy">
                       </a>
                     </div>
                     <div class="tcard-actions-stack">
@@ -241,10 +240,10 @@
 
                   <!-- Right: Slate Frame with Cover Image & Stacked Buttons -->
                   <div class="tcard-slate-frame">
-                    <div class="tcard-preview-window" data-ng-live-preview
-                      data-ng-src="number-guessing-game.html?preview=1"
-                      data-ng-fallback="images/number-guessing-preview.png"
-                      data-ng-title="Number Guessing Game live hero preview">
+                    <div class="tcard-preview-window" data-ngc-preview-box
+                      data-ngc-src="number-guessing-game.html?preview=1&amp;hud=1">
+                      <img src="images/number-guessing-preview.png" alt="Number Guessing Game homepage preview"
+                        class="tcard-photo-img" width="1280" height="800" loading="lazy">
                     </div>
                     <div class="tcard-actions-stack">
                       <a href="#guessing-game-details" data-guessing-live-trigger="projects"
@@ -586,7 +585,7 @@
   <script src="guessing-game-details-phase2.js" defer></script>
   <script src="guessing-game-details-phase3.js" defer></script>
   <script src="live-project-preview.js" defer></script>
-  <script src="number-guessing-preview.js" defer></script>
+  <script src="ng-card-live-preview.js" defer></script>
   <script src="custom-cursor.js" defer></script>
   <script src="contact-widget.js" defer></script>
   <!--Start of Tawk.to Script-->

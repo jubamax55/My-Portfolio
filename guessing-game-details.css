@@ -2654,6 +2654,35 @@ html.ng-embed-preview .ng-overlay .ng-hero {
   padding: 0;
 }
 
+/* 1280x800 Card Live Preview with HUD (?preview=1&hud=1) */
+html.ng-embed-preview.ng-embed-hud,
+html.ng-embed-preview.ng-embed-hud body,
+html.ng-embed-preview.ng-embed-hud .ng-crt-monitor {
+  width: 1280px;
+  height: 800px;
+}
+
+html.ng-embed-preview.ng-embed-hud .ng-crt-monitor {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+html.ng-embed-preview.ng-embed-hud .ng-hud-bar {
+  display: block !important;
+  position: relative;
+}
+
+html.ng-embed-preview.ng-embed-hud .ng-overlay .ng-stage {
+  min-height: 800px;
+}
+
+html.ng-embed-preview.ng-embed-hud .ng-overlay .ng-hero {
+  min-height: 728px;
+  display: flex;
+  align-items: center;
+  padding: 18px 0 28px;
+}
+
 html.ng-preview-paused *,
 html.ng-preview-paused *::before,
 html.ng-preview-paused *::after {
