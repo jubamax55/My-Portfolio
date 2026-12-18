@@ -503,14 +503,15 @@
     particles.length = 0;
 
     const colors = ['34, 211, 238', '232, 121, 249', '251, 191, 36'];
-    for (let i = 0; i < 42; i++) {
+    const count = isPreviewMode ? 48 : 42;
+    for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        size: 1.5 + Math.random() * 2.5,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: -0.25 - Math.random() * 0.45,
-        alpha: 0.2 + Math.random() * 0.5,
+        size: isPreviewMode ? (3.5 + Math.random() * 4.5) : (1.5 + Math.random() * 2.5),
+        vx: (Math.random() - 0.5) * (isPreviewMode ? 0.65 : 0.35),
+        vy: isPreviewMode ? (-0.55 - Math.random() * 0.85) : (-0.25 - Math.random() * 0.45),
+        alpha: isPreviewMode ? (0.45 + Math.random() * 0.5) : (0.2 + Math.random() * 0.5),
         color: colors[i % colors.length]
       });
     }
@@ -554,6 +555,10 @@
 
       ctx.fillStyle = 'rgba(' + p.color + ', ' + p.alpha + ')';
       ctx.fillRect(p.x, p.y, p.size, p.size);
+      if (isPreviewMode) {
+        ctx.fillStyle = 'rgba(' + p.color + ', ' + (p.alpha * 0.28).toFixed(2) + ')';
+        ctx.fillRect(p.x - 2, p.y - 2, p.size + 4, p.size + 4);
+      }
     }
 
     // Cursor trail sparks fading cleanly

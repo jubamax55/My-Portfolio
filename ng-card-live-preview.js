@@ -98,9 +98,16 @@
 
     function inspectIframeReady(attempt) {
       if (!iframe || loaded || failed) return;
+      const isFileProtocol = window.location.protocol === 'file:';
       try {
         const doc = iframe.contentDocument;
         if (!doc) {
+          // On file:// Chrome gives sibling HTML pages opaque origins so contentDocument is null.
+          // Mirror LiveProjectPreview behavior by trusting the iframe load event on file://.
+          if (isFileProtocol) {
+            markLoaded();
+            return;
+          }
           markFailed();
           return;
         }
@@ -121,6 +128,10 @@
           markFailed();
         }
       } catch (_) {
+        if (isFileProtocol) {
+          markLoaded();
+          return;
+        }
         markFailed();
       }
     }

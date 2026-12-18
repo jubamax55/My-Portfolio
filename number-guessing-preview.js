@@ -142,14 +142,20 @@
             window.clearTimeout(fallbackTimer);
             fallbackTimer = null;
           }
+          const isFileProtocol = window.location.protocol === 'file:';
           try {
             const doc = iframe.contentDocument;
-            if (!doc || !doc.getElementById('ngOverlay')) {
+            if (!doc) {
+              if (!isFileProtocol) {
+                activateFallback();
+                return;
+              }
+            } else if (!doc.getElementById('ngOverlay')) {
               activateFallback();
               return;
             }
           } catch (_) {
-            // Protected cross-origin checks won't happen for same-origin pages, allow load cleanly
+            // Rely on iframe load event on file:// or protected contexts just like LiveProjectPreview
           }
           iframeLoaded = true;
           stage.classList.add('is-loaded');

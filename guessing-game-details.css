@@ -2683,6 +2683,95 @@ html.ng-embed-preview.ng-embed-hud .ng-overlay .ng-hero {
   padding: 18px 0 28px;
 }
 
+/* Vivid continuous motion in scaled card preview mode so animation reads clearly at thumbnail size */
+html.ng-embed-preview .ng-dial-ring--outer {
+  border-width: 3.5px;
+  border-color: rgba(34, 211, 238, 0.82);
+  animation-duration: 5.5s;
+}
+
+html.ng-embed-preview .ng-dial-ring--mid {
+  border-width: 3.5px;
+  animation-duration: 3.4s;
+}
+
+html.ng-embed-preview .ng-dial-number {
+  animation: ngPreviewNumGlow 2.4s ease-in-out infinite;
+}
+
+html.ng-embed-preview .ng-cabinet-frame {
+  animation: ngPreviewCabinetFloat 3.4s ease-in-out infinite;
+}
+
+html.ng-embed-preview .ng-cabinet-aura {
+  animation: ngPreviewAuraPulse 2.8s ease-in-out infinite;
+}
+
+html.ng-embed-preview .ng-hero-title::before,
+html.ng-embed-preview .ng-hero-title::after {
+  animation-duration: 2.8s;
+}
+
+html.ng-embed-preview .ng-synth-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.36) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(232, 121, 249, 0.4) 2px, transparent 2px);
+  opacity: 0.92;
+  animation-duration: 2s;
+}
+
+html.ng-embed-preview .ng-cabinet-screen::after {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.08) 44%,
+    rgba(34, 211, 238, 0.28) 50%,
+    rgba(232, 121, 249, 0.14) 56%,
+    transparent 100%
+  );
+  transform: translateY(-100%);
+  animation: ngPreviewScanBeam 2.6s ease-in-out infinite;
+}
+
+html.ng-embed-preview .ng-prox-pill.is-hot {
+  animation: ngPreviewHotPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ngPreviewScanBeam {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes ngPreviewHotPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(232, 121, 249, 0.35); transform: scale(1); }
+  50% { box-shadow: 0 0 26px rgba(232, 121, 249, 0.85); transform: scale(1.04); }
+}
+
+@keyframes ngPreviewCabinetFloat {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -14px; }
+}
+
+@keyframes ngPreviewAuraPulse {
+  0%, 100% { opacity: 0.72; filter: blur(34px); }
+  50% { opacity: 1; filter: blur(42px); }
+}
+
+@keyframes ngPreviewNumGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 18px var(--ng-cyan),
+      0 0 34px rgba(232, 121, 249, 0.72);
+  }
+  50% {
+    text-shadow:
+      0 0 28px var(--ng-cyan),
+      0 0 54px rgba(232, 121, 249, 0.95);
+  }
+}
+
 html.ng-preview-paused *,
 html.ng-preview-paused *::before,
 html.ng-preview-paused *::after {
