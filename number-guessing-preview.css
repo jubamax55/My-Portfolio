@@ -11,6 +11,15 @@
   display: block;
 }
 
+.homepage-project-card.hcard-guessing-live .hcard-preview-box {
+  background: #0b0b1a;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
 .ngp-stage {
   position: relative;
   width: 100%;

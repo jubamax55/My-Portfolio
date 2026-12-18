@@ -715,6 +715,10 @@
 
     if (isPreviewMode && document.body && document.body.dataset.ngStandalone === '1') {
       openOverlay(null, { instant: true });
+    } else if (window.location.hash === '#guessing-game-details' && triggers.length > 0) {
+      window.requestAnimationFrame(function () {
+        openOverlay(triggers[0], { instant: false });
+      });
     }
   }
 

@@ -28,9 +28,12 @@
     const rect = stage.getBoundingClientRect();
     if (!rect || rect.width <= 0 || rect.height <= 0) return;
 
-    const scale = rect.width / DESKTOP_W;
+    const isSixteenByTen = Math.abs(rect.width / rect.height - 1.6) < 0.02;
+    const scale = isSixteenByTen
+      ? Math.max(rect.width / DESKTOP_W, rect.height / DESKTOP_H)
+      : rect.width / DESKTOP_W;
     const scaledH = DESKTOP_H * scale;
-    const offsetY = Math.max(0, (rect.height - scaledH) / 2);
+    const offsetY = isSixteenByTen ? 0 : Math.max(0, (rect.height - scaledH) / 2);
 
     stage.style.setProperty('--ngp-scale', scale.toFixed(6));
     stage.style.setProperty('--ngp-offset-y', offsetY.toFixed(2) + 'px');

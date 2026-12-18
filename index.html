@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="custom-cursor.css">
   <link rel="stylesheet" href="contact-widget.css">
   <link rel="stylesheet" href="live-project-preview.css">
+  <link rel="stylesheet" href="number-guessing-preview.css">
 </head>
 
 <body class="intro-active">
@@ -299,9 +300,15 @@
           </article>
 
           <!-- 3. Number Guessing Game -->
-          <article class="homepage-project-card">
+          <article class="homepage-project-card hcard-guessing-live">
             <div class="hcard-preview-box">
-              <img src="project-arcade.jpg" alt="Number Guessing Arcade Game" class="hcard-photo-img" loading="lazy">
+              <a href="#guessing-game-details" data-guessing-live-trigger="homepage" class="hcard-preview-trigger"
+                aria-label="Launch Number Guessing Game arcade overview"
+                data-ng-live-preview
+                data-ng-src="number-guessing-game.html?preview=1"
+                data-ng-fallback="images/number-guessing-preview.png"
+                data-ng-title="Number Guessing Game live hero preview">
+              </a>
             </div>
 
             <div class="hcard-body">
@@ -591,6 +598,7 @@
   <script src="guessing-game-details-phase2.js" defer></script>
   <script src="guessing-game-details-phase3.js" defer></script>
   <script src="live-project-preview.js" defer></script>
+  <script src="number-guessing-preview.js" defer></script>
   <script src="custom-cursor.js" defer></script>
   <script src="contact-widget.js" defer></script>
   <!--Start of Tawk.to Script-->
