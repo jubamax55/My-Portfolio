@@ -268,6 +268,7 @@
     let pendingSocketPoll = null;
     let infoSubtitleEl = null;
     let liveChatStatusLabel = 'Live Chat • Online';
+    let manualThemeOverride = null;
 
     const soundToggleButtons = [];
 
@@ -816,7 +817,22 @@
 
     /* ── Tawk.to Live Chat Integration & Overlay Sync ─────────────────────── */
     var OVERLAY_SELECTOR =
-      '#wdOverlay.is-open, #ngOverlay.is-open, .footprints-lightbox.open, .hc-modal-backdrop.open, .nx-modal-backdrop.open';
+      '.footprints-lightbox.open, .hc-modal-backdrop.open, .nx-modal-backdrop.open';
+    var DARK_OVERLAY_SELECTOR = '#wdOverlay.is-open, #ngOverlay.is-open';
+
+    function syncOverlayWidgetTheme() {
+      const hasDarkOverlay = Boolean(
+        document.querySelector(DARK_OVERLAY_SELECTOR) ||
+          (document.body && document.body.dataset.ngStandalone === '1')
+      );
+      if (hasDarkOverlay) {
+        root.setAttribute('data-cw-theme', 'dark');
+      } else if (manualThemeOverride === 'dark' || manualThemeOverride === 'light') {
+        root.setAttribute('data-cw-theme', manualThemeOverride);
+      } else {
+        root.removeAttribute('data-cw-theme');
+      }
+    }
 
     function isLocalFileProtocol() {
       return Boolean(window.location && window.location.protocol === 'file:');
@@ -988,6 +1004,7 @@
         safeHideTawk();
       }
       applyRootVisibility(hasBlockingOverlay);
+      syncOverlayWidgetTheme();
       return hasBlockingOverlay;
     }
 
@@ -1520,10 +1537,11 @@
       },
       setTheme: function (theme) {
         if (theme === 'dark' || theme === 'light') {
-          root.setAttribute('data-cw-theme', theme);
+          manualThemeOverride = theme;
         } else {
-          root.removeAttribute('data-cw-theme');
+          manualThemeOverride = null;
         }
+        syncOverlayWidgetTheme();
       },
       resetSession: function () {
         sessionClosed = false;

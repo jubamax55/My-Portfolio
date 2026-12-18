@@ -30,6 +30,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="guessing-game-details.css">
+  <link rel="stylesheet" href="contact-widget.css">
   <style>
     html,
     body {
@@ -46,6 +47,7 @@
   <script src="guessing-game-details.js" defer></script>
   <script src="guessing-game-details-phase2.js" defer></script>
   <script src="guessing-game-details-phase3.js" defer></script>
+  <script src="contact-widget.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var isEmbed = document.documentElement.classList.contains('ng-embed-preview');
@@ -54,6 +56,26 @@
       }
     });
   </script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+    (function () {
+      if (document.documentElement.classList.contains('ng-embed-preview')) return;
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      window.Tawk_API = window.Tawk_API || {};
+      window.Tawk_LoadStart = new Date();
+      var prevOnLoad = window.Tawk_API.onLoad;
+      window.Tawk_API.onLoad = function () {
+        if (typeof window.Tawk_API.hideWidget === 'function') window.Tawk_API.hideWidget();
+        if (typeof prevOnLoad === 'function') prevOnLoad.apply(this, arguments);
+      };
+      s1.async = true;
+      s1.src = 'https://embed.tawk.to/6b1ff7ab52c90443ef8c315d/default';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+  <!--End of Tawk.to Script-->
 </body>
 
 </html>

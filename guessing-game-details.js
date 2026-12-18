@@ -266,8 +266,25 @@
       });
   }
 
+  function shouldYieldKeyToChatWidget(e) {
+    if (document.documentElement.classList.contains('cw-tawk-open')) return true;
+    const cwRoot = document.getElementById('cwRoot');
+    if (!cwRoot || cwRoot.classList.contains('is-obscured')) return false;
+    if (e.key === 'Escape') {
+      return cwRoot.classList.contains('is-panel-open');
+    }
+    if (e.key === 'Tab') {
+      return (
+        cwRoot.classList.contains('is-panel-open') ||
+        cwRoot.contains(e.target) ||
+        cwRoot.contains(document.activeElement)
+      );
+    }
+    return false;
+  }
+
   function handleDocumentKeydown(e) {
-    if (!isOpen) return;
+    if (!isOpen || shouldYieldKeyToChatWidget(e)) return;
 
     if (e.key === 'Escape') {
       e.preventDefault();
