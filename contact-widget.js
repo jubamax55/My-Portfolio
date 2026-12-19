@@ -44,7 +44,7 @@
     avatarAlt: 'Noushad',
     avatarFallbackText: 'NJ',
     hereBadgeText: "I'm Here!",
-    greetingText: "\uD83D\uDC4B Hi! How can we help you?",
+    greetingText: "\uD83D\uDC4B Hi! How can I help you?",
     bioText:
       'Software Engineering student at DIU & founder of Nexify. Building clean web apps, interactive UI systems, and AI-powered digital products.',
     successText: "Thanks! Your message is ready \uD83D\uDE80",
