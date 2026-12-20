@@ -48,7 +48,6 @@
     bioText:
       'Software Engineering student at DIU & founder of Nexify. Building clean web apps, interactive UI systems, and AI-powered digital products.',
     successText: "Thanks! Your message is ready \uD83D\uDE80",
-    autoOpenDelayMs: 3000,
     typingDurationMs: 1000,
     bounceIntervalMs: 15000,
     storageClosedKey: 'noushad_cw_closed_v1',
@@ -252,7 +251,6 @@
     let soundEnabled = readLocalFlag(WIDGET_CONFIG.storageSoundKey);
     let hasInteracted = sessionClosed || badgeRead;
 
-    let autoOpenTimer = null;
     let typingTimer = null;
     let bounceInterval = null;
     let bounceResetTimer = null;
@@ -1319,13 +1317,6 @@
       writeSessionFlag(WIDGET_CONFIG.storageBadgeKey, true);
     }
 
-    function cancelAutoOpen() {
-      if (autoOpenTimer !== null) {
-        window.clearTimeout(autoOpenTimer);
-        autoOpenTimer = null;
-      }
-    }
-
     function updateLauncherAria() {
       launcher.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       launcher.setAttribute(
@@ -1375,7 +1366,6 @@
 
     function closePanel(options) {
       const opts = options || {};
-      cancelAutoOpen();
       cancelTypingTimer();
       setTypingState(false);
       isOpen = false;
@@ -1411,7 +1401,6 @@
 
     function togglePanel() {
       markInteracted();
-      cancelAutoOpen();
       clearBadge();
       if (isOpen) {
         closePanel({ persistSession: true });
@@ -1493,20 +1482,7 @@
       }
     });
 
-    /* ── 3-Second Proactive Greeting Pop-Up (With 1s Typing Indicator) ────── */
-    if (!sessionClosed) {
-      autoOpenTimer = window.setTimeout(function () {
-        autoOpenTimer = null;
-        if (!sessionClosed && !isOpen) {
-          openPanel({
-            keepBadge: !badgeRead,
-            screen: 'greeting',
-            withTyping: true,
-            trapFocus: false
-          });
-        }
-      }, WIDGET_CONFIG.autoOpenDelayMs);
-    }
+    /* Stay collapsed on "I'm Here!" by default; open greeting panel on user click */
 
     /* ── Public API ───────────────────────────────────────────────────────── */
     window.NoushadChatWidget = {
