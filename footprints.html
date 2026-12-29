@@ -10,19 +10,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Hind+Siliguri:wght@400;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="custom-cursor.css">
   <link rel="stylesheet" href="contact-widget.css">
+  <link rel="stylesheet" href="footprints-atlas.css">
 </head>
 
-<body class="footprints-page-theme">
+<body class="footprints-page-theme footprints-atlas-theme">
+  <a href="#atlasMainContent" class="atlas-skip-link">Skip to travel atlas</a>
 
   <!-- ══════════════════════════════════════════════
-       NAVBAR
+       NAVBAR (High-contrast ink logo on light map paper)
   ══════════════════════════════════════════════ -->
-  <header class="navbar scrolled" id="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="index.html" class="nav-logo">
         <span class="logo-text">Noushad</span>
@@ -41,374 +45,553 @@
     </div>
   </header>
 
-  <main>
+  <main id="atlasMainContent">
 
     <!-- ══════════════════════════════════════════════
-         HERO SECTION
+         EXPEDITION ATLAS HERO (35% Editorial / 65% Interactive Map)
     ══════════════════════════════════════════════ -->
-    <section class="page-hero footprints-hero">
-      <div class="hero-ambient-glow"></div>
-      <div class="container">
-        <h1 class="page-hero-title">
-          <i class="fa-solid fa-shoe-prints hero-footprint-icon"></i>
-          My <span class="gradient-text">Footprints</span>
-        </h1>
-        <p class="footprints-quote">
-          &ldquo;Tracking my path, capturing timeless heritage, and archiving the stories of my journey across
-          borders.&rdquo;
-        </p>
+    <section class="atlas-hero" id="atlasHeroStage" aria-labelledby="atlasPageTitle">
+      <div class="atlas-container">
+        <div class="atlas-hero-grid">
 
-        <!-- Travel Summary Highlights Pill -->
-        <div class="travel-stats-bar">
-          <div class="travel-stat-item">
-            <span class="stat-icon">🇧🇩</span>
-            <span class="stat-val">5 Divisions</span>
-            <span class="stat-label">Bangladesh</span>
-          </div>
-          <div class="travel-stat-divider"></div>
-          <div class="travel-stat-item">
-            <span class="stat-icon">🇮🇳</span>
-            <span class="stat-val">6 States</span>
-            <span class="stat-label">India</span>
-          </div>
-          <div class="travel-stat-divider"></div>
-          <div class="travel-stat-item">
-            <span class="stat-icon"><i class="fa-solid fa-landmark-dome" style="color:#0284c7"></i></span>
-            <span class="stat-val">44+ Monuments</span>
-            <span class="stat-label">Archived Sites</span>
-          </div>
-        </div>
-
-        <div class="country-select-prompt">
-          <span class="prompt-text"><i class="fa-regular fa-hand-pointer"></i> Choose a country below to enter its full
-            travel archives &amp; photo galleries</span>
-        </div>
-
-        <!-- Country Showcase Cards (Bangladesh & India) -->
-        <div class="country-cards-row">
-
-          <!-- Bangladesh Showcase Card -->
-          <div class="country-showcase-card card-bangladesh" onclick="openCountryArchive('bangladesh')">
-            <div class="country-visual-wrap">
-              <svg viewBox="0 0 300 300" class="country-map-svg bd-map-svg" xmlns="http://www.w3.org/2000/svg"
-                role="img" aria-label="Interactive Map of Bangladesh">
-                <defs>
-                  <!-- Flag Green Base Gradient -->
-                  <linearGradient id="bdFlagGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#006a4e" />
-                    <stop offset="60%" stop-color="#00563e" />
-                    <stop offset="100%" stop-color="#013827" />
-                  </linearGradient>
-
-                  <!-- Flag Red Sun Radial Glow -->
-                  <radialGradient id="bdSunGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ff3b50" />
-                    <stop offset="70%" stop-color="#f42a41" />
-                    <stop offset="100%" stop-color="#c9182d" />
-                  </radialGradient>
-
-                  <filter id="bdRedGlow" x="-25%" y="-25%" width="150%" height="150%">
-                    <feGaussianBlur stdDeviation="8" result="blur" />
-                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                  </filter>
-
-                  <filter id="bdPinShadow" x="-30%" y="-30%" width="160%" height="160%">
-                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.85" />
-                  </filter>
-                </defs>
-
-                <!-- 1. Background: Bangladesh National Flag -->
-                <rect width="300" height="300" rx="20" fill="url(#bdFlagGreen)" />
-
-                <!-- Subtle Flag Fabric & Cartographic Grid Lines -->
-                <g opacity="0.12" stroke="#ffffff" stroke-width="0.6">
-                  <line x1="0" y1="75" x2="300" y2="75" stroke-dasharray="3,4" />
-                  <line x1="0" y1="150" x2="300" y2="150" stroke-dasharray="3,4" />
-                  <line x1="0" y1="225" x2="300" y2="225" stroke-dasharray="3,4" />
-                  <line x1="75" y1="0" x2="75" y2="300" stroke-dasharray="3,4" />
-                  <line x1="150" y1="0" x2="150" y2="300" stroke-dasharray="3,4" />
-                  <line x1="225" y1="0" x2="225" y2="300" stroke-dasharray="3,4" />
-                </g>
-
-                <!-- 2. National Flag Red Circle -->
-                <circle cx="135" cy="148" r="62" fill="url(#bdSunGrad)" filter="url(#bdRedGlow)" />
-
-                <!-- 3. Bangladesh Silhouette -->
-                <!-- Ambient drop-shadow under landmass -->
-                <path
-                  d="M 112,32 C 122,28 136,32 144,38 C 152,44 164,48 174,56 C 188,54 204,60 216,68 C 230,76 244,88 248,102 C 252,114 246,124 238,132 C 230,138 222,146 220,158 C 222,174 230,194 236,212 C 244,236 250,260 248,276 C 244,282 236,274 230,256 C 224,238 214,224 204,218 C 194,222 182,234 170,248 C 158,252 144,248 132,244 C 118,246 104,242 92,234 C 84,220 80,198 76,180 C 70,162 62,146 54,128 C 48,114 52,98 64,88 C 74,76 80,58 92,46 Z"
-                  fill="rgba(0, 0, 0, 0.28)" transform="translate(0, 3)" />
-
-                <!-- Landmass outline with glowing translucent fill -->
-                <path
-                  d="M 112,32 C 122,28 136,32 144,38 C 152,44 164,48 174,56 C 188,54 204,60 216,68 C 230,76 244,88 248,102 C 252,114 246,124 238,132 C 230,138 222,146 220,158 C 222,174 230,194 236,212 C 244,236 250,260 248,276 C 244,282 236,274 230,256 C 224,238 214,224 204,218 C 194,222 182,234 170,248 C 158,252 144,248 132,244 C 118,246 104,242 92,234 C 84,220 80,198 76,180 C 70,162 62,146 54,128 C 48,114 52,98 64,88 C 74,76 80,58 92,46 Z"
-                  fill="rgba(255, 255, 255, 0.09)" stroke="#5eead4" stroke-width="1.8" stroke-linejoin="round"
-                  class="map-boundary-path" />
-
-                <!-- Coastal Islands -->
-                <ellipse cx="178" cy="235" rx="5" ry="9" fill="rgba(255,255,255,0.12)" stroke="#5eead4"
-                  stroke-width="1.2" />
-                <ellipse cx="195" cy="230" rx="4" ry="7" fill="rgba(255,255,255,0.12)" stroke="#5eead4"
-                  stroke-width="1.2" />
-
-                <!-- Header Badge -->
-                <g transform="translate(12, 12)">
-                  <rect width="98" height="20" rx="10" fill="rgba(0, 0, 0, 0.6)" stroke="rgba(255, 255, 255, 0.22)"
-                    stroke-width="0.8" />
-                  <text x="10" y="14" fill="#a7f3d0" font-size="9" font-weight="700"
-                    font-family="'JetBrains Mono', monospace" letter-spacing="0.5">&#127463;&#127465; BANGLADESH</text>
-                </g>
-
-                <!-- 4. Location Pins & Labels -->
-
-                <!-- RONGPUR (North) -->
-                <g class="map-pin-group" transform="translate(126, 60)" onclick="scrollToDest('dest-rongpur')">
-                  <circle class="map-pulse-ring" r="9" fill="none" stroke="#22c55e" stroke-width="1.5" opacity="0.6" />
-                  <circle class="map-pin-dot" r="4" fill="#4ade80" stroke="#003820" stroke-width="1.2" />
-                  <g transform="translate(8, -8)" filter="url(#bdPinShadow)">
-                    <rect width="52" height="18" rx="4" fill="rgba(6, 28, 20, 0.9)" stroke="#4ade80"
-                      stroke-width="0.8" />
-                    <text x="6" y="12" fill="#ffffff" font-size="9.5" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Rongpur</text>
-                  </g>
-                </g>
-
-                <!-- RAJSHAHI (West) -->
-                <g class="map-pin-group" transform="translate(74, 118)" onclick="scrollToDest('dest-rajshahi')">
-                  <circle class="map-pulse-ring" r="9" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.6" />
-                  <circle class="map-pin-dot" r="4" fill="#38bdf8" stroke="#003820" stroke-width="1.2" />
-                  <g transform="translate(-58, -8)" filter="url(#bdPinShadow)">
-                    <rect width="52" height="18" rx="4" fill="rgba(6, 28, 20, 0.9)" stroke="#38bdf8"
-                      stroke-width="0.8" />
-                    <text x="5" y="12" fill="#ffffff" font-size="9.5" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Rajshahi</text>
-                  </g>
-                </g>
-
-                <!-- DHAKA (Capital Center) -->
-                <g class="map-pin-group map-capital-pin" transform="translate(148, 148)"
-                  onclick="scrollToDest('dest-dhaka')">
-                  <circle class="map-pulse-ring" r="11" fill="none" stroke="#facc15" stroke-width="1.8"
-                    opacity="0.75" />
-                  <circle class="map-pin-dot" r="5" fill="#facc15" stroke="#713f12" stroke-width="1.5" />
-                  <circle r="2" fill="#ffffff" />
-                  <g transform="translate(10, -9)" filter="url(#bdPinShadow)">
-                    <rect width="50" height="19" rx="4" fill="rgba(24, 12, 4, 0.94)" stroke="#facc15"
-                      stroke-width="1" />
-                    <text x="6" y="13" fill="#fde047" font-size="10" font-weight="800"
-                      font-family="'Plus Jakarta Sans', sans-serif">&#9733; Dhaka</text>
-                  </g>
-                </g>
-
-                <!-- KHULNA (South-West) -->
-                <g class="map-pin-group" transform="translate(106, 202)" onclick="scrollToDest('dest-khulna')">
-                  <circle class="map-pulse-ring" r="9" fill="none" stroke="#c084fc" stroke-width="1.5" opacity="0.6" />
-                  <circle class="map-pin-dot" r="4" fill="#c084fc" stroke="#003820" stroke-width="1.2" />
-                  <g transform="translate(-54, -8)" filter="url(#bdPinShadow)">
-                    <rect width="48" height="18" rx="4" fill="rgba(6, 28, 20, 0.9)" stroke="#c084fc"
-                      stroke-width="0.8" />
-                    <text x="6" y="12" fill="#ffffff" font-size="9.5" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Khulna</text>
-                  </g>
-                </g>
-
-                <!-- CHATTOGRAM (South-East Coast) -->
-                <g class="map-pin-group" transform="translate(220, 212)" onclick="scrollToDest('dest-chattogram')">
-                  <circle class="map-pulse-ring" r="9" fill="none" stroke="#00f2fe" stroke-width="1.5" opacity="0.6" />
-                  <circle class="map-pin-dot" r="4" fill="#00f2fe" stroke="#003820" stroke-width="1.2" />
-                  <g transform="translate(10, -8)" filter="url(#bdPinShadow)">
-                    <rect width="66" height="18" rx="4" fill="rgba(6, 28, 20, 0.9)" stroke="#00f2fe"
-                      stroke-width="0.8" />
-                    <text x="6" y="12" fill="#ffffff" font-size="9.5" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Chattogram</text>
-                  </g>
-                </g>
-              </svg>
-            </div>
+          <!-- Left Column: Title, Quote, Factual Counts & Controls -->
+          <div class="atlas-intro-col">
             <div>
-              <div class="country-card-badge-row">
-                <span class="country-flag-chip bd"><span class="chip-flag">🇧🇩</span> BANGLADESH</span>
-                <span class="country-node-count">5 REGIONS</span>
+              <div class="atlas-eyebrow">
+                <span class="atlas-eyebrow-dot" aria-hidden="true"></span>
+                <span>Field Atlas &middot; South Asia</span>
               </div>
-              <h2 class="country-title">BANGLADESH</h2>
-              <p class="country-desc">
-                Archived footprints from Chattogram, Rajshahi, Rangpur, Dhaka, and Khulna — discovering Mughal forts,
-                ancient terracotta temples, and natural mangrove wonders.
+
+              <h1 class="atlas-title" id="atlasPageTitle">My Footprints</h1>
+
+              <p class="atlas-quote">
+                &ldquo;Tracking my path, capturing timeless heritage, and archiving the stories of my journey across
+                borders.&rdquo;
               </p>
-              <div class="country-dest-highlights">
-                <span class="dest-chip">Ahsan Manzil</span>
-                <span class="dest-chip">Patenga Beach</span>
-                <span class="dest-chip">Padma River</span>
-                <span class="dest-chip">Tajhat Palace</span>
-                <span class="dest-chip">Sundarbans</span>
+            </div>
+
+            <div>
+              <!-- Exact Verified Archive Counts (5 Divisions BD, 6 Regions across 5 States IN) -->
+              <dl class="atlas-ledger">
+                <div class="atlas-ledger-item">
+                  <dt class="atlas-ledger-label">BD Divisions</dt>
+                  <dd style="margin:0;">
+                    <span class="atlas-ledger-val">5</span>
+                    <span class="atlas-ledger-sub">20 archive photos</span>
+                  </dd>
+                </div>
+                <div class="atlas-ledger-item">
+                  <dt class="atlas-ledger-label">India Regions</dt>
+                  <dd style="margin:0;">
+                    <span class="atlas-ledger-val">6</span>
+                    <span class="atlas-ledger-sub">Across 5 States</span>
+                  </dd>
+                </div>
+                <div class="atlas-ledger-item">
+                  <dt class="atlas-ledger-label">Pinned Places</dt>
+                  <dd style="margin:0;">
+                    <span class="atlas-ledger-val">11</span>
+                    <span class="atlas-ledger-sub">47 field photos</span>
+                  </dd>
+                </div>
+              </dl>
+
+              <!-- Country Zoom & Focus Controls -->
+              <div class="atlas-controls-block">
+                <div class="atlas-filter-group" role="group" aria-label="Filter travel atlas by country">
+                  <button type="button" class="atlas-filter-btn is-active" data-filter="all" aria-pressed="true">
+                    <span class="atlas-filter-swatch atlas-filter-swatch--all" aria-hidden="true"></span>
+                    <span>All (11)</span>
+                  </button>
+                  <button type="button" class="atlas-filter-btn" data-filter="bangladesh" aria-pressed="false">
+                    <span class="atlas-filter-swatch atlas-filter-swatch--bd" aria-hidden="true"></span>
+                    <span>Bangladesh (5)</span>
+                  </button>
+                  <button type="button" class="atlas-filter-btn" data-filter="india" aria-pressed="false">
+                    <span class="atlas-filter-swatch atlas-filter-swatch--in" aria-hidden="true"></span>
+                    <span>India (6)</span>
+                  </button>
+                </div>
+
+                <div class="atlas-legend" aria-label="Map key">
+                  <span class="atlas-legend-item">
+                    <span class="atlas-legend-chip atlas-legend-chip--bd" aria-hidden="true"></span>
+                    Visited Division (BD)
+                  </span>
+                  <span class="atlas-legend-item">
+                    <span class="atlas-legend-chip atlas-legend-chip--in" aria-hidden="true"></span>
+                    Visited State (IN)
+                  </span>
+                  <span class="atlas-legend-item">
+                    <span class="atlas-legend-chip atlas-legend-chip--pin" aria-hidden="true"></span>
+                    Active Pin &amp; Trail
+                  </span>
+                </div>
               </div>
-              <button class="btn-country-explore btn-explore-bd"
-                onclick="openCountryArchive('bangladesh'); event.stopPropagation();">
-                <span>Enter Bangladesh Archive</span> <i class="fa-solid fa-arrow-right"></i>
-              </button>
+            </div>
+
+            <div class="atlas-intro-foot">
+              <span>Select any pin on the plate to inspect its postcard.</span>
+              <a href="#atlasIndexSection" class="atlas-index-jump">
+                <span>Place Index</span>
+                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
 
-          <!-- India Showcase Card -->
-          <div class="country-showcase-card card-india" onclick="openCountryArchive('india')">
-            <div class="country-visual-wrap">
-              <svg viewBox="0 0 300 300" class="country-map-svg in-map-svg" xmlns="http://www.w3.org/2000/svg"
-                role="img" aria-label="Interactive Map of India">
-                <defs>
-                  <!-- Sleek Dark Modern Background Gradient -->
-                  <linearGradient id="inMapDarkBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#0e1726" />
-                    <stop offset="50%" stop-color="#111d33" />
-                    <stop offset="100%" stop-color="#080d1a" />
-                  </linearGradient>
+          <!-- Right Column: Interactive Natural Earth Atlas Map -->
+          <div class="atlas-stage-col">
+            <div class="atlas-map-frame">
+              <div class="atlas-map-topbar">
+                <span class="atlas-map-plate-label">
+                  <i class="fa-regular fa-compass" aria-hidden="true"></i>
+                  <span id="atlasPlateStatus">PLATE I &middot; BANGLADESH &amp; INDIA</span>
+                </span>
+                <div class="atlas-map-actions">
+                  <button type="button" class="atlas-reset-btn" id="atlasResetBtn" hidden>
+                    <i class="fa-solid fa-compress" aria-hidden="true"></i>
+                    <span>Reset View</span>
+                  </button>
+                </div>
+              </div>
 
-                  <radialGradient id="inMapGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.12" />
-                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-                  </radialGradient>
+              <div class="atlas-map-viewport" id="atlasMapViewport">
+                <!-- Geographic Vector Atlas -->
+                <svg id="atlasMapSvg" class="atlas-map-svg" viewBox="0 0 1120 920" preserveAspectRatio="xMidYMid meet"
+                  role="img"
+                  aria-label="Travel atlas map of Bangladesh and India showing visited divisions, states, and 11 pinned locations"
+                  data-active-country="all">
+                  <g id="atlasLayerGrid" aria-hidden="true"></g>
+                  <g id="atlasLayerCoast" aria-hidden="true"></g>
+                  <g id="atlasLayerNeighbors" aria-hidden="true"></g>
+                  <g id="atlasLayerStates"></g>
+                  <g id="atlasLayerDivisions"></g>
+                  <g id="atlasLayerOutlines" aria-hidden="true"></g>
+                  <g id="atlasLayerLabels" aria-hidden="true"></g>
+                </svg>
 
-                  <filter id="inPinShadow" x="-30%" y="-30%" width="160%" height="160%">
-                    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.85" />
-                  </filter>
-                </defs>
+                <!-- Pixel-crisp HUD: Decorative Footprints Trail + Leader Lines -->
+                <svg id="atlasHudSvg" class="atlas-hud-svg" aria-hidden="true">
+                  <g id="atlasHudTrail"></g>
+                  <g id="atlasHudLeaders"></g>
+                </svg>
 
-                <!-- 1. Background: Clean, Elegant Tech / Cartography Design -->
-                <rect width="300" height="300" rx="20" fill="url(#inMapDarkBg)" />
-                <rect width="300" height="300" rx="20" fill="url(#inMapGlow)" />
+                <!-- Accessible Interactive Pin & Label Overlay -->
+                <div class="atlas-pins-layer" id="atlasPinsLayer"></div>
 
-                <!-- Subtle Radar / Compass Coordinates Grid -->
-                <g opacity="0.1" stroke="#38bdf8" stroke-width="0.8">
-                  <circle cx="150" cy="150" r="120" fill="none" stroke-dasharray="3,4" />
-                  <circle cx="150" cy="150" r="75" fill="none" stroke-dasharray="3,4" />
-                  <line x1="20" y1="150" x2="280" y2="150" stroke-dasharray="2,3" />
-                  <line x1="150" y1="20" x2="150" y2="280" stroke-dasharray="2,3" />
-                </g>
+                <!-- North Compass & Dynamic Scale Bar -->
+                <div class="atlas-map-meta-corner" aria-hidden="true">
+                  <span class="atlas-compass-badge">
+                    <i class="fa-solid fa-location-arrow" style="transform: rotate(-45deg);"></i>
+                    N &middot; MERCATOR
+                  </span>
+                  <div class="atlas-scale-badge">
+                    <div class="atlas-scale-bar"></div>
+                    <span id="atlasScaleBarLabel">250 km</span>
+                  </div>
+                </div>
 
-                <!-- 2. India Silhouette -->
-                <!-- Ambient drop-shadow under landmass -->
-                <path
-                  d="M 132,24 C 142,22 154,32 155,48 C 146,58 148,72 158,80 C 174,84 186,86 196,82 C 212,84 232,74 252,74 C 265,82 268,98 258,118 C 248,132 238,134 228,126 C 218,114 205,110 196,122 C 196,134 202,142 198,154 C 190,166 182,176 172,192 C 158,214 146,238 134,262 C 126,276 118,284 116,282 C 110,270 102,250 94,232 C 86,210 82,185 80,168 C 68,166 52,168 42,154 C 38,140 50,130 54,118 C 66,102 78,84 94,70 C 108,52 120,32 132,24 Z"
-                  fill="rgba(0, 0, 0, 0.35)" transform="translate(0, 3)" />
+                <!-- Quiet Interaction Hint -->
+                <div class="atlas-postcard-hint" id="atlasPostcardHint">
+                  Hover, focus or tap a pin to inspect its postcard
+                </div>
 
-                <!-- Landmass outline with glowing cyan stroke -->
-                <path
-                  d="M 132,24 C 142,22 154,32 155,48 C 146,58 148,72 158,80 C 174,84 186,86 196,82 C 212,84 232,74 252,74 C 265,82 268,98 258,118 C 248,132 238,134 228,126 C 218,114 205,110 196,122 C 196,134 202,142 198,154 C 190,166 182,176 172,192 C 158,214 146,238 134,262 C 126,276 118,284 116,282 C 110,270 102,250 94,232 C 86,210 82,185 80,168 C 68,166 52,168 42,154 C 38,140 50,130 54,118 C 66,102 78,84 94,70 C 108,52 120,32 132,24 Z"
-                  fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"
-                  class="map-boundary-path" />
-
-                <!-- Sri Lanka Island -->
-                <ellipse cx="140" cy="286" rx="4" ry="7" fill="rgba(56,189,248,0.12)" stroke="#38bdf8"
-                  stroke-width="1" />
-
-                <!-- Header Badge -->
-                <g transform="translate(12, 12)">
-                  <rect width="78" height="20" rx="10" fill="rgba(15, 23, 42, 0.75)" stroke="rgba(56, 189, 248, 0.25)"
-                    stroke-width="0.8" />
-                  <text x="10" y="14" fill="#38bdf8" font-size="9" font-weight="700"
-                    font-family="'JetBrains Mono', monospace" letter-spacing="0.5">&#127470;&#127475; INDIA</text>
-                </g>
-
-                <!-- 3. Location Pins & Labels for India -->
-
-                <!-- KOLKATA (West Bengal) -->
-                <g class="map-pin-group" transform="translate(200, 138)" onclick="scrollToDest('dest-kolkata')">
-                  <circle class="map-pulse-ring" r="9" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.6" />
-                  <circle class="map-pin-dot" r="4" fill="#38bdf8" stroke="#082f49" stroke-width="1.2" />
-                  <g transform="translate(8, -8)" filter="url(#inPinShadow)">
-                    <rect width="50" height="18" rx="4" fill="rgba(8, 18, 36, 0.9)" stroke="#38bdf8"
-                      stroke-width="0.8" />
-                    <text x="6" y="12" fill="#ffffff" font-size="9.5" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Kolkata</text>
-                  </g>
-                </g>
-
-                <!-- DIGHA (Coastal West Bengal) -->
-                <g class="map-pin-group" transform="translate(194, 158)" onclick="scrollToDest('dest-digha')">
-                  <circle class="map-pulse-ring" r="9" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity="0.6" />
-                  <circle class="map-pin-dot" r="4" fill="#22d3ee" stroke="#082f49" stroke-width="1.2" />
-                  <g transform="translate(8, -6)" filter="url(#inPinShadow)">
-                    <rect width="44" height="18" rx="4" fill="rgba(8, 18, 36, 0.9)" stroke="#22d3ee"
-                      stroke-width="0.8" />
-                    <text x="6" y="12" fill="#ffffff" font-size="9.5" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Digha</text>
-                  </g>
-                </g>
-
-                <!-- ODISHA (East Coast) -->
-                <g class="map-pin-group" transform="translate(174, 184)" onclick="scrollToDest('dest-odisha')">
-                  <circle class="map-pulse-ring" r="9" fill="none" stroke="#4ade80" stroke-width="1.5" opacity="0.6" />
-                  <circle class="map-pin-dot" r="4" fill="#4ade80" stroke="#064e3b" stroke-width="1.2" />
-                  <g transform="translate(8, -6)" filter="url(#inPinShadow)">
-                    <rect width="48" height="18" rx="4" fill="rgba(8, 18, 36, 0.9)" stroke="#4ade80"
-                      stroke-width="0.8" />
-                    <text x="6" y="12" fill="#ffffff" font-size="9.5" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Odisha</text>
-                  </g>
-                </g>
-
-                <!-- RAJASTHAN (Western Heritage) -->
-                <g class="map-pin-group" transform="translate(72, 108)" onclick="scrollToDest('dest-rajasthan')">
-                  <circle class="map-pulse-ring" r="9" fill="none" stroke="#f472b6" stroke-width="1.5" opacity="0.6" />
-                  <circle class="map-pin-dot" r="4" fill="#f472b6" stroke="#500724" stroke-width="1.2" />
-                  <g transform="translate(-64, -8)" filter="url(#inPinShadow)">
-                    <rect width="58" height="18" rx="4" fill="rgba(8, 18, 36, 0.9)" stroke="#f472b6"
-                      stroke-width="0.8" />
-                    <text x="6" y="12" fill="#ffffff" font-size="9.5" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Rajasthan</text>
-                  </g>
-                </g>
-
-                <!-- HYDERABAD (Deccan Plateau) -->
-                <g class="map-pin-group" transform="translate(126, 198)" onclick="scrollToDest('dest-hyderabad')">
-                  <circle class="map-pulse-ring" r="10" fill="none" stroke="#fbbf24" stroke-width="1.6" opacity="0.7" />
-                  <circle class="map-pin-dot" r="4.5" fill="#fbbf24" stroke="#78350f" stroke-width="1.2" />
-                  <g transform="translate(-66, -6)" filter="url(#inPinShadow)">
-                    <rect width="60" height="18" rx="4" fill="rgba(8, 18, 36, 0.9)" stroke="#fbbf24"
-                      stroke-width="0.8" />
-                    <text x="5" y="12" fill="#fef08a" font-size="9.5" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Hyderabad</text>
-                  </g>
-                </g>
-
-                <!-- UTTAR PRADESH (Northern Heritage) -->
-                <g class="map-pin-group" transform="translate(102, 98)" onclick="scrollToDest('dest-uttar-pradesh')">
-                  <circle class="map-pulse-ring" r="9" fill="none" stroke="#fb923c" stroke-width="1.5" opacity="0.6" />
-                  <circle class="map-pin-dot" r="4" fill="#fb923c" stroke="#7c2d12" stroke-width="1.2" />
-                  <g transform="translate(8, -8)" filter="url(#inPinShadow)">
-                    <rect width="68" height="18" rx="4" fill="rgba(8, 18, 36, 0.9)" stroke="#fb923c"
-                      stroke-width="0.8" />
-                    <text x="5" y="12" fill="#ffffff" font-size="9" font-weight="700"
-                      font-family="'Plus Jakarta Sans', sans-serif">Uttar Pradesh</text>
-                  </g>
-                </g>
-              </svg>
+                <!-- Postcard (Desktop Popover / Mobile Bottom Sheet) -->
+                <div class="atlas-sheet-backdrop" id="atlasSheetBackdrop" aria-hidden="true"></div>
+                <article class="atlas-postcard" id="atlasPostcard" aria-hidden="true" aria-live="polite"
+                  data-country="bangladesh">
+                  <div class="atlas-postcard-media" id="atlasPostcardMedia">
+                    <img id="atlasPostcardImg" class="atlas-postcard-img" src="" alt="" loading="lazy">
+                    <div class="atlas-postcard-fallback">
+                      <i class="fa-regular fa-compass" style="font-size:20px;"></i>
+                      <span id="atlasPostcardFallbackLoc"
+                        style="font-family:var(--atlas-font-mono); font-size:11px; letter-spacing:0.06em;"></span>
+                    </div>
+                    <span class="atlas-postcard-stamp" id="atlasPostcardStamp"></span>
+                    <button type="button" class="atlas-postcard-close" id="atlasPostcardClose"
+                      aria-label="Close postcard">&times;</button>
+                  </div>
+                  <div class="atlas-postcard-body">
+                    <div class="atlas-postcard-region" id="atlasPostcardRegion"></div>
+                    <div class="atlas-postcard-head">
+                      <h2 class="atlas-postcard-title" id="atlasPostcardTitle"></h2>
+                      <span class="atlas-postcard-coords" id="atlasPostcardCoords"></span>
+                    </div>
+                    <div class="atlas-postcard-landmarks" id="atlasPostcardLandmarks"></div>
+                    <div class="atlas-postcard-footer">
+                      <a href="#dest-dhaka" class="atlas-postcard-link" id="atlasPostcardLink">View Archive</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
             </div>
-            <div>
-              <div class="country-card-badge-row">
-                <span class="country-flag-chip in"><span class="chip-flag">🇮🇳</span> INDIA</span>
-                <span class="country-node-count">6 REGIONS</span>
-              </div>
-              <h2 class="country-title">INDIA</h2>
-              <p class="country-desc">
-                Archived footprints from Kolkata, Digha, Rajasthan, Hyderabad, Odisha, and Uttar Pradesh — celebrating
-                world wonders, royal Rajput forts &amp; palaces, and holy riverfront ghats.
-              </p>
-              <div class="country-dest-highlights">
-                <span class="dest-chip">Taj Mahal</span>
-                <span class="dest-chip">Victoria Memorial</span>
-                <span class="dest-chip">Charminar</span>
-                <span class="dest-chip">Digha Beach</span>
-                <span class="dest-chip">Konark Sun Temple</span>
-              </div>
-              <button class="btn-country-explore btn-explore-in"
-                onclick="openCountryArchive('india'); event.stopPropagation();">
-                <span>Enter India Archive</span> <i class="fa-solid fa-arrow-right"></i>
-              </button>
+
+            <div class="atlas-fallback-notice" id="atlasFallbackNotice" hidden>
+              Map vector boundaries could not load right now — all 11 destinations and full archives remain available
+              below.
             </div>
           </div>
 
         </div>
+      </div>
+    </section>
 
+    <!-- ══════════════════════════════════════════════
+         GROUPED TYPOGRAPHIC PLACE INDEX (Synced with Map)
+    ══════════════════════════════════════════════ -->
+    <section class="atlas-index-section" id="atlasIndexSection" aria-labelledby="atlasIndexHeading">
+      <div class="atlas-container">
+        <div class="atlas-section-head">
+          <div>
+            <div class="atlas-section-kicker">Gazetteer &amp; Field Log</div>
+            <h2 class="atlas-section-title" id="atlasIndexHeading">Index of Places</h2>
+          </div>
+          <p class="atlas-section-note">
+            Organized by country. Locate any destination on the atlas plate above or jump straight into its field
+            photography archive.
+          </p>
+        </div>
+
+        <div class="atlas-index-groups">
+
+          <!-- Group 1: Bangladesh -->
+          <div class="atlas-country-col" data-country="bangladesh">
+            <div class="atlas-country-header">
+              <h3 class="atlas-country-heading"><span>&#127463;&#127465;</span> Bangladesh</h3>
+              <span class="atlas-country-sub">5 Divisions &middot; 20 Photos</span>
+            </div>
+            <ol class="atlas-index-list">
+              <li class="atlas-index-row" data-pin-id="dhaka" data-dest-id="dest-dhaka" data-country="bangladesh">
+                <span class="atlas-row-num">01</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img src="images/footprints/media_1794671942642_aab96a99.jpg" alt="Ahsan Manzil, Dhaka"
+                    class="atlas-row-thumb" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback" style="background:var(--atlas-bd);">DAC</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Dhaka</button>
+                    <span class="atlas-row-meta">Dhaka Division &middot; Nov 2024</span>
+                  </div>
+                  <div class="atlas-row-spots">Ahsan Manzil, Star Mosque, Lalbagh Fort, Curzon Hall</div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Dhaka on map">Locate</button>
+                  <a href="#dest-dhaka" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+
+              <li class="atlas-index-row" data-pin-id="chattogram" data-dest-id="dest-chattogram"
+                data-country="bangladesh">
+                <span class="atlas-row-num">02</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img src="images/footprints/media_1794672433082_89945a63.webp" alt="Patenga Sea Beach, Chattogram"
+                    class="atlas-row-thumb" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback" style="background:var(--atlas-bd);">CGP</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Chattogram</button>
+                    <span class="atlas-row-meta">Chattogram Division &middot; Oct 2024</span>
+                  </div>
+                  <div class="atlas-row-spots">Patenga Sea Beach, Sunset Point Bhatiari, Guliakhali, Foy's Lake</div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Chattogram on map">Locate</button>
+                  <a href="#dest-chattogram" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+
+              <li class="atlas-index-row" data-pin-id="rajshahi" data-dest-id="dest-rajshahi" data-country="bangladesh">
+                <span class="atlas-row-num">03</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img src="images/footprints/media_1794672712941_d679c683.webp" alt="Puthia Rajbari, Rajshahi"
+                    class="atlas-row-thumb" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback" style="background:var(--atlas-bd);">RJH</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Rajshahi</button>
+                    <span class="atlas-row-meta">Rajshahi Division &middot; Mar 2024</span>
+                  </div>
+                  <div class="atlas-row-spots">Padma River, Puthia Rajbari, Varendra Museum, Bagha Shahi Mosque</div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Rajshahi on map">Locate</button>
+                  <a href="#dest-rajshahi" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+
+              <li class="atlas-index-row" data-pin-id="rongpur" data-dest-id="dest-rongpur" data-country="bangladesh">
+                <span class="atlas-row-num">04</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img src="images/footprints/media_1794672969268_c6f99b26.webp" alt="Tajhat Palace, Rangpur"
+                    class="atlas-row-thumb" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback" style="background:var(--atlas-bd);">RNG</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Rangpur</button>
+                    <span class="atlas-row-meta">Rangpur Division &middot; Jan 2024</span>
+                  </div>
+                  <div class="atlas-row-spots">Chiklee Water Park, Tajhat Palace, Vinno Jogot Amusement Park</div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Rangpur on map">Locate</button>
+                  <a href="#dest-rongpur" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+
+              <li class="atlas-index-row" data-pin-id="khulna" data-dest-id="dest-khulna" data-country="bangladesh">
+                <span class="atlas-row-num">05</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img src="images/footprints/media_1794673659862_e4c14429.jpg" alt="Sixty Dome Mosque, Khulna"
+                    class="atlas-row-thumb" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback" style="background:var(--atlas-bd);">KHL</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Khulna</button>
+                    <span class="atlas-row-meta">Khulna Division &middot; Dec 2023</span>
+                  </div>
+                  <div class="atlas-row-spots">Sixty Dome Mosque, Bonobilash Zoo, Sundarbans, Divisional Museum</div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Khulna on map">Locate</button>
+                  <a href="#dest-khulna" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Group 2: India -->
+          <div class="atlas-country-col" data-country="india">
+            <div class="atlas-country-header">
+              <h3 class="atlas-country-heading"><span>&#127470;&#127475;</span> India</h3>
+              <span class="atlas-country-sub">6 Regions &middot; 5 States &middot; 27 Photos</span>
+            </div>
+            <ol class="atlas-index-list">
+              <li class="atlas-index-row" data-pin-id="kolkata" data-dest-id="dest-kolkata" data-country="india">
+                <span class="atlas-row-num">06</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img src="images/footprints/media_1794674301417_f4e344ee.avif" alt="Victoria Memorial, Kolkata"
+                    class="atlas-row-thumb" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback">CCU</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Kolkata</button>
+                    <span class="atlas-row-meta">West Bengal &middot; Feb 2018</span>
+                  </div>
+                  <div class="atlas-row-spots">Victoria Memorial, Eden Garden, Hooghly &amp; Howrah Bridges, Eco Park
+                  </div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Kolkata on map">Locate</button>
+                  <a href="#dest-kolkata" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+
+              <li class="atlas-index-row" data-pin-id="digha" data-dest-id="dest-digha" data-country="india">
+                <span class="atlas-row-num">07</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img src="images/footprints/media_1794675554202_844142d6.jpg" alt="New Digha sea coast"
+                    class="atlas-row-thumb" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback">DGH</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Digha</button>
+                    <span class="atlas-row-meta">West Bengal &middot; Sep 2020</span>
+                  </div>
+                  <div class="atlas-row-spots">New Digha, Talsari Sea Beach, Udaypur Sea Beach</div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Digha on map">Locate</button>
+                  <a href="#dest-digha" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+
+              <li class="atlas-index-row" data-pin-id="rajasthan" data-dest-id="dest-rajasthan" data-country="india">
+                <span class="atlas-row-num">08</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1705861145715-3c6faa47d1be?auto=format&fit=crop&w=600&q=80"
+                    alt="Hawa Mahal, Rajasthan" class="atlas-row-thumb" loading="lazy"
+                    onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback">RAJ</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Rajasthan</button>
+                    <span class="atlas-row-meta">Rajasthan &middot; Nov 2022</span>
+                  </div>
+                  <div class="atlas-row-spots">Hawa Mahal, Amer Fort, City Palace, Mehrangarh Fort</div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Rajasthan on map">Locate</button>
+                  <a href="#dest-rajasthan" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+
+              <li class="atlas-index-row" data-pin-id="uttar-pradesh" data-dest-id="dest-uttar-pradesh"
+                data-country="india">
+                <span class="atlas-row-num">09</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img
+                    src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=600&q=80"
+                    alt="Taj Mahal, Uttar Pradesh" class="atlas-row-thumb" loading="lazy"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/footprints/media_1794675956525_3453beb6.webp';}else{this.parentElement.classList.add('is-fallback');}">
+                  <span class="atlas-row-thumb-fallback">UP</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Uttar Pradesh</button>
+                    <span class="atlas-row-meta">Uttar Pradesh &middot; Dec 2022</span>
+                  </div>
+                  <div class="atlas-row-spots">Taj Mahal, Agra Fort, Lucknow, Fatehpur Sikri</div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Uttar Pradesh on map">Locate</button>
+                  <a href="#dest-uttar-pradesh" class="atlas-row-btn atlas-row-btn--archive"
+                    data-action="archive">Archive &rarr;</a>
+                </div>
+              </li>
+
+              <li class="atlas-index-row" data-pin-id="hyderabad" data-dest-id="dest-hyderabad" data-country="india">
+                <span class="atlas-row-num">10</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img src="images/footprints/media_1794674626635_d82f0ddb.jpg" alt="Charminar, Hyderabad"
+                    class="atlas-row-thumb" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback">HYD</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Hyderabad</button>
+                    <span class="atlas-row-meta">Telangana &middot; Jun 2022</span>
+                  </div>
+                  <div class="atlas-row-spots">Charminar, Chowmahalla Palace, Golconda Fort, Mecca Mosque, Wonderla
+                  </div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Hyderabad on map">Locate</button>
+                  <a href="#dest-hyderabad" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+
+              <li class="atlas-index-row" data-pin-id="odisha" data-dest-id="dest-odisha" data-country="india">
+                <span class="atlas-row-num">11</span>
+                <div class="atlas-row-thumb-wrap">
+                  <img src="images/footprints/media_1794676690973_9900bea4.webp" alt="Chilika Lake, Odisha"
+                    class="atlas-row-thumb" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')">
+                  <span class="atlas-row-thumb-fallback">ODS</span>
+                </div>
+                <div class="atlas-row-main">
+                  <div class="atlas-row-topline">
+                    <button type="button" class="atlas-row-title-btn">Odisha</button>
+                    <span class="atlas-row-meta">Odisha &middot; Oct 2020</span>
+                  </div>
+                  <div class="atlas-row-spots">Chilika Lake, Konark, Daringbadi, Puri</div>
+                </div>
+                <div class="atlas-row-actions">
+                  <button type="button" class="atlas-row-btn" data-action="locate"
+                    aria-label="Locate Odisha on map">Locate</button>
+                  <a href="#dest-odisha" class="atlas-row-btn atlas-row-btn--archive" data-action="archive">Archive
+                    &rarr;</a>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         TWO WIDE PHOTO-LED ARCHIVE ENTRANCES
+    ══════════════════════════════════════════════ -->
+    <section class="atlas-entrances-section" id="archiveEntrances" aria-label="Country travel archives">
+      <div class="atlas-container">
+        <div class="atlas-entrances-stack">
+
+          <!-- Bangladesh Archive Entrance -->
+          <a href="#bangladesh-archive" class="atlas-entrance-banner atlas-entrance-banner--bd"
+            onclick="event.preventDefault(); openCountryArchive('bangladesh');">
+            <div class="atlas-entrance-mosaic" aria-hidden="true">
+              <img src="images/footprints/media_1794673659862_e4c14429.jpg" alt=""
+                class="atlas-entrance-photo atlas-entrance-photo--lead" loading="lazy">
+              <img src="images/footprints/media_1794671942642_aab96a99.jpg" alt="" class="atlas-entrance-photo"
+                loading="lazy">
+              <img src="images/footprints/media_1794672712941_d679c683.webp" alt="" class="atlas-entrance-photo"
+                loading="lazy">
+            </div>
+            <div class="atlas-entrance-scrim" aria-hidden="true"></div>
+            <div class="atlas-entrance-content">
+              <span class="atlas-entrance-meta">
+                <span>&#127463;&#127465;</span>
+                <span>Volume I &middot; 5 Divisions &middot; 20 Photographs</span>
+              </span>
+              <h2 class="atlas-entrance-title">Bangladesh Archive</h2>
+              <p class="atlas-entrance-desc">
+                Mughal citadels in Old Dhaka, Sultanate domes in Khulna, Puthia terracotta temples, Tajhat Palace, and
+                coastal Bay horizons.
+              </p>
+              <span class="atlas-entrance-cta">
+                <span>Enter Bangladesh Archive</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </span>
+            </div>
+          </a>
+
+          <!-- India Archive Entrance -->
+          <a href="#india-archive" class="atlas-entrance-banner atlas-entrance-banner--in"
+            onclick="event.preventDefault(); openCountryArchive('india');">
+            <div class="atlas-entrance-mosaic" aria-hidden="true">
+              <img src="images/footprints/media_1794674301417_f4e344ee.avif" alt=""
+                class="atlas-entrance-photo atlas-entrance-photo--lead" loading="lazy">
+              <img src="images/footprints/media_1794674626635_d82f0ddb.jpg" alt="" class="atlas-entrance-photo"
+                loading="lazy">
+              <img src="images/footprints/media_1794675956525_3453beb6.webp" alt="" class="atlas-entrance-photo"
+                loading="lazy">
+            </div>
+            <div class="atlas-entrance-scrim" aria-hidden="true"></div>
+            <div class="atlas-entrance-content">
+              <span class="atlas-entrance-meta">
+                <span>&#127470;&#127475;</span>
+                <span>Volume II &middot; 6 Regions across 5 States &middot; 27 Photographs</span>
+              </span>
+              <h2 class="atlas-entrance-title">India Archive</h2>
+              <p class="atlas-entrance-desc">
+                Victoria Memorial &amp; Howrah Bridge, Digha shores, Rajputana palaces, Agra &amp; Lucknow, Hyderabad
+                citadels, and Odisha coast.
+              </p>
+              <span class="atlas-entrance-cta">
+                <span>Enter India Archive</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </span>
+            </div>
+          </a>
+
+        </div>
       </div>
     </section>
 
@@ -467,9 +650,8 @@
                 <div class="dest-collage-card">
                   <div class="dest-photos-grid-4">
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794671942642_aab96a99.jpg"
-                        alt="Ahsan Manzil" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794671942642_aab96a99.jpg" alt="Ahsan Manzil"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Ahsan Manzil</span>
@@ -482,9 +664,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794671942617_84fecc51.jpg"
-                        alt="Star Mosque" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794671942617_84fecc51.jpg" alt="Star Mosque"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Star Mosque</span>
@@ -497,9 +678,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794671942642_beb53367.jpg"
-                        alt="Lalbagh Fort" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794671942642_beb53367.jpg" alt="Lalbagh Fort"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Lalbagh Fort</span>
@@ -512,9 +692,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794671942617_4f025435.jpg"
-                        alt="Curzon Hall" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794671942617_4f025435.jpg" alt="Curzon Hall"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Curzon Hall</span>
@@ -582,9 +761,8 @@
                 <div class="dest-collage-card">
                   <div class="dest-photos-grid-4">
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672433082_89945a63.webp"
-                        alt="Patenga Sea Beach" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672433082_89945a63.webp" alt="Patenga Sea Beach"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Patenga Sea Beach</span>
@@ -597,9 +775,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672433112_dbc7df38.webp"
-                        alt="Sunset Point, Bhatiari" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672433112_dbc7df38.webp" alt="Sunset Point, Bhatiari"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Sunset Point, Bhatiari</span>
@@ -612,9 +789,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672433126_842b36f6.webp"
-                        alt="Guliakhali Sea Beach" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672433126_842b36f6.webp" alt="Guliakhali Sea Beach"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Guliakhali Sea Beach</span>
@@ -627,9 +803,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672433127_980b3b87.jpg"
-                        alt="Foy's Lake" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672433127_980b3b87.jpg" alt="Foy's Lake"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Foy's Lake</span>
@@ -697,9 +872,8 @@
                 <div class="dest-collage-card">
                   <div class="dest-photos-grid-4">
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672712928_d59197b8.jpg"
-                        alt="Padma River" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672712928_d59197b8.jpg" alt="Padma River"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Padma River</span>
@@ -712,9 +886,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672712941_d679c683.webp"
-                        alt="Puthia Rajbari" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672712941_d679c683.webp" alt="Puthia Rajbari"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Puthia Rajbari</span>
@@ -727,9 +900,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672712948_dd64da88.webp"
-                        alt="Varendra Museum" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672712948_dd64da88.webp" alt="Varendra Museum"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Varendra Museum</span>
@@ -742,9 +914,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672712948_70a13dbf.jpg"
-                        alt="Bagha Shahi Mosque" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672712948_70a13dbf.jpg" alt="Bagha Shahi Mosque"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Bagha Shahi Mosque</span>
@@ -813,9 +984,8 @@
                 <div class="dest-collage-card">
                   <div class="dest-photos-grid-4">
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672969266_728f7c2d.webp"
-                        alt="Chiklee Water Park" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672969266_728f7c2d.webp" alt="Chiklee Water Park"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Chiklee Water Park</span>
@@ -828,9 +998,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672969268_c6f99b26.webp"
-                        alt="Tajhat Palace" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672969268_c6f99b26.webp" alt="Tajhat Palace"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Tajhat Palace</span>
@@ -843,9 +1012,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794672969273_1df0521a.jpg"
-                        alt="Vinno Jogot Amusement Park" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794672969273_1df0521a.jpg" alt="Vinno Jogot Amusement Park"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Vinno Jogot Amusement Park</span>
@@ -858,9 +1026,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794673360047_7c39bcbd.jpg"
-                        alt="Vinno Jogot Amusement Park" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794673360047_7c39bcbd.jpg" alt="Vinno Jogot Amusement Park"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Vinno Jogot Amusement Park</span>
@@ -928,9 +1095,8 @@
                 <div class="dest-collage-card">
                   <div class="dest-photos-grid-4">
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794673659862_e4c14429.jpg"
-                        alt="Sixty Dome Mosque" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794673659862_e4c14429.jpg" alt="Sixty Dome Mosque"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Sixty Dome Mosque</span>
@@ -943,10 +1109,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794673659866_80a152a3.webp"
-                        alt="Bonobilash Zoo" class="place-photo-img" style="object-position: center bottom;"
-                        loading="lazy">
+                      <img src="images/footprints/media_1794673659866_80a152a3.webp" alt="Bonobilash Zoo"
+                        class="place-photo-img" style="object-position: center bottom;" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Bonobilash Zoo</span>
@@ -959,9 +1123,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794673659866_29bcfbcc.jpg"
-                        alt="Sundarbans" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794673659866_29bcfbcc.jpg" alt="Sundarbans"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Sundarbans</span>
@@ -974,9 +1137,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794673659866_1a1e8843.jpg"
-                        alt="Khulna Divisional Museum" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794673659866_1a1e8843.jpg" alt="Khulna Divisional Museum"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Khulna Divisional Museum</span>
@@ -1077,9 +1239,8 @@
                 <div class="dest-collage-card">
                   <div class="dest-photos-grid-4">
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674301417_f4e344ee.avif"
-                        alt="Victoria Memorial" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674301417_f4e344ee.avif" alt="Victoria Memorial"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Victoria Memorial</span>
@@ -1092,9 +1253,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674301432_32bba6fc.jpg"
-                        alt="Eden Garden" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674301432_32bba6fc.jpg" alt="Eden Garden"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Eden Garden</span>
@@ -1107,9 +1267,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674301433_fdaa29cc.jpg"
-                        alt="Hooghly River Bridge" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674301433_fdaa29cc.jpg" alt="Hooghly River Bridge"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Hooghly River Bridge</span>
@@ -1122,9 +1281,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674301434_b347da77.webp"
-                        alt="Kolkata Museum" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674301434_b347da77.webp" alt="Kolkata Museum"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Kolkata Museum</span>
@@ -1137,9 +1295,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674301436_c46df853.jpg"
-                        alt="Eco Park" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674301436_c46df853.jpg" alt="Eco Park"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Eco Park</span>
@@ -1152,9 +1309,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674301454_8b841fc4.jpg"
-                        alt="Howrah Bridge" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674301454_8b841fc4.jpg" alt="Howrah Bridge"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Howrah Bridge</span>
@@ -1231,9 +1387,8 @@
                   <div class="dest-photos-grid-4">
                     <div class="dest-photo-item" style="grid-column: span 2; height: 350px;"
                       onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794675554202_844142d6.jpg"
-                        alt="New Digha" class="place-photo-img" style="object-position: center;" loading="lazy">
+                      <img src="images/footprints/media_1794675554202_844142d6.jpg" alt="New Digha"
+                        class="place-photo-img" style="object-position: center;" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">New Digha</span>
@@ -1246,9 +1401,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794675566447_c3ae02f4.jpg"
-                        alt="Talsari Sea Beach" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794675566447_c3ae02f4.jpg" alt="Talsari Sea Beach"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Talsari Sea Beach</span>
@@ -1261,9 +1415,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794675574034_cb48d6c6.jpg"
-                        alt="Udaypur Sea Beach" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794675574034_cb48d6c6.jpg" alt="Udaypur Sea Beach"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Udaypur Sea Beach</span>
@@ -1443,9 +1596,8 @@
                 <div class="dest-collage-card">
                   <div class="dest-photos-grid-4">
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674626635_d82f0ddb.jpg"
-                        alt="Charminar" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674626635_d82f0ddb.jpg" alt="Charminar"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Charminar</span>
@@ -1458,9 +1610,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674626637_8862fd01.jpg"
-                        alt="Chowmahalla Palace" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674626637_8862fd01.jpg" alt="Chowmahalla Palace"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Chowmahalla Palace</span>
@@ -1474,9 +1625,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674626637_8600c3a3.jpg"
-                        alt="Golconda Fort" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674626637_8600c3a3.jpg" alt="Golconda Fort"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Golconda Fort</span>
@@ -1490,9 +1640,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674626639_a23083e2.jpg"
-                        alt="Mecca Mosque" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674626639_a23083e2.jpg" alt="Mecca Mosque"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Mecca Mosque</span>
@@ -1506,9 +1655,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674626637_e5f744fd.webp"
-                        alt="Wonderla Amusement Park" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674626637_e5f744fd.webp" alt="Wonderla Amusement Park"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Wonderla Amusement Park</span>
@@ -1521,9 +1669,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794674626539_c620f118.avif"
-                        alt="Nehru Zoological Park" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794674626539_c620f118.avif" alt="Nehru Zoological Park"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Nehru Zoological Park</span>
@@ -1599,9 +1746,8 @@
                 <div class="dest-collage-card">
                   <div class="dest-photos-grid-4">
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794676690973_9900bea4.webp"
-                        alt="Chilika Lake" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794676690973_9900bea4.webp" alt="Chilika Lake"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Chilika Lake</span>
@@ -1614,9 +1760,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794676690973_9840e8ef.webp"
-                        alt="Konark" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794676690973_9840e8ef.webp" alt="Konark"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Konark</span>
@@ -1629,9 +1774,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794676690974_d78408ea.jpg"
-                        alt="Daringbadi" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794676690974_d78408ea.jpg" alt="Daringbadi"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Daringbadi</span>
@@ -1644,9 +1788,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794676727211_a9be9bea.webp"
-                        alt="Puri" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794676727211_a9be9bea.webp" alt="Puri" class="place-photo-img"
+                        loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Puri</span>
@@ -1744,9 +1887,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794675947663_3a659f00.webp"
-                        alt="Lucknow" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794675947663_3a659f00.webp" alt="Lucknow"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Lucknow</span>
@@ -1759,9 +1901,8 @@
                       </div>
                     </div>
                     <div class="dest-photo-item" onclick="openLightbox(this)">
-                      <img
-                        src="images/footprints/media_1794675956525_3453beb6.webp"
-                        alt="Fatehpur Sikri" class="place-photo-img" loading="lazy">
+                      <img src="images/footprints/media_1794675956525_3453beb6.webp" alt="Fatehpur Sikri"
+                        class="place-photo-img" loading="lazy">
                       <div class="dest-photo-overlay">
                         <div>
                           <span class="place-monument-name dest-photo-name">Fatehpur Sikri</span>
@@ -1992,7 +2133,7 @@
     }
 
     function closeCountryArchive() {
-      const hero = document.querySelector('.country-cards-row') || document.querySelector('.footprints-hero');
+      const hero = document.getElementById('archiveEntrances') || document.getElementById('atlasHeroStage');
       if (hero) {
         hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
@@ -2064,7 +2205,8 @@
       }
     });
   </script>
-  <script src="light-bg-anim.js" defer></script>
+  <script src="footprints-atlas-data.js" defer></script>
+  <script src="footprints-atlas.js" defer></script>
   <script src="smooth-scroll.js" defer></script>
   <script src="custom-cursor.js" defer></script>
   <script src="contact-widget.js" defer></script>

@@ -1,0 +1,1737 @@
+/* ==========================================================================
+   FOOTPRINTS EXPEDITION ATLAS — DEDICATED PAGE STYLESHEET
+   Palette: Deep River Ink (#10263D), Map Paper (#EEF3F1),
+   Delta Green (#1F6B52), Indigo (#3B4BA8), Marigold (#F2A71B).
+   Scoped strictly to body.footprints-atlas-theme (no global side effects).
+   ========================================================================== */
+
+:root {
+  --atlas-paper: #EEF3F1;
+  --atlas-paper-warm: #F5F8F6;
+  --atlas-paper-card: #FAFDFC;
+  --atlas-sea: #E1EAE7;
+  --atlas-sea-contour: rgba(16, 38, 61, 0.085);
+  --atlas-ink: #10263D;
+  --atlas-ink-mid: #314860;
+  --atlas-ink-muted: #586F85;
+  --atlas-rule: rgba(16, 38, 61, 0.14);
+  --atlas-rule-strong: rgba(16, 38, 61, 0.28);
+
+  --atlas-bd: #1F6B52;
+  --atlas-bd-hover: #185742;
+  --atlas-bd-tint: rgba(31, 107, 82, 0.12);
+
+  --atlas-in: #3B4BA8;
+  --atlas-in-hover: #2E3B89;
+  --atlas-in-tint: rgba(59, 75, 168, 0.12);
+
+  --atlas-marigold: #F2A71B;
+  --atlas-marigold-deep: #D98E04;
+
+  --atlas-font-display: 'Fraunces', 'Hind Siliguri', 'Noto Sans Bengali', Georgia, serif;
+  --atlas-font-sans: 'Manrope', 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+  --atlas-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base Reset scoped to Footprints page */
+body.footprints-page-theme.footprints-atlas-theme {
+  background-color: var(--atlas-paper) !important;
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-sans);
+  overflow-x: clip;
+  line-height: 1.55;
+  margin: 0;
+}
+
+body.footprints-atlas-theme ::selection {
+  background: var(--atlas-marigold);
+  color: var(--atlas-ink);
+}
+
+/* Disable any inherited heavy background animations */
+body.footprints-atlas-theme .light-bg-anim-wrap {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. NAVBAR VISIBILITY FIX (NOUSHAD logo dark ink on light paper, light on scrolled dark)
+   -------------------------------------------------------------------------- */
+body.footprints-atlas-theme .navbar {
+  padding: 13px 0;
+  background: rgba(238, 243, 241, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(16, 38, 61, 0.1);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+body.footprints-atlas-theme .navbar .logo-text {
+  color: var(--atlas-ink) !important;
+  transition: color 0.25s ease;
+}
+
+body.footprints-atlas-theme .navbar .menu-toggle {
+  color: var(--atlas-ink) !important;
+  border-color: rgba(16, 38, 61, 0.25);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+body.footprints-atlas-theme .navbar .nav-links {
+  background: rgba(16, 38, 61, 0.95);
+  border-color: rgba(16, 38, 61, 0.25);
+  box-shadow: 0 8px 24px rgba(16, 38, 61, 0.14);
+}
+
+body.footprints-atlas-theme .navbar .nav-link.active {
+  background: var(--atlas-in);
+  color: #ffffff;
+}
+
+body.footprints-atlas-theme .navbar.scrolled {
+  background: rgba(16, 38, 61, 0.96) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+body.footprints-atlas-theme .navbar.scrolled .logo-text,
+body.footprints-atlas-theme .navbar.scrolled .menu-toggle {
+  color: #ffffff !important;
+}
+
+body.footprints-atlas-theme .navbar.scrolled .menu-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 768px) {
+  body.footprints-atlas-theme .navbar .nav-links {
+    background: var(--atlas-ink);
+  }
+}
+
+/* Focus rings (accessible keyboard nav) */
+body.footprints-atlas-theme a:focus-visible,
+body.footprints-atlas-theme button:focus-visible {
+  outline: 2.5px solid var(--atlas-marigold);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.atlas-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--atlas-ink);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-weight: 700;
+  z-index: 2000;
+  border-radius: 6px;
+}
+.atlas-skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO EXPEDITION ATLAS (Left 35% Typography & Controls / Right 65% Map)
+   -------------------------------------------------------------------------- */
+.atlas-hero {
+  padding: 86px 0 36px;
+  background: var(--atlas-paper);
+  border-bottom: 1px solid var(--atlas-rule);
+}
+
+.atlas-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.atlas-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 35%) minmax(0, 65%);
+  gap: 28px;
+  align-items: stretch;
+  min-height: min(730px, calc(100svh - 116px));
+}
+
+/* Left Column */
+.atlas-intro-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 0 4px;
+  gap: 18px;
+}
+
+.atlas-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--atlas-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--atlas-ink-mid);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--atlas-rule);
+}
+
+.atlas-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--atlas-marigold);
+  box-shadow: 0 0 0 3px rgba(242, 167, 27, 0.22);
+}
+
+.atlas-title {
+  font-family: var(--atlas-font-display);
+  font-size: clamp(2.65rem, 4.1vw, 4.15rem);
+  font-weight: 600;
+  font-variation-settings: "opsz" 96, "SOFT" 40;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  color: var(--atlas-ink);
+  margin: 14px 0 14px;
+}
+
+.atlas-quote {
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  color: var(--atlas-ink-mid);
+  line-height: 1.62;
+  max-width: 40ch;
+  margin: 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--atlas-marigold);
+}
+
+/* Real Factual Ledger Counts */
+.atlas-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--atlas-rule-strong);
+  border-bottom: 1px solid var(--atlas-rule-strong);
+  padding: 13px 0;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.atlas-ledger-item {
+  min-width: 0;
+}
+
+.atlas-ledger-val {
+  display: block;
+  font-family: var(--atlas-font-display);
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--atlas-ink);
+}
+
+.atlas-ledger-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--atlas-ink);
+  margin-top: 3px;
+}
+
+.atlas-ledger-sub {
+  display: block;
+  font-family: var(--atlas-font-mono);
+  font-size: 10px;
+  color: var(--atlas-ink-muted);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Map Filter Controls */
+.atlas-controls-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.atlas-filter-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--atlas-paper-warm);
+  border: 1px solid var(--atlas-rule-strong);
+  padding: 5px;
+  border-radius: 999px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.atlas-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: var(--atlas-ink-mid);
+  font-family: var(--atlas-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.atlas-filter-btn:hover {
+  color: var(--atlas-ink);
+  background: rgba(16, 38, 61, 0.06);
+}
+
+.atlas-filter-btn.is-active[data-filter="all"] {
+  background: var(--atlas-ink);
+  color: #ffffff;
+}
+
+.atlas-filter-btn.is-active[data-filter="bangladesh"] {
+  background: var(--atlas-bd);
+  color: #ffffff;
+}
+
+.atlas-filter-btn.is-active[data-filter="india"] {
+  background: var(--atlas-in);
+  color: #ffffff;
+}
+
+.atlas-filter-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.atlas-filter-swatch--bd { background: var(--atlas-bd); }
+.atlas-filter-swatch--in { background: var(--atlas-in); }
+.atlas-filter-swatch--all { background: var(--atlas-marigold); }
+.atlas-filter-btn.is-active .atlas-filter-swatch--bd,
+.atlas-filter-btn.is-active .atlas-filter-swatch--in {
+  background: #ffffff;
+}
+
+.atlas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  font-size: 11.5px;
+  color: var(--atlas-ink-mid);
+}
+
+.atlas-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atlas-legend-chip {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(16, 38, 61, 0.24);
+  flex-shrink: 0;
+}
+.atlas-legend-chip--bd { background: var(--atlas-bd); border-color: var(--atlas-bd); }
+.atlas-legend-chip--in { background: var(--atlas-in); border-color: var(--atlas-in); }
+.atlas-legend-chip--pin {
+  background: var(--atlas-marigold);
+  border-color: var(--atlas-ink);
+  border-radius: 50%;
+}
+
+.atlas-intro-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--atlas-rule);
+  font-size: 12px;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-index-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--atlas-ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--atlas-ink);
+  padding-bottom: 1px;
+  white-space: nowrap;
+}
+.atlas-index-jump:hover {
+  color: var(--atlas-bd);
+  border-bottom-color: var(--atlas-bd);
+}
+
+/* --------------------------------------------------------------------------
+   3. RIGHT COLUMN: PRINTED EXPEDITION MAP STAGE
+   -------------------------------------------------------------------------- */
+.atlas-stage-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.atlas-map-frame {
+  position: relative;
+  flex: 1;
+  min-height: 540px;
+  height: 100%;
+  background: var(--atlas-sea);
+  border: 1.5px solid var(--atlas-ink);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 4px var(--atlas-paper),
+    inset 0 0 0 5px rgba(16, 38, 61, 0.2),
+    0 18px 42px rgba(16, 38, 61, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top map bar: Coordinates & Reset Zoom */
+.atlas-map-topbar {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(238, 243, 241, 0.92);
+  border-bottom: 1px solid var(--atlas-rule);
+  font-family: var(--atlas-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--atlas-ink-mid);
+}
+
+.atlas-map-plate-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.atlas-map-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid var(--atlas-rule-strong);
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.atlas-reset-btn:hover {
+  background: var(--atlas-ink);
+  color: #ffffff;
+  border-color: var(--atlas-ink);
+}
+.atlas-reset-btn[hidden] {
+  display: none;
+}
+
+/* Map Interactive Viewport */
+.atlas-map-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 480px;
+  background:
+    radial-gradient(circle at 66% 52%, rgba(255, 255, 255, 0.38) 0%, rgba(225, 234, 231, 0.95) 75%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.atlas-map-svg,
+.atlas-hud-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.atlas-hud-svg {
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Vector layers inside SVG */
+.atlas-graticule-minor {
+  fill: none;
+  stroke: rgba(16, 38, 61, 0.055);
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+.atlas-graticule-major {
+  fill: none;
+  stroke: rgba(16, 38, 61, 0.12);
+  stroke-width: 0.85;
+  stroke-dasharray: 4 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.atlas-sea-contour-outer {
+  fill: none;
+  stroke: rgba(16, 38, 61, 0.035);
+  stroke-width: 44;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.atlas-sea-contour-mid {
+  fill: none;
+  stroke: rgba(16, 38, 61, 0.05);
+  stroke-width: 24;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.atlas-sea-contour-inner {
+  fill: none;
+  stroke: rgba(16, 38, 61, 0.075);
+  stroke-width: 10;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.atlas-neighbor-path {
+  fill: #E7ECE9;
+  stroke: rgba(16, 38, 61, 0.22);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.atlas-in-state {
+  fill: #F5F7F5;
+  stroke: rgba(16, 38, 61, 0.25);
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.25s ease, opacity 0.25s ease;
+}
+
+.atlas-in-state.is-visited {
+  fill: #3B4BA8;
+  fill-opacity: 0.86;
+  stroke: #243076;
+  stroke-width: 1.05;
+}
+
+.atlas-bd-division {
+  fill: #EFF4F2;
+  stroke: rgba(16, 38, 61, 0.28);
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.25s ease, opacity 0.25s ease;
+}
+
+.atlas-bd-division.is-visited {
+  fill: #1F6B52;
+  fill-opacity: 0.88;
+  stroke: #134836;
+  stroke-width: 1.05;
+}
+
+.atlas-country-outline {
+  fill: none;
+  stroke: #10263D;
+  stroke-width: 1.45;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* Filter dimming states on map geometries */
+.atlas-map-svg[data-active-country="bangladesh"] .atlas-in-state.is-visited {
+  fill-opacity: 0.22;
+}
+.atlas-map-svg[data-active-country="india"] .atlas-bd-division.is-visited {
+  fill-opacity: 0.22;
+}
+
+.atlas-water-label {
+  font-family: var(--atlas-font-mono);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  fill: rgba(16, 38, 61, 0.36);
+  pointer-events: none;
+}
+
+.atlas-context-label {
+  font-family: var(--atlas-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  fill: rgba(16, 38, 61, 0.38);
+  pointer-events: none;
+}
+
+/* Map Footer Bar (Compass Rose + 500km Scale Rule, pushed Left away from Floating Chat Widget) */
+.atlas-map-meta-corner {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.atlas-compass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(250, 253, 252, 0.88);
+  border: 1px solid var(--atlas-rule-strong);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-family: var(--atlas-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--atlas-ink);
+  backdrop-filter: blur(6px);
+}
+
+.atlas-scale-badge {
+  background: rgba(250, 253, 252, 0.88);
+  border: 1px solid var(--atlas-rule-strong);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-family: var(--atlas-font-mono);
+  font-size: 9.5px;
+  color: var(--atlas-ink);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.atlas-scale-bar {
+  height: 5px;
+  width: 68px;
+  border: 1px solid var(--atlas-ink);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--atlas-ink) 0 50%,
+    #ffffff 50% 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   4. HUD OVERLAY PINS, LEADER LINES & MARIGOLD FOOTPRINT TRAIL
+   -------------------------------------------------------------------------- */
+.atlas-pins-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.atlas-hud-leader {
+  fill: none;
+  stroke: rgba(16, 38, 61, 0.48);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.atlas-hud-leader.is-active {
+  stroke: var(--atlas-marigold-deep);
+  stroke-width: 1.8;
+}
+
+.atlas-hud-leader.is-dimmed {
+  stroke: rgba(16, 38, 61, 0.14);
+}
+
+.atlas-trail-arc {
+  fill: none;
+  stroke: var(--atlas-marigold);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.atlas-trail-step {
+  fill: var(--atlas-marigold);
+  stroke: var(--atlas-ink);
+  stroke-width: 0.8;
+  opacity: 0;
+  animation: atlasFootprintStep 0.35s ease forwards;
+}
+
+@keyframes atlasFootprintStep {
+  0% { opacity: 0; transform: scale(0.4); }
+  70% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0.95; transform: scale(1); }
+}
+
+/* Pin Interactive Button (Large accessible hit area around pin head) */
+.atlas-pin-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: opacity 0.22s ease, transform 0.2s ease;
+}
+
+.atlas-pin-ring {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--atlas-marigold);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.atlas-pin-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid var(--atlas-ink);
+  box-shadow: 0 2px 6px rgba(16, 38, 61, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.atlas-pin-btn[data-country="bangladesh"] .atlas-pin-dot {
+  border-color: #134836;
+  background: #E8F5EF;
+}
+.atlas-pin-btn[data-country="india"] .atlas-pin-dot {
+  border-color: #243076;
+  background: #ECEFFC;
+}
+.atlas-pin-btn.is-capital .atlas-pin-dot {
+  width: 13px;
+  height: 13px;
+}
+
+.atlas-pin-btn:hover .atlas-pin-dot,
+.atlas-pin-btn:focus-visible .atlas-pin-dot,
+.atlas-pin-btn.is-active .atlas-pin-dot {
+  background: var(--atlas-marigold);
+  border-color: var(--atlas-ink);
+  transform: scale(1.28);
+}
+
+.atlas-pin-btn.is-active {
+  z-index: 6;
+}
+
+.atlas-pin-btn.is-active .atlas-pin-ring {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+.atlas-pin-btn.is-dimmed {
+  opacity: 0.28;
+}
+
+/* Label Button positioned at end of leader line (non-overlapping!) */
+.atlas-label-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  border: 1px solid var(--atlas-rule-strong);
+  background: rgba(250, 253, 252, 0.94);
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4.5px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(16, 38, 61, 0.1);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.22s ease;
+  z-index: 3;
+}
+
+.atlas-label-btn:hover,
+.atlas-label-btn:focus-visible {
+  background: var(--atlas-ink);
+  color: #ffffff;
+  border-color: var(--atlas-ink);
+  z-index: 7;
+}
+
+.atlas-label-btn.is-active {
+  background: var(--atlas-marigold);
+  color: var(--atlas-ink);
+  border-color: var(--atlas-ink);
+  box-shadow: 0 4px 14px rgba(16, 38, 61, 0.2);
+  z-index: 8;
+}
+
+.atlas-label-btn.is-dimmed {
+  opacity: 0.26;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .atlas-pin-btn {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+  }
+  .atlas-pin-dot {
+    width: 13px;
+    height: 13px;
+  }
+  .atlas-label-btn {
+    font-size: 10.5px;
+    padding: 4px 7px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. POSTCARD POPOVER (Desktop/Tablet) & BOTTOM SHEET (Mobile <= 768px)
+   -------------------------------------------------------------------------- */
+.atlas-sheet-backdrop {
+  display: none;
+}
+
+.atlas-postcard {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: min(304px, calc(100% - 32px));
+  z-index: 10;
+  background: var(--atlas-paper-card);
+  border: 1.5px solid var(--atlas-ink);
+  border-radius: 8px;
+  box-shadow: 0 18px 38px rgba(16, 38, 61, 0.18);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atlas-postcard.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.atlas-postcard-media {
+  position: relative;
+  height: 136px;
+  background: var(--atlas-ink);
+  overflow: hidden;
+}
+
+.atlas-postcard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.atlas-postcard-media.is-fallback .atlas-postcard-img {
+  display: none;
+}
+
+.atlas-postcard-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #10263D 0%, #24385A 100%);
+}
+.atlas-postcard-media.is-fallback .atlas-postcard-fallback {
+  display: flex;
+}
+
+.atlas-postcard-stamp {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(16, 38, 61, 0.85);
+  color: #ffffff;
+  font-family: var(--atlas-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.atlas-postcard-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(16, 38, 61, 0.78);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.atlas-postcard-close:hover {
+  background: var(--atlas-marigold);
+  color: var(--atlas-ink);
+  border-color: var(--atlas-ink);
+}
+
+.atlas-postcard-body {
+  padding: 14px 16px 15px;
+}
+
+.atlas-postcard-region {
+  font-family: var(--atlas-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--atlas-ink-muted);
+}
+.atlas-postcard[data-country="bangladesh"] .atlas-postcard-region { color: var(--atlas-bd); }
+.atlas-postcard[data-country="india"] .atlas-postcard-region { color: var(--atlas-in); }
+
+.atlas-postcard-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.atlas-postcard-title {
+  font-family: var(--atlas-font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--atlas-ink);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.atlas-postcard-coords {
+  font-family: var(--atlas-font-mono);
+  font-size: 10px;
+  color: var(--atlas-ink-muted);
+  white-space: nowrap;
+}
+
+.atlas-postcard-landmarks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 12px;
+}
+
+.atlas-landmark-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--atlas-ink-mid);
+  background: var(--atlas-paper);
+  border: 1px solid var(--atlas-rule);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.atlas-postcard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--atlas-rule-strong);
+}
+
+.atlas-postcard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--atlas-ink);
+  padding: 7px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.atlas-postcard[data-country="bangladesh"] .atlas-postcard-link { background: var(--atlas-bd); }
+.atlas-postcard[data-country="india"] .atlas-postcard-link { background: var(--atlas-in); }
+.atlas-postcard-link:hover {
+  filter: brightness(1.08);
+}
+
+.atlas-postcard-hint {
+  font-size: 11.5px;
+  color: var(--atlas-ink-muted);
+  padding: 9px 14px;
+  background: rgba(250, 253, 252, 0.9);
+  border: 1px solid var(--atlas-rule);
+  border-radius: 6px;
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.atlas-postcard-hint.is-hidden {
+  opacity: 0;
+}
+
+/* Fallback Banner when SVG/JS data unavailable */
+.atlas-fallback-notice {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #FEF7E6;
+  border: 1px solid var(--atlas-marigold);
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--atlas-ink);
+}
+
+/* --------------------------------------------------------------------------
+   6. PLACE INDEX (Grouped Typographic Index with Thumbnails, Synced w/ Map)
+   -------------------------------------------------------------------------- */
+.atlas-index-section {
+  padding: 64px 0 56px;
+  background: var(--atlas-paper-warm);
+  border-bottom: 1px solid var(--atlas-rule);
+}
+
+.atlas-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 18px;
+  border-bottom: 1.5px solid var(--atlas-ink);
+}
+
+.atlas-section-kicker {
+  font-family: var(--atlas-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--atlas-ink-muted);
+  margin-bottom: 6px;
+}
+
+.atlas-section-title {
+  font-family: var(--atlas-font-display);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--atlas-ink);
+  margin: 0;
+}
+
+.atlas-section-note {
+  font-size: 13.5px;
+  color: var(--atlas-ink-mid);
+  max-width: 44ch;
+  margin: 0;
+}
+
+.atlas-index-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px;
+}
+
+.atlas-country-col.is-dimmed {
+  opacity: 0.42;
+  transition: opacity 0.25s ease;
+}
+
+.atlas-country-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid var(--atlas-ink);
+}
+
+.atlas-country-col[data-country="bangladesh"] .atlas-country-header {
+  border-bottom-color: var(--atlas-bd);
+}
+.atlas-country-col[data-country="india"] .atlas-country-header {
+  border-bottom-color: var(--atlas-in);
+}
+
+.atlas-country-heading {
+  font-family: var(--atlas-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--atlas-ink);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.atlas-country-sub {
+  font-family: var(--atlas-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.atlas-index-row {
+  display: grid;
+  grid-template-columns: 28px 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--atlas-rule);
+  border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.atlas-index-row:hover,
+.atlas-index-row.is-active {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.atlas-index-row.is-active {
+  box-shadow: inset 3px 0 0 var(--atlas-marigold);
+}
+
+.atlas-row-num {
+  font-family: var(--atlas-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-row-thumb-wrap {
+  position: relative;
+  width: 74px;
+  height: 54px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--atlas-rule-strong);
+  background: var(--atlas-ink);
+  flex-shrink: 0;
+}
+
+.atlas-row-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.atlas-row-thumb-wrap.is-fallback .atlas-row-thumb {
+  display: none;
+}
+
+.atlas-row-thumb-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--atlas-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--atlas-in);
+}
+.atlas-row-thumb-wrap.is-fallback .atlas-row-thumb-fallback {
+  display: flex;
+}
+
+.atlas-row-main {
+  min-width: 0;
+}
+
+.atlas-row-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.atlas-row-title-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: var(--atlas-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--atlas-ink);
+  cursor: pointer;
+  text-align: left;
+}
+.atlas-row-title-btn:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--atlas-marigold);
+  text-underline-offset: 3px;
+}
+
+.atlas-row-meta {
+  font-family: var(--atlas-font-mono);
+  font-size: 10.5px;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-row-spots {
+  font-size: 12.5px;
+  color: var(--atlas-ink-mid);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atlas-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atlas-row-btn {
+  border: 1px solid var(--atlas-rule-strong);
+  background: #ffffff;
+  color: var(--atlas-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.atlas-row-btn:hover {
+  background: var(--atlas-ink);
+  color: #ffffff;
+  border-color: var(--atlas-ink);
+}
+
+.atlas-row-btn--archive {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   7. TWO WIDE PHOTO-LED ARCHIVE ENTRANCES
+   -------------------------------------------------------------------------- */
+.atlas-entrances-section {
+  padding: 58px 0 72px;
+  background: var(--atlas-paper);
+}
+
+.atlas-entrances-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.atlas-entrance-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 360px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--atlas-ink);
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--atlas-ink);
+  box-shadow: 0 16px 34px rgba(16, 38, 61, 0.12);
+}
+
+.atlas-entrance-mosaic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  z-index: 0;
+}
+
+.atlas-entrance-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atlas-entrance-photo--lead {
+  grid-row: 1 / span 2;
+}
+
+.atlas-entrance-banner:hover .atlas-entrance-photo {
+  transform: scale(1.04);
+}
+
+.atlas-entrance-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(16, 38, 61, 0.94) 12%,
+    rgba(16, 38, 61, 0.64) 55%,
+    rgba(16, 38, 61, 0.24) 100%
+  );
+}
+
+.atlas-entrance-banner--bd .atlas-entrance-scrim {
+  background:
+    linear-gradient(to right, rgba(13, 47, 36, 0.9) 0%, rgba(13, 47, 36, 0.56) 58%, rgba(13, 47, 36, 0.25) 100%),
+    linear-gradient(to top, rgba(13, 47, 36, 0.96) 16%, rgba(16, 38, 61, 0.58) 58%, rgba(16, 38, 61, 0.2) 100%);
+}
+
+.atlas-entrance-banner--in .atlas-entrance-scrim {
+  background:
+    linear-gradient(to right, rgba(28, 35, 86, 0.92) 0%, rgba(28, 35, 86, 0.6) 58%, rgba(28, 35, 86, 0.26) 100%),
+    linear-gradient(to top, rgba(28, 35, 86, 0.96) 16%, rgba(16, 38, 61, 0.6) 58%, rgba(16, 38, 61, 0.2) 100%);
+}
+
+.atlas-entrance-content {
+  position: relative;
+  z-index: 2;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.atlas-entrance-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--atlas-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.atlas-entrance-title {
+  font-family: var(--atlas-font-display);
+  font-size: clamp(1.55rem, 2.3vw, 2.15rem);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.atlas-entrance-desc {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  max-width: 44ch;
+}
+
+.atlas-entrance-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: var(--atlas-marigold);
+  color: var(--atlas-ink);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.atlas-entrance-banner:hover .atlas-entrance-cta {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   8. HARMONIZED ARCHIVE STREAM & LIGHTBOX
+   -------------------------------------------------------------------------- */
+body.footprints-atlas-theme .destinations-light-stream {
+  background: var(--atlas-paper-warm);
+  border-top: 1px solid var(--atlas-rule-strong);
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+
+body.footprints-atlas-theme .archive-nav-bar {
+  background: rgba(245, 248, 246, 0.96);
+  border: 1px solid var(--atlas-rule-strong);
+  box-shadow: 0 10px 28px rgba(16, 38, 61, 0.08);
+}
+
+body.footprints-atlas-theme .btn-archive-back {
+  color: var(--atlas-ink);
+  border-color: var(--atlas-rule-strong);
+}
+
+body.footprints-atlas-theme .country-tab-btn.active {
+  background: var(--atlas-ink);
+  color: #ffffff;
+}
+
+body.footprints-atlas-theme .dest-title {
+  font-family: var(--atlas-font-display);
+  color: var(--atlas-ink);
+}
+
+body.footprints-atlas-theme .dest-date-badge {
+  background: var(--atlas-ink);
+  color: #ffffff;
+}
+
+body.footprints-atlas-theme .dest-quote-card {
+  background: var(--atlas-paper-card);
+  border-color: var(--atlas-rule);
+}
+
+body.footprints-atlas-theme .dest-quote-text {
+  color: var(--atlas-ink-mid);
+}
+
+body.footprints-atlas-theme .dest-filed-badge {
+  background: var(--atlas-ink);
+  color: #ffffff;
+}
+
+/* Ensure footer stays rich deep river ink consistent with site footer */
+body.footprints-atlas-theme .modern-footer {
+  background: var(--atlas-ink);
+}
+
+/* --------------------------------------------------------------------------
+   9. CHAT WIDGET ("I'm Here!") CLEARANCE ON DESKTOP & MOBILE
+   -------------------------------------------------------------------------- */
+/* Give extra bottom clearance on desktop footer/index so floating widget never masks buttons */
+body.footprints-atlas-theme .atlas-index-section {
+  padding-bottom: 72px;
+}
+body.footprints-atlas-theme .modern-footer .container {
+  padding-bottom: 64px;
+}
+
+@media (max-width: 768px) {
+  /* Dock chat widget compactly along bottom edge with inline "I'm Here!" pill so it NEVER covers the map */
+  body.footprints-atlas-theme #cwRoot {
+    --cw-launcher-size: 46px;
+    --cw-badge-size: 18px;
+    right: 12px;
+    bottom: 10px;
+    transform: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  body.footprints-atlas-theme #cwRoot .cw-here-pill {
+    bottom: 4px !important;
+    right: 54px !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    gap: 6px !important;
+    border-radius: 999px;
+  }
+
+  body.footprints-atlas-theme #cwRoot .cw-here-tail {
+    display: none;
+  }
+
+  /* When mobile postcard bottom sheet is open, slide/hide widget cleanly so it never covers sheet CTA */
+  body.footprints-atlas-theme.atlas-sheet-open #cwRoot {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE BREAKPOINTS (1920, 1440, 768, 360px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1680px) {
+  .atlas-container {
+    max-width: 1580px;
+  }
+  .atlas-hero-grid {
+    min-height: min(820px, calc(100svh - 120px));
+  }
+}
+
+@media (max-width: 1120px) {
+  .atlas-hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 24px;
+  }
+  .atlas-intro-col {
+    padding-top: 4px;
+  }
+  .atlas-map-frame {
+    min-height: 540px;
+    aspect-ratio: 1120 / 920;
+  }
+  .atlas-index-groups {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .atlas-hero {
+    padding: 72px 0 68px;
+  }
+  .atlas-container {
+    padding: 0 16px;
+  }
+  .atlas-hero-grid {
+    gap: 14px;
+  }
+  .atlas-intro-col {
+    gap: 10px;
+    padding: 0;
+  }
+  .atlas-eyebrow {
+    font-size: 10px;
+    padding-bottom: 6px;
+  }
+  .atlas-title {
+    font-size: 2.05rem;
+    margin: 6px 0 8px;
+  }
+  .atlas-quote {
+    font-size: 13px;
+    line-height: 1.44;
+    padding-left: 11px;
+  }
+  .atlas-ledger {
+    gap: 8px;
+    padding: 8px 0;
+  }
+  .atlas-ledger-val {
+    font-size: 1.35rem;
+  }
+  .atlas-ledger-sub {
+    white-space: normal;
+  }
+  .atlas-legend {
+    gap: 6px 12px;
+    font-size: 10.5px;
+  }
+  .atlas-intro-foot {
+    display: none;
+  }
+  .atlas-map-frame {
+    min-height: 316px;
+    aspect-ratio: 1 / 0.92;
+    border-radius: 8px;
+  }
+  .atlas-map-topbar {
+    padding: 7px 12px;
+    font-size: 9.5px;
+  }
+  .atlas-map-viewport {
+    min-height: 282px;
+  }
+  .atlas-label-btn {
+    font-size: 9.5px;
+    padding: 3.5px 6px;
+  }
+  .atlas-map-meta-corner {
+    top: 8px;
+    right: 8px;
+    transform: scale(0.82);
+    transform-origin: top right;
+  }
+  .atlas-postcard-hint {
+    left: 10px;
+    bottom: 8px;
+    right: auto;
+    font-size: 10.5px;
+    padding: 5px 9px;
+  }
+
+  /* Postcard converts into accessible Mobile Bottom Sheet */
+  .atlas-sheet-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background: rgba(16, 38, 61, 0.44);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .atlas-sheet-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .atlas-postcard {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    z-index: 9995;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+    padding-bottom: env(safe-area-inset-bottom, 8px);
+    transform: translateY(105%);
+    opacity: 1;
+    box-shadow: 0 -12px 36px rgba(16, 38, 61, 0.28);
+  }
+  .atlas-postcard::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .atlas-postcard.is-open {
+    transform: translateY(0);
+  }
+  .atlas-postcard-media {
+    height: 148px;
+  }
+
+  .atlas-entrances-stack {
+    grid-template-columns: 1fr;
+  }
+  .atlas-entrance-banner {
+    min-height: 290px;
+  }
+
+  .atlas-index-row {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 12px 6px;
+  }
+  .atlas-row-num {
+    display: none;
+  }
+  .atlas-row-thumb-wrap {
+    width: 56px;
+    height: 48px;
+  }
+  .atlas-row-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+/* Narrow 360px polish */
+@media (max-width: 400px) {
+  .atlas-filter-btn {
+    padding: 6.5px 9.5px;
+    font-size: 11.5px;
+  }
+  .atlas-map-frame {
+    min-height: 306px;
+  }
+  .atlas-map-viewport {
+    min-height: 274px;
+  }
+  .atlas-entrance-content {
+    padding: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. REDUCED MOTION SUPPORT
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .atlas-trail-step {
+    animation: none !important;
+    opacity: 0.95 !important;
+  }
+  .atlas-postcard,
+  .atlas-pin-btn,
+  .atlas-label-btn,
+  .atlas-entrance-photo,
+  .atlas-entrance-cta,
+  .atlas-filter-btn {
+    transition: none !important;
+  }
+}
